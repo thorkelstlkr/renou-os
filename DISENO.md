@@ -1,0 +1,126 @@
+# Renou OS — documento de diseño
+
+Decisiones tomadas con Kike el 2026-12-31. Nada construido todavía.
+
+## Objetivo
+Distribución ligera para la gestión cotidiana de asociaciones sin ánimo de lucro
+y de emisoras de radio online de asociaciones. Forma parte del **ecosistema Renou**
+(RIARS, RiarsCast, IAQ-Gest, agenda, empleo, jocs...): sin grandes pretensiones,
+una alternativa real, gratuita y accesible, **personalizada para Mallorca**.
+Pensada para repartir a cualquier asociación.
+
+## Base y equipos
+- Debian 13 (trixie), construida con `live-build`.
+- Solo PC de 64 bits (amd64): PCs viejos o donados (2–4 GB de RAM) y PCs normales.
+  Sin ARM ni 32 bits (RIARS e IAQ-Gest solo se publican para amd64).
+- ISO híbrida: **USB en vivo + instalador** (Calamares). Arranque BIOS y UEFI.
+- Escritorio: **experiencia lo más parecida posible a Linux Mint**, para que quien
+  venga de Windows no se sienta incómodo (decidido el 2026-12-31; sustituye a XFCE):
+  - **Cinnamon por defecto** (el escritorio de Mint, en Debian 13: cinnamon 6.4, Nemo).
+  - **XFCE con el mismo aspecto** como alternativa en la pantalla de entrada para
+    PCs con poca RAM (unos 200 MB más de ISO).
+  - Barra abajo, menú de inicio, iconos en el escritorio, como Mint.
+  - **Tema e iconos Mint-Y** con el acento en azul/turquesa de nuestra paleta.
+    mint-y-icons está en Debian; **mint-themes no**: se construye desde
+    github.com/linuxmint/mint-themes (GPL) y se empaqueta nosotros.
+  - **Pantalla de bienvenida** al estilo de la de Mint (aloja asistente,
+    opcionales Kdenlive/OBS y guía).
+  - **Gestor de actualizaciones** con icono de escudo en la barra, como Mint
+    (mintupdate no está en Debian: usar un indicador equivalente, p. ej.
+    package-update-indicator + unattended-upgrades, o adaptar mintupdate).
+  - **Tienda de programas** gráfica, como el Gestor de software de Mint
+    (GNOME Software u otra; mintinstall no está en Debian).
+
+## Idiomas
+- Menú de idioma en el arranque; **catalán por defecto**.
+- Incluidos de serie (interfaz, diccionarios y corrector): **català, castellano e
+  inglés** (gallego y euskera descartados el 2026-12-31 al enfocarla en Mallorca).
+- **Corrector català balear**: LanguageTool con la variante balear por defecto en
+  LibreOffice y Thunderbird.
+
+## Una sola edición con asistente de primer arranque
+El asistente:
+1. **Elige perfil**: Gestión, Radio o ambas. Muestra/oculta programas en el menú
+   y, si el equipo es la emisora, activa el servidor de RIARS.
+2. **Datos de la asociación**: nombre, logo y CIF para plantillas y configuración inicial.
+3. **Cuentas en línea**: Google Drive, correo y Tailscale paso a paso.
+4. **Guía de bienvenida**: qué programa sirve para cada cosa y enlaces a la ayuda.
+
+## Programas propios (de serie)
+- **IAQ-Gest** (github.com/thorkelstlkr/iaq-gest, .deb amd64). **Acceso directo en
+  el escritorio desde el primer momento.**
+- **RIARS** (github.com/thorkelstlkr/RIARS-…, .deb amd64): app de escritorio
+  siempre; servidor `riars-server` incluido pero **desactivado** hasta que el
+  asistente (perfil Radio/emisora) lo active.
+- **ArtCraft Launcher** (instalador de la Craft App Suite, alternativas libres a
+  Adobe/MS Office, hay .deb): **en el escritorio y en el menú de inicio**.
+  Repositorio oficial: **github.com/storytold/craft-launcher** (Apache-2.0, de
+  Learning Machines LLC). Última estable comprobada: v0.21.3 (2026-12-25), .deb
+  x86_64 de 27 MB, sha256 verificado; depende solo de bibliotecas básicas de X11/Wayland.
+  Usar solo versiones estables (sin "-exp"). Su propio programa ya se encarga de
+  instalar y actualizar las apps de la suite.
+
+## Resto de programas
+- **Oficina y trámites**: LibreOffice completo (con plantillas de actas, cartas y
+  presupuestos), **AutoFirma + configurador FNMT** (añadidos aparte, no están en
+  Debian), PDF Arranger, Xournal++, impresoras y escáner.
+- **Comunicación**: Thunderbird, Jitsi Meet (como app), Telegram Desktop,
+  acceso directo a **WhatsApp Web** en ventana propia.
+- **Navegadores**: Firefox ESR (por defecto) y Chromium.
+- **Diseño**: GIMP, Inkscape, Scribus.
+- **Radio y audio**: Audacity, Kid3, conversor de formatos, audio de
+  baja latencia (PipeWire), qpwgraph, EasyEffects. **Sin Mixxx ni butt** (ya lo cubre RIARS).
+- **Nube y copias**: Déjà Dup (disco externo), Timeshift (instantáneas),
+  Syncthing, **Google Drive en el explorador de archivos** (cuentas en línea/gvfs).
+- **Asistencia remota**: RustDesk y Tailscale (repositorios propios de cada uno).
+- **Accesibilidad básica**: Orca, lupa y alto contraste desde el arranque.
+
+## Programas opcionales (no vienen de serie)
+Decidido el 2026-12-31: **Kdenlive y OBS Studio no se instalan de serie** (pesados
+para PCs de 2 GB y engordan la ISO). En la **pantalla de inicio / bienvenida**
+aparecen con un botón de **instalación rápida y clara** y una recomendación de
+instalarlos si se van a usar sus funciones:
+- **Kdenlive** — "Si vols editar vídeos per a xarxes socials o per a la web, instal·la'l."
+- **OBS Studio** — "Si vols emetre el programa de ràdio en vídeo (YouTube, Twitch...)
+  o gravar la pantalla, instal·la'l." El asistente lo recomienda también al elegir el perfil Radio.
+- La instalación necesita internet; avisar si no hay conexión. Indicar cuánto
+  ocupan y que con menos de 4 GB de RAM pueden ir lentos.
+
+## Toques mallorquines
+- **Trámites de Baleares**: accesos a la sede electrónica del Govern, ATIB,
+  registro de asociaciones de las Illes Balears, Consell de Mallorca y ayuntamientos.
+- **Plantillas de asociaciones** adaptadas a Baleares: estatutos, actas,
+  certificados y solicitudes de subvención.
+- **Ecosistema Renou** enlazado desde la guía de bienvenida: agenda de renou.org,
+  bolsa de empleo de Baleares, RiarsCast, etc.
+- **Ocio / Juegos**: acceso a los juegos de www.renou.org/jocs en la sección de
+  juegos del menú. **El instalador (Calamares, diapositivas) menciona que incluye
+  juegos con sabor mallorquín.**
+
+## Actualizaciones
+- Sistema: **actualizaciones de seguridad automáticas** (unattended-upgrades).
+- RIARS, IAQ-Gest y ArtCraft: **aviso de nueva versión** — un pequeño programa
+  consulta las releases de GitHub, avisa y descarga/instala el .deb nuevo.
+
+## Imagen
+- Nombre: **Renou OS**, con un **nombre mallorquín por versión**. Antes era "Renou Linux".
+- **Versión 1.0: "Talaiot"** (Renou OS 1.0 Talaiot). Kike: recoge lo de la talaia y le
+  añade el punto prehistórico, como origen de toda la cultura balear.
+  Candidatos para siguientes versiones: Talaia, Xeremia, Trempó, Bauxa, Rondalla,
+  Tramuntana, Pa amb oli.
+- Estilo visual **mar y costa**: azules del Mediterráneo, calas y talaias.
+- **Parte gráfica**: Kike quiere que le dé los **prompts preparados** para generar
+  las imágenes (logo, fondos, arranque, instalador...), no generarlas yo.
+- Imagen propia completa: logo, fondos, pantalla de arranque (GRUB/Plymouth),
+  pantalla de entrada (LightDM) e instalador (Calamares) con nombre y colores propios.
+
+## Construcción y reparto
+- Repositorio propio en GitHub; la ISO se construye con **GitHub Actions** y se
+  publica en **Releases**. El servidor de casa solo para pruebas.
+
+## Pendiente de decidir / comprobar
+- Logo de Renou OS y paleta exacta de azules.
+- Cómo encaja la persistencia en USB (no elegida: solo vivo + instalable).
+- Gestor de actualizaciones y tienda concretos (probar en la primera ISO de prueba).
+- Tamaño final de la ISO: sin Kdenlive ni OBS, con Cinnamon + XFCE, estimado en unos 3,2 GB; medirlo en
+  la primera construcción de prueba.
