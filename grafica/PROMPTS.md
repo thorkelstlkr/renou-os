@@ -26,8 +26,19 @@ Si quieres, añade al final de cualquier prompt:
 
 ---
 
-## 1. Logo (símbolo)
-Proporción **1:1**, mínimo 1024×1024. Luego lo paso a vector (SVG).
+## 1. Ilustración del talaiot (imagen de la versión 1.0, NO es el logo)
+El logo de la distro es el bocadillo de Renou ("Renou OS"), ya hecho en
+`grafica/marca/`. El talaiot es la **imagen de la versión Talaiot**: pantalla de
+arranque, portada del instalador y fondos. No hace falta que funcione en pequeño.
+Proporción **1:1**, mínimo 2048×2048, idealmente con fondo transparente.
+
+**Prompt recomendado (corregido tras la prueba 01: que no parezca un iglú)**
+```
+Circular emblem illustration, flat vector style: inside a thick deep-blue circle, an authentic Balearic talaiot — a prehistoric truncated-cone tower with a FLAT TOP, built from LARGE, IRREGULAR, rough-cut cyclopean stone blocks of different sizes laid without mortar, NOT regular bricks, NOT an igloo, NOT a dome. Three concentric radio waves rising from the flat top. Calm turquoise sea with simple wavy lines at its base, and a low half sun behind in sunset orange #E8833A. Limited palette: deep Mediterranean blue #0B3C5D, turquoise #1FA2A6, sandstone #E3C99A, orange #E8833A. Bold, simple shapes, plain white background. No text.
+```
+Negative: `igloo, dome, beehive, regular bricks, rounded top, door, wifi symbol, yellow, text, gradients, 3D, photorealistic`
+
+Los prompts A, B y C de abajo son los originales, por si quieres otras variantes.
 
 **Idea**: un talaiot estilizado (torre troncocónica de piedras grandes) del que
 salen ondas, como una antena de radio: la torre prehistórica que comunica.
@@ -84,8 +95,8 @@ Very simple, soft background for a computer boot screen: smooth vertical gradien
 ```
 
 ## 6. Animación de arranque (Plymouth)
-No hace falta generar nada: uso el **logo (prompt A)** sobre fondo azul liso y le
-añado las ondas animadas. Solo necesito el logo final.
+No hace falta generar nada: uso la **ilustración del talaiot** sobre fondo azul
+liso, con el logo de Renou OS debajo, y le añado las ondas animadas.
 
 ---
 
@@ -116,7 +127,7 @@ Proporción **1:1**, 1024×1024.
 ---
 
 ## Qué tienes que devolverme
-- Logo elegido (y si puedes, también en fondo transparente).
+- Ilustración del talaiot elegida (si puedes, también con fondo transparente).
 - Fondo principal, minimalista y nocturno.
 - Fondo de arranque/entrada.
 - Las 8 diapositivas.

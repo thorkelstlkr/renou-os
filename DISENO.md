@@ -108,7 +108,17 @@ instalarlos si se van a usar sus funciones:
   añade el punto prehistórico, como origen de toda la cultura balear.
   Candidatos para siguientes versiones: Talaia, Xeremia, Trempó, Bauxa, Rondalla,
   Tramuntana, Pa amb oli.
-- Estilo visual **mar y costa**: azules del Mediterráneo, calas y talaias.
+- **Marca fija (igual en todas las versiones)**: el logo de la Associació Renou
+  (bocadillo amarillo `#FFD23F`, texto negro `#161616`, tipografía libre Unbounded 900)
+  con el texto **"Renou OS"** dentro del bocadillo (R mayúscula), sin fondo.
+  Icono pequeño: bocadillo con **"R"**. Archivos en `grafica/marca/` (SVG generados
+  con `grafica/herramientas/logo.py`). Los acentos fijos de la interfaz (botones,
+  menús) van en amarillo/negro de Renou.
+- **Imagen de cada versión**: la 1.0 Talaiot usa una **ilustración del talaiot**
+  (piedras grandes e irregulares, parte de arriba plana; que no parezca un iglú)
+  en estilo **mar y costa** (azules del Mediterráneo, calas y talaias) para la
+  pantalla de arranque (splash), el fondo de escritorio y la portada del instalador.
+  Cada versión cambia ilustración y paleta; la marca no.
 - **Parte gráfica**: Kike quiere que le dé los **prompts preparados** para generar
   las imágenes (logo, fondos, arranque, instalador...), no generarlas yo.
 - Imagen propia completa: logo, fondos, pantalla de arranque (GRUB/Plymouth),
@@ -119,7 +129,7 @@ instalarlos si se van a usar sus funciones:
   publica en **Releases**. El servidor de casa solo para pruebas.
 
 ## Pendiente de decidir / comprobar
-- Logo de Renou OS y paleta exacta de azules.
+- Ilustración definitiva del talaiot (versión 1.0).
 - Cómo encaja la persistencia en USB (no elegida: solo vivo + instalable).
 - Gestor de actualizaciones y tienda concretos (probar en la primera ISO de prueba).
 - Tamaño final de la ISO: sin Kdenlive ni OBS, con Cinnamon + XFCE, estimado en unos 3,2 GB; medirlo en
