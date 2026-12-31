@@ -1,5 +1,12 @@
 # Renou OS 1.0 Talaiot — prompts para la parte gráfica
 
+> **Estado (2026-12-31): las 11 imágenes generadas y elegidas** están en
+> `grafica/originales/` (talaiot, fondos principal y nocturno, 8 diapositivas).
+> Las diapositivas salieron en estilo **ilustración de cartel de viajes retro**
+> (no "flat vector"); a partir de la 2 se pidieron así para que fueran a juego.
+> El fondo minimalista, el fondo de arranque/entrada y los iconos los hago en
+> vector (no se generan). Lo de abajo son los prompts originales de referencia.
+
 Estilo común: **mar y costa de Mallorca**, con el **talaiot** como protagonista.
 Los prompts están en inglés porque los generadores funcionan mejor así.
 
