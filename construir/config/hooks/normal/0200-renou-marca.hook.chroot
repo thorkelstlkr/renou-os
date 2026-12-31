@@ -47,3 +47,14 @@ done
 # Iconos y tipografías propias
 gtk-update-icon-cache -f /usr/share/icons/hicolor || true
 fc-cache -f >/dev/null 2>&1 || true
+
+# Instalador: solo el icono de Renou OS (fuera el «Install Debian» del escritorio)
+rm -f /etc/xdg/autostart/calamares-desktop-icon.desktop
+if [ -f /usr/share/applications/calamares-install-debian.desktop ]; then
+    echo "NoDisplay=true" >> /usr/share/applications/calamares-install-debian.desktop
+fi
+
+# IAQ-Gest solo trae el icono a 1024 px, que el tema hicolor no busca
+if [ -f /usr/share/icons/hicolor/1024x1024/apps/iaraque-gestio.png ]; then
+    cp /usr/share/icons/hicolor/1024x1024/apps/iaraque-gestio.png /usr/share/pixmaps/iaraque-gestio.png
+fi

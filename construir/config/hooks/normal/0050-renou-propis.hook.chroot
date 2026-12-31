@@ -1,0 +1,9 @@
+#!/bin/sh
+# Instala los programas propios (RIARS, IAQ-Gest, ArtCraft) y las piezas de LMDE
+# que construir.sh ha descargado y verificado (propis.txt).
+set -e
+apt-get install -y --no-install-recommends /var/cache/renou-debs/*.deb
+rm -rf /var/cache/renou-debs
+for p in riars iaraque-gestio artcraft-launcher mint-themes mint-y-icons; do
+    dpkg -s "$p" >/dev/null 2>&1 || { echo "ERROR: no se ha instalado $p" >&2; exit 1; }
+done

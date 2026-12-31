@@ -9,7 +9,7 @@ terminal-font: "DM Sans Regular 18"
 
 # Emblema del talaiot
 + image {
-        top = 12%
+        top = 50%-260
         left = 50%-80
         width = 160
         height = 160
@@ -20,16 +20,16 @@ terminal-font: "DM Sans Regular 18"
 + boot_menu {
         left = 50%-350
         width = 700
-        top = 12%+200
-        height = 100%-12%-300
+        top = 50%-92
+        height = 50%-20
         item_font = "DM Sans Regular 26"
         item_color = "#F7F4EC"
         selected_item_font = "DM Sans Regular 26"
         selected_item_color = "#161616"
         selected_item_pixmap_style = "sel_*.png"
-        item_height = 52
+        item_height = 46
         item_padding = 28
-        item_spacing = 14
+        item_spacing = 6
         icon_width = 0
         icon_height = 0
         item_icon_space = 0

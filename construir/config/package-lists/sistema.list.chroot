@@ -1,0 +1,34 @@
+# Piezas que normalmente llegan como «recomendadas». Renou OS construye sin
+# recomendados (para ser ligero), así que aquí van las imprescindibles.
+# Usuario del USB en vivo
+user-setup
+# Servidor gráfico
+xserver-xorg
+xserver-xorg-core
+xserver-xorg-video-all
+xserver-xorg-input-all
+x11-xserver-utils
+x11-utils
+xdg-user-dirs
+xdg-utils
+# Sesión, permisos y discos
+dbus-x11
+dbus-user-session
+polkitd
+pkexec
+mate-polkit
+udisks2
+upower
+gvfs
+gvfs-fuse
+tumbler
+gnome-keyring
+libpam-gnome-keyring
+# Aspecto (temas GTK de Mint)
+adwaita-icon-theme
+gnome-themes-extra
+gtk2-engines-murrine
+gtk2-engines-pixbuf
+libreoffice-style-colibre
+# Ayuda para el modo segur y máquinas virtuales
+spice-vdagent

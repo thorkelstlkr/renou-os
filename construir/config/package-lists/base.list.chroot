@@ -14,6 +14,7 @@ calamares
 calamares-settings-debian
 desktop-base
 zram-tools
+zstd
 unattended-upgrades
 # Firmware y microcódigo para que funcione en cualquier PC
 firmware-linux

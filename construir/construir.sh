@@ -13,12 +13,13 @@ set -e
 export DEBIAN_FRONTEND=noninteractive
 apt-get update -qq
 apt-get install -y -qq live-build python3-pil curl ca-certificates >/dev/null
-rm -rf obra && mkdir obra
+# Se conserva obra/cache (paquetes ya descargados) para que la siguiente vez vaya más rápido
+mkdir -p obra && find obra -mindepth 1 -maxdepth 1 ! -name cache -exec rm -rf {} +
 cp -a auto config obra/
 python3 grafics.py ../grafica obra/config
-mkdir -p obra/config/packages.chroot
+mkdir -p obra/config/includes.chroot/var/cache/renou-debs
 grep -v "^#" propis.txt | grep . | while read url huella; do
-    f="obra/config/packages.chroot/$(basename "$url")"
+    f="obra/config/includes.chroot/var/cache/renou-debs/$(basename "$url")"
     curl -fsSL --retry 3 -o "$f" "$url"
     echo "$huella  $f" | sha256sum -c --quiet || { echo "Huella incorrecta: $url"; exit 1; }
 done

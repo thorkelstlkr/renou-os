@@ -18,6 +18,14 @@ if [ ! -e "$marca" ]; then
         gio set -t string "$escritorio/$f" metadata::xfce-exe-checksum \
             "$(sha256sum "$escritorio/$f" | cut -d' ' -f1)" 2>/dev/null || true
     done
+    # Fondo de Renou en todas las pantallas
+    fons=/usr/share/backgrounds/renou/principal-1920x1080.jpg
+    for m in $(xrandr --listmonitors 2>/dev/null | awk 'NR>1{print $NF}') Default; do
+        for w in 0 1 2 3; do
+            xfconf-query -c xfce4-desktop -n -t string \
+                -p /backdrop/screen0/monitor$m/workspace$w/last-image -s "$fons" 2>/dev/null || true
+        done
+    done
     touch "$marca"
 fi
 # Modo ligero automático: con menos de 3,5 GB de RAM, sin compositor
@@ -28,5 +36,5 @@ fi
 # Opción «Instal·lar Renou OS» del menú de arranque: abre el instalador una sola vez
 if grep -qw "renou-instal-la" /proc/cmdline && [ ! -e /run/user/$(id -u)/renou-instal-la ]; then
     touch /run/user/$(id -u)/renou-instal-la 2>/dev/null
-    (sleep 3; install-debian) &
+    (sleep 3; calamares-install-debian) &
 fi
