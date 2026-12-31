@@ -160,6 +160,13 @@ instalarlos si se van a usar sus funciones:
 - Repositorio propio en GitHub; la ISO se construye con **GitHub Actions** y se
   publica en **Releases**. El servidor de casa solo para pruebas.
 
+## Propuesta pendiente: aprovechar LMDE 7
+Linux Mint Debian Edition 7 "Gigi" (octubre de 2025) está basada en Debian 13 y
+trae Cinnamon con todas las herramientas de Mint (mintupdate, mintinstall,
+mintwelcome, mint-themes, instalador), con licencia GPL. Opciones:
+(a) seguir con Debian 13 y tomar de LMDE solo esos paquetes; (b) partir de LMDE 7.
+Pendiente de que Kike decida. Ver `educacio/ALTERNATIVAS.md`.
+
 ## Pendiente de decidir / comprobar
 - Ilustración definitiva del talaiot (versión 1.0).
 - Cómo encaja la persistencia en USB (no elegida: solo vivo + instalable).
