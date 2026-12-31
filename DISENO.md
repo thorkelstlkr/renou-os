@@ -145,9 +145,7 @@ instalarlos si se van a usar sus funciones:
 - **Marca fija (igual en todas las versiones)**: el logo de la Associació Renou
   (bocadillo amarillo `#FFD23F`, texto negro `#161616`, tipografía libre Unbounded 900)
   con el texto **"Renou OS"** dentro del bocadillo (R mayúscula), sin fondo.
-  Icono del sistema (menú, instalador, «acerca de»): el mismo bocadillo con
-  **"Renou"** y **"OS"** en dos líneas (`grafica/herramientas/icono_sistema.py`);
-  ya no se usa la «R» sola. Archivos en `grafica/marca/` (SVG generados
+  Icono pequeño: bocadillo con **"R"**. Archivos en `grafica/marca/` (SVG generados
   con `grafica/herramientas/logo.py`). Los acentos fijos de la interfaz (botones,
   menús) van en amarillo/negro de Renou.
 - **Imagen de cada versión**: la 1.0 Talaiot usa una **ilustración del talaiot**
