@@ -73,6 +73,11 @@ Programas propuestos (por confirmar con Kike):
   equipo del profesor) y **equipos que se restauran solos al reiniciar** para
   ordenadores compartidos (método por decidir).
 
+Piezas de **LliureX**: se toma todo lo que tiene licencia libre declarada y se
+adapta lo necesario (Kike, 2026-12-31). Inventario y reglas en `educacio/LLIUREX.md`.
+Lo que no tiene licencia (modo examen, filtro Guard, restauración de aulas...)
+queda pendiente de pedir permiso al equipo de LliureX.
+
 ## Programas propios (de serie)
 - **IAQ-Gest** (github.com/thorkelstlkr/iaq-gest, .deb amd64). **Acceso directo en
   el escritorio desde el primer momento.**
