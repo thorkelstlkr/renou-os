@@ -1,0 +1,29 @@
+zero-lliurex-deskreen (0.3.24) noble; urgency=medium
+
+  * Hide intallation from Zero-Center.
+
+ -- Daniel Duran <daduve@gmail.com>  Fri, 02 May 2025 10:10:11 +0200
+
+zero-lliurex-deskreen (0.3.23) noble; urgency=medium
+
+  * Initial release for Noble
+
+ -- Juan Ramon Pelegrina <juapesai@hotmail.com>  Mon, 23 Sep 2024 08:51:41 +0200
+
+zero-lliurex-deskreen (0.2.23) jammy; urgency=medium
+
+  * first jammy release
+
+ -- Hector Garcia Huerta <hectorgh@gmail.com>  Wed, 24 Jan 2024 10:57:32 +0100
+
+zero-lliurex-deskreen (0.2) lliurex22; urgency=medium
+
+  * Allow teachers 
+
+ -- Raul Rodrigo Segura <raurodse@gmail.com>  Wed, 15 Jun 2022 18:59:45 +0200
+
+zero-lliurex-deskreen (0.1) focal; urgency=medium
+
+  * Initial release.
+
+ -- Daniel Duran Vecino <daduve@gmail.com>  Tue, 10 Mar 2020 09:15:25 +0100

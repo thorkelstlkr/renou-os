@@ -1,0 +1,20 @@
+{
+
+	"type":"mix",
+
+	"pkg_list": [{"name":"org.audacityteam.Audacity","custom_name":"Audacity Audio editor (flatpak version)","custom_icon":"audacity.png","type":"flatpak"},{"name":"webcamoid","custom_name":"Webcamoid Webcam capture.","custom_icon":"webcamoid.png","type":"apt"},{"name":"cheese","custom_name":"Cheese webcam","custom_icon":"cheese.png","type":"apt"},{"name":"kdenlive","custom_name":"Kdenlive Video Editor","custom_icon":"kdenlive.png","type":"apt"},{"name":"obs-studio","custom_name":"OBS Studio video recording and live streaming","custom_icon":"obs-studio.png","type":"apt"},{"name":"org.shotcut.Shotcut","custom_name":"ShotCut Video Editor","custom_icon":"shotcut.png","type":"flatpak"},{"name":"openshot-qt","custom_name":"OpenShot Video Editor","custom_icon":"openshot.png","type":"apt"},{"name":"handbrake","custom_name":"Handbrake Media Converter","custom_icon":"handbrake.png","type":"apt"},{"name":"ubuntu-restricted-extras","custom_name":"Ubuntu Restricted Extras, commonly used media codecs and fonts.","custom_icon":"codecs.png","type":"apt"},{"name":"libdvdnav4","custom_name":"Libdvdnav4 DVD Navigation Library","custom_icon":"libdvdnav.png","type":"apt"},{"name":"libdvd-pkg","custom_name":"Libdvd-pkg DVD video playing library","custom_icon":"libdvdpkg.png","type":"apt"},{"name":"gstreamer1.0-plugins-bad","custom_name":"Gstreamer 1.0 Plugins-Bad, plugin to install codecs.","custom_icon":"gstreamer-bad.png","type":"apt"},{"name":"gstreamer1.0-plugins-ugly","custom_name":"Gstreamer 1.0 Plugins-Ugly, plugin to install codecs.","custom_icon":"gstreamer.png","type":"apt"},{"name":"pitivi","custom_name":"Pitivi, a video editor based on Gstreamer Editing service","custom_icon":"pitivi.png","type":"apt"},{"name":"subtitleeditor","custom_name":"Subtitle Editor, tool to edit subtitiles","custom_icon":"subtitleeditor.png","type":"apt"},{"name":"synfigstudio","custom_name":"Synfig Studio, 2d animation software","custom_icon":"synfigstudio.png","type":"apt"},{"name":" com.github.vkohaupt.vokoscreenNG","custom_name":"Vokoscreen, a desktop recording","custom_icon":"vokoscreen.png","type":"flatpak"}],
+
+	"repository": [{"url":"deb http://ppa.launchpad.net/openshot.developers/ppa/ubuntu noble main"},{"url":"deb http://archive.ubuntu.com/ubuntu/ noble main multiverse restricted universe"},{"url":"deb http://archive.ubuntu.com/ubuntu/ noble-updates main multiverse restricted universe"},{"url":"deb http://ppa.launchpad.net/stebbins/handbrake-releases/ubuntu focal main"}],
+
+	"script": {"name":"/usr/share/llx-edition-studio/llx-edition-studio_script", "remove":true},
+
+	"zomando":"llx-edition-studio",
+
+	"custom_icon_path":"/usr/share/llx-edition-studio/",
+
+	"selection_enabled":{"active":true,"all_selected":false},
+
+	"wiki": "https://wiki.edu.gva.es/lliurex/tiki-index.php?page=LlX+Edition+Studio"
+
+
+	}

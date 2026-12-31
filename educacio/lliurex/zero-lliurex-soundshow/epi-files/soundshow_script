@@ -1,0 +1,36 @@
+#!/bin/bash
+
+
+ACTION="$1"
+
+shift
+PACKAGE_LIST=$@
+
+case $ACTION in
+
+	getStatus)
+		[ -e /opt/SoundShow/SoundShow.x86_64 ] && echo 0 || echo 1	
+			
+	;;
+
+	
+	installPackage)
+		f=$(mktemp)
+		fname=$(basename $f).zip
+		/usr/share/zero-lliurex-soundshow/soundshow-downloader.py $f
+		d=$(mktemp -d)
+		mv $f ${d}/${fname}
+		cd $d
+		unzip $fname
+		mv -v SoundShow /opt
+		/usr/bin/desktop-file-install /usr/share/zero-lliurex-soundshow/app.soundshow.soundshow.desktop 
+	;;
+
+	remove)
+		
+		echo "Removing files..."
+		rm -frv /opt/SoundShow /usr/share/applications/app.soundshow.soundshow.desktop || true
+	;;		
+		
+esac
+exit 0

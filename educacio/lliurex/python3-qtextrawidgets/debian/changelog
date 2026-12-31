@@ -1,0 +1,250 @@
+python3-qtextrawidgets (1.0.1) noble; urgency=medium
+
+  * QPushInfoButton:
+  *  Increase timeout and disable ssl verify for img downloads
+
+ -- Juanma1980 <juanma1980@gmail.com>  Tue, 20 Oct 2026 12:26:22 +0200
+
+python3-qtextrawidgets (1.0.0) noble; urgency=medium
+
+  * QFlowTouchWidget:
+  *  Add parameter for spacing
+  *  showVerticalScrollBar call
+  * QStyledLabel:
+  *  Add gradient background
+  * QPushInfoButton:
+  *  Add sync and async methods for loadImg
+  *  If scroll=True layout uses three rows
+  *  Add overlay layout (shows desc in mouseOver event)
+  *  Use QScrollLabel for description
+  *  Improve sizeHint calc
+  * QSearchBox
+  *  Split signals for each source
+  * QScrollLabel
+  *  Add methods for customize inner QStyleLabel
+  * QScreenshotContainer
+  *  Add custom widgets
+  *  Optional callback for signal activated
+  * QStyledLabel
+  *  New QLabel with decorated background
+  *  Supports gradients or solid colors
+
+ -- Juanma1980 <juanma1980@gmail.com>  Thu, 03 Sep 2026 12:25:23 +0200
+
+python3-qtextrawidgets (0.6.8) noble; urgency=medium
+
+  * QStackedWindow:
+  *  Only try to load files of interest
+
+ -- Juanma1980 <juanma1980@gmail.com>  Wed, 15 Jul 2026 09:00:37 +0200
+
+python3-qtextrawidgets (0.6.7) noble; urgency=medium
+
+  * QStackedWindow:
+  *  Navigation panel maximum width relative to options
+  * QPushInfoButton:
+  *  Image size relative to button size
+
+ -- Juanma1980 <juanma1980@gmail.com>  Fri, 05 Jun 2026 12:18:11 +0200
+
+python3-qtextrawidgets (0.6.5) noble; urgency=medium
+
+  * QStackedWindow
+  *  Add method for toggle autonavigation
+
+ -- Juanma1980 <juanma1980@gmail.com>  Mon, 27 Apr 2026 08:29:19 +0200
+
+python3-qtextrawidgets (0.6.4-0llx25) noble; urgency=medium
+
+  * QPushInfoButton:
+  *  Improve layout
+
+ -- Juanma1980 <juanma1980@gmail.com>  Fri, 06 Feb 2026 14:00:33 +0100
+
+python3-qtextrawidgets (0.6.3-0llx25) noble; urgency=medium
+
+  * QFlowWidget
+  *  Improve clean method
+
+ -- Juanma1980 <juanma1980@gmail.com>  Thu, 20 Nov 2025 07:59:13 +0100
+
+python3-qtextrawidgets (0.6.2-0llx25) noble; urgency=medium
+
+  * QPushButtonInfo:
+    - Fix loading image from file
+
+ -- Juanma1980 <juanma1980@gmail.com>  Wed, 12 Nov 2025 07:54:29 +0100
+
+python3-qtextrawidgets (0.6.1-0llx25) noble; urgency=medium
+
+  * QStackedWindow:
+      - Fix scan of non existing path
+
+ -- Juanma1980 <juanma1980@gmail.com>  Tue, 11 Nov 2025 10:32:46 +0100
+
+python3-qtextrawidgets (0.6.0.3-0llx25) noble; urgency=medium
+
+  * Sync with Jammy
+
+ -- Juanma1980 <juanma1980@gmail.com>  Tue, 11 Nov 2025 10:32:23 +0100
+
+python3-qtextrawidgets (0.6.0.2-0llx25) noble; urgency=medium
+
+  * Sync with Jammy.
+  * Minor fixes
+
+ -- Juanma1980 <juanma1980@gmail.com>  Tue, 23 Sep 2025 15:56:59 +0200
+
+python3-qtextrawidgets (0.6.0-0llx25) noble; urgency=medium
+
+  * QFlowWidget
+  *   Fast mode
+  *   Fix layout total height
+  * QScreenShotContainer
+  *   Vertical layout
+  *   Fix segfault if pixmap not valid
+  * QKdeConfigWidget
+  *   Support for hex colors
+  * QStackedWindow
+  *   Fix segfault on load malformed stackedWindowItems 
+  * QSearchBox
+  *   Remove layout spacing
+  *   Check for valid QEvent before processing events
+ -- Juanma1980 <juanma1980@gmail.com>  Mon, 08 Sep 2025 11:56:34 +0200
+
+python3-qtextrawidgets (0.5.2.11-0llx25) noble; urgency=medium
+
+  * Sync with jammy
+
+ -- Juanma1980 <juanma1980@gmail.com>  Fri, 25 Jul 2025 06:12:18 +0200
+
+python3-qtextrawidgets (0.5.2.9-0llx25) noble; urgency=medium
+
+  * Sync with jammy
+
+ -- Juanma1980 <juanma1980@gmail.com>  Thu, 10 Jul 2025 12:04:58 +0200
+
+python3-qtextrawidgets (0.5.2.8-0llx25) noble; urgency=medium
+
+  * QFlowWidget
+  *   Add currentIndex
+
+ -- Juanma1980 <juanma1980@gmail.com>  Fri, 20 Jun 2025 13:32:07 +0200
+
+python3-qtextrawidgets (0.5.2.7-0llx25) noble; urgency=medium
+
+  * QStackedWindow
+  *   Minor upgrade to look&feel
+
+ -- Juanma1980 <juanma1980@gmail.com>  Thu, 19 Jun 2025 13:26:57 +0200
+
+python3-qtextrawidgets (0.5.2.6-0llx25) noble; urgency=medium
+
+  * Improve clean widgets of QFLowLayout
+
+ -- Juanma1980 <juanma1980@gmail.com>  Fri, 16 May 2025 06:36:10 +0200
+
+python3-qtextrawidgets (0.5.2.4-0llx25) noble; urgency=medium
+
+  * Sync with jammy
+
+ -- Juanma1980 <juanma1980@gmail.com>  Thu, 10 Apr 2025 09:45:10 +0200
+
+python3-qtextrawidgets (0.5.2.0-0lliurex25) noble; urgency=medium
+
+  * Sync with jammy
+
+ -- Juanma1980 <juanma1980@gmail.com>  Tue, 18 Feb 2025 07:53:34 +0200
+
+python3-qtextrawidgets (0.5.0.1-0lliurex25) noble; urgency=medium
+
+  * QSearchBox 
+  *   Add history (optional)
+  * QStackedWindowItem
+  *   Unique signals replaced with auto
+
+ -- Juanma1980 <juanma1980@gmail.com>  Tue, 01 Jan 2025 11:53:34 +0200
+
+python3-qtextrawidgets (0.5.0-0lliurex25) noble; urgency=medium
+
+  * Noble release
+  * Switch PySide6
+  * QInfoLabel
+  *   hide timeout
+  *   MSG summary
+  * QStackedWindowItem 
+  *   Add statusbar msg 
+  *   Calculate idx only for QGridLayout
+
+ -- Juanma1980 <juanma1980@gmail.com>  Tue, 03 Sep 2024 11:53:34 +0200
+
+python3-qtextrawidgets (0.4.0-0lliurex23) jammy; urgency=medium
+
+  * Full wayland support
+
+ -- Juanma1980 <juanma1980@gmail.com>  Fri, 30 Aug 2024 11:03:35 +0200
+
+python3-qtextrawidgets (0.3.4-0lliurex23) jammy; urgency=medium
+
+  * QStackedWindow: 
+  *  fail getting cursor if there's pending data under heavy workloads
+  *  Improve signal management
+
+ -- Juanma1980 <juanma1980@gmail.com>  Mon, 29 Jul 2024 23:01:44 +0200
+
+python3-qtextrawidgets (0.3.3-0lliurex23) jammy; urgency=medium
+
+  * Improve QScreenShotContainer memory footprint
+  * Align button left on QInfoLabel
+
+ -- Juanma1980 <juanma1980@gmail.com>  Wed, 24 Jul 2024 13:54:14 +0200
+
+python3-qtextrawidgets (0.3.2-0lliurex23) jammy; urgency=medium
+
+  * Add text() method to QScrollLabel
+  * FIX QScreenShotContainer when no images to show
+
+ -- Juanma1980 <juanma1980@gmail.com>  Mon, 08 Jul 2024 10:27:39 +0200
+
+python3-qtextrawidgets (0.3.1-1lliurex23) jammy; urgency=medium
+
+  * Add debug mode for qscreenshotcontainer
+
+ -- Juanma1980 <juanma1980@gmail.com>  Fri, 05 Jul 2024 10:51:56 +0200
+
+python3-qtextrawidgets (0.3.1-0lliurex23) jammy; urgency=medium
+
+  * QStackWindow: Ignore stack data if it's disabled
+
+ -- Juanma1980 <juanma1980@gmail.com>  Thu, 16 May 2024 17:43:40 +0200
+
+python3-qtextrawidgets (0.3.0-0lliurex23) jammy; urgency=medium
+
+  * QStackWindow: Portrait in grid or list mode
+  * QHotkeyButton: Show "push me" text when clicked
+  * WIP on accessibility
+
+ -- Juanma1980 <juanma1980@gmail.com>  Fri, 03 May 2024 09:34:04 +0200
+
+python3-qtextrawidgets (0.2.2-0lliurex23) jammy; urgency=medium
+
+  * Use qthreads for importing stacks in QStackedWindow
+  * Add QInfoPushButton
+
+ -- Juanma1980 <juanma1980@gmail.com>  Thu, 11 Apr 2024 12:56:52 +0200
+
+python3-qtextrawidgets (0.2.1-0lliurex23) jammy; urgency=medium
+
+  * Remove gettext from qstackedwindow
+  * Use Qlist for portrait on qstackedwindow
+
+ -- Juanma1980 <juanma1980@gmail.com>  Wed, 21 Feb 2024 11:03:22 +0100
+
+python3-qtextrawidgets (0.1) jammy; urgency=medium
+
+  * First release
+  *  QCheckableComboBox,QHotkeyButton,QInfoLabel,QScreenShotContainer,QScrollLabel
+  *  QSearchBox,QStackedWindowItem,QStackedWindow,QTableTouchWidget
+
+ -- Juanma1980 <juanma1980@gmail.com>  Tue, 16 Jan 2024 12:10:44 +0100
+

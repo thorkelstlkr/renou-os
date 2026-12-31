@@ -1,0 +1,14 @@
+{
+
+	"type":"mix",
+
+	"pkg_list": [{"name":"deskreen","custom_name":"Deskreen","custom_icon":"lliurex-deskreen.png","type":"apt"}],
+
+	"script": {"name":"/usr/share/lliurex-deskreen/lliurex-deskreen_script", "remove":true},
+	
+	"zomando":"lliurex-deskreen",
+
+	"custom_icon_path":"/usr/share/lliurex-deskreen/"
+
+
+	}

@@ -1,0 +1,606 @@
+#!/bin/bash
+
+function installVBoxUsers {
+
+	TEST=$( dpkg-query -s $1 2> /dev/null| grep Status | cut -d " " -f 4 )
+
+	if [ "$TEST" == 'installed' ];then
+		apt-get install -y cdc-mapper-vboxusers || true
+	fi
+
+}
+
+function removeVBoxUsers {
+
+	match=0
+	if dpkg -s cdc-mapper-vboxusers &>/dev/null ; then
+		apt-get remove -y cdc-mapper-vboxusers || true
+		TEST=$( dpkg-query -s cdc-mapper-vboxusers 2> /dev/null| grep Status | cut -d " " -f 4 )
+
+		if [ "$TEST" != 'installed' ];then
+			match+=1
+		fi
+	else
+		match+=1
+	fi
+
+	if [ "$match" -gt 0 ];then
+		if [ -f /usr/share/cdc-mapper/groups/vboxusers.json ];then
+			rm -f /usr/share/cdc-mapper/groups/vboxusers.json | true
+			systemctl restart cdc-mapper.service || true
+		fi
+	fi
+
+}
+
+function getMsg {
+
+	if [[ $LANG == *"valencia"* ]];then
+		msgBox="Pot descarregar VirtualBox Extension Pack accedint a\nhttps://www.virtualbox.org/wiki/Downloads"
+	elif [[ $LANG == *"es"* ]];then
+		msgBox="Puede descargar VirtualBox Extension Pack accediendo a\nhttps://www.virtualbox.org/wiki/Downloads"
+	elif [[ $LANG == *"en"* ]];then
+		msgBox="You can download VirtualBox Extension Pack from\nhttps://www.virtualbox.org/wiki/Downloads"
+	fi
+
+	echo "$msgBox"		
+
+}
+
+ACTION="$1"
+
+shift
+
+PACKAGE_LIST=$@
+
+
+# START Define variables
+NETBEANS_RELEASE=14 #Must match the url for current netbeans
+DESTDOWNLOAD="/var/cache/epi-downloads"
+#ANDROID_STUDIO_URL="https://redirector.gvt1.com/edgedl/android/studio/ide-zips/3.6.3.0/"
+ANDROID_STUDIO_URL="https://redirector.gvt1.com/edgedl/android/studio/ide-zips/2024.1.2.12/"
+ANDROID_FILE="android-studio-2024.1.2.12-linux.tar.gz"
+ANDROID_DEST="/opt"
+#ATOM_DEB="atom-amd64.deb"
+#ATOM_URL="https://atom.io/download/deb"
+NETB_FILE="Apache-NetBeans-${NETBEANS_RELEASE}-bin-linux-x64.sh"
+NETB_URL="https://archive.apache.org/dist/netbeans/netbeans-installers/${NETBEANS_RELEASE}/"
+NETB_BIN="/usr/local/netbeans-${NETBEANS_RELEASE}/netbeans/bin/netbeans"
+NETB_BIN_UNINSTALL="/usr/local/netbeans-${NETBEANS_RELEASE}/uninstall.sh"
+TRACKER_URL="https://physlets.org/tracker/installers/download.php?file="
+TRACKER_FILE="Tracker-6.2.0-linux-x64-installer.run"
+TRACKER_FOLDER="/opt/tracker"
+TRACKER_UNINSTALL="/opt/tracker/uninstall_Tracker"
+export PATH=$PATH:/snap/bin
+VIRTUALBOX_URL="https://download.virtualbox.org/virtualbox/7.2.4/"
+VIRTUALBOX_FILE="virtualbox-7.2_7.2.4-170995~Ubuntu~noble_amd64.deb"
+VIRTUAL_ADITIONAL_PKGS="libqt6dbus6t64 libqt6help6 libqt6printsupport6t64 libqt6statemachine6 libqt6widgets6t64 libqt6xml6t64 qt6-scxml liblzf1 libtpms0 libsdl-ttf2.0-0"
+
+# END Define Variables
+
+case $ACTION in
+
+	getStatus)
+			
+		#START Anaconda,Android Studio Script, INTELLIJ
+			if [[ " ${PACKAGE_LIST[*]} " == *" anaconda "* ]];then
+				ret=$(/usr/share/zero-lliurex-anaconda/anaconda_script getStatus anaconda)
+				echo $ret
+			elif [[ " ${PACKAGE_LIST[*]} " == *" androidstudio "* ]]; then
+				if [ -d $ANDROID_DEST"/android-studio" ];then
+					echo 0
+				else
+					echo 1
+				fi
+			elif [[ " ${PACKAGE_LIST[*]} " == *" codium "* ]];then
+				RC=0
+				snap list codium 1>/dev/null || RC=1
+				echo $RC
+			elif [[ " ${PACKAGE_LIST[*]} " == *" netbeans "* ]]; then
+				if [ -f $NETB_BIN ];then 
+					echo 0
+				else 
+					echo 1
+				fi
+			elif [[ " ${PACKAGE_LIST[*]} " == *" intellij "* ]]; then
+				if [[ $(snap list | grep "intellij") == *"intellij"* ]];then 
+					echo 0
+				else 
+					echo 1
+				fi
+			elif [[ " ${PACKAGE_LIST[*]} " == *" eclipse "* ]]; then
+				if [[ $(snap list | grep "eclipse") == *"eclipse"* ]];then 
+					echo 0
+				else 
+					echo 1
+				fi
+				#statements
+			elif [[ " ${PACKAGE_LIST[*]} " == *" atom "* ]];then
+				TEST=$( dpkg-query -s  atom 2> /dev/null| grep Status | cut -d " " -f 4 )
+				if [ "$TEST" == 'installed' ];then
+					echo 0
+				else 
+					echo 1
+				fi
+			elif [[ " ${PACKAGE_LIST[*]} " == *" pgadmin4-web "* ]];then
+				TEST=$( dpkg-query -s  pgadmin4-web 2> /dev/null| grep Status | cut -d " " -f 4 )
+				if [ "$TEST" == 'installed' ];then
+					echo 0
+				else 
+					echo 1
+				fi
+			elif [[ " ${PACKAGE_LIST[*]} " == *" tracker "* ]]; then
+				if [ -d $TRACKER_FOLDER ];then 
+					echo 0
+				else 
+					echo 1
+				fi
+			elif [[ " ${PACKAGE_LIST[*]} " == *" wemos "* ]];then
+				TEST=$( dpkg-query -s  esptool 2> /dev/null| grep Status | cut -d " " -f 4 )
+				if [ "$TEST" == 'installed' ];then
+					echo 0
+				else 
+					echo 1
+				fi
+
+			elif [[ " ${PACKAGE_LIST[*]} " == *" virtualbox-7.2 "* ]];then
+				TEST=$( dpkg-query -s  virtualbox-7.2 2> /dev/null| grep Status | cut -d " " -f 4 )
+				if [ "$TEST" == 'installed' ];then
+					echo 0
+				else 
+					echo 1
+				fi
+
+			else
+        		echo "Not found"
+      		fi
+		#END Android Studio Script, INTELLIJ
+	;;
+		
+	download)
+			
+		#START Anaconda,Android Studio Script
+			if [[ " ${PACKAGE_LIST[*]} " == *" anaconda "* ]];then
+				/usr/share/zero-lliurex-anaconda/anaconda_script download anaconda
+				if [ $? -eq 1 ];then
+					exit 1
+				fi
+			fi
+			
+			if [[ " ${PACKAGE_LIST[*]} " == *" androidstudio "* ]]; then
+				echo "Downloading......"
+				cd ${DESTDOWNLOAD}
+				if [ -s ${DESTDOWNLOAD}"/"${ANDROID_FILE} ]
+				then
+					rm -f ${DESTDOWNLOAD}"/"${ANDROID_FILE}
+				fi
+				
+				wget ${ANDROID_STUDIO_URL}${ANDROID_FILE}
+				
+				if ! [ -s ${DESTDOWNLOAD}"/"${ANDROID_FILE} ]
+				then	
+					exit 1
+				fi 
+			fi
+		#END Android Studio Script
+
+		#START Apache Netbeans Ide Script
+			if [[ " ${PACKAGE_LIST[*]} " == *" netbeans "* ]]; then
+				echo "Downloading......"
+				cd ${DESTDOWNLOAD}
+				if [ -s ${DESTDOWNLOAD}"/"${NETB_FILE} ]
+				then
+					rm -f ${DESTDOWNLOAD}"/"${NETB_FILE}
+				fi
+				
+				wget ${NETB_URL}${NETB_FILE}
+				
+				if ! [ -s ${DESTDOWNLOAD}"/"${NETB_FILE} ]
+				then	
+					exit 1
+				fi 
+			fi
+		#END Apache Netbeans Ide Script
+
+		#START Tracker Script
+			if [[ " ${PACKAGE_LIST[*]} " == *" tracker "* ]]; then
+				echo "Downloading ${TRACKER_FILE}......"
+				cd ${DESTDOWNLOAD}
+				if [ -f ${DESTDOWNLOAD}"/"${TRACKER_FILE} ]
+				then
+					rm -f ${DESTDOWNLOAD}"/"${TRACKER_FILE} 
+				fi
+				wget ${TRACKER_URL}${TRACKER_FILE} -O ${TRACKER_FILE}
+
+				if ! [ -f ${DESTDOWNLOAD}"/"${TRACKER_FILE} ]
+				then	
+					exit 1
+				fi 
+			fi
+		#END Tracker Script
+
+		#START VirtualBox Script
+
+			if [[ " ${PACKAGE_LIST[*]} " == *" virtualbox-7.2 "* ]]; then
+				echo "Downloading ${VIRTUALBOX_FILE}......"
+				cd ${DESTDOWNLOAD}
+				if [ -f ${DESTDOWNLOAD}"/"${VIRTUALBOX_FILE} ]
+				then
+					rm -f ${DESTDOWNLOAD}"/"${VIRTUALBOX_FILE} 
+				fi
+				wget ${VIRTUALBOX_URL}${VIRTUALBOX_FILE} -O ${VIRTUALBOX_FILE}
+
+				if ! [ -f ${DESTDOWNLOAD}"/"${VIRTUALBOX_FILE} ]
+				then	
+					exit 1
+				fi 
+			fi
+
+		#END VirtualBox Script
+
+
+		#START Atom Script
+			#if [[ " ${PACKAGE_LIST[*]} " == *" atom "* ]]; then
+			#	echo "Downloading ATOM ... please wait"
+			#	cd ${DESTDOWNLOAD}
+			#	if [ -s ${DESTDOWNLOAD}"/"${ATOM_DEB} ]
+			#	then
+			#		rm -f ${DESTDOWNLOAD}"/"${ATOM_DEB}
+			#	fi
+				
+			#	wget -O ${ATOM_DEB} ${ATOM_URL}
+				
+			#	if ! [ -s ${DESTDOWNLOAD}"/"${ATOM_DEB} ]
+			#	then	
+			#		exit 1
+			#	fi 
+			#fi
+		#END Atom Script
+			
+	;;
+
+	preInstall)
+
+		#START Anaconda
+			if [[ " ${PACKAGE_LIST[*]} " == *" anaconda "* ]];then
+				/usr/share/zero-lliurex-anaconda/anaconda_script preInstall anaconda
+			fi
+		#END Anaconda
+
+		#START Pgpadmin
+			if [[ " ${PACKAGE_LIST[*]} " == *" pgadmin4 "* ]]; then
+				echo "Repository Pgadmin....."
+				if ! [ -s "/etc/apt/sources.list.d/pgdg.list" ]; then
+					wget --quiet -O - https://www.postgresql.org/media/keys/ACCC4CF8.asc | apt-key add -
+ 					sh -c 'echo "deb http://apt.postgresql.org/pub/repos/apt/ `lsb_release -cs`-pgdg main" >> /etc/apt/sources.list.d/pgdg.list'
+ 					echo "Added to my repositories list"
+ 					#apt update
+ 					#echo "Updated......."
+ 				fi
+
+			fi
+		#END Pgpadmin
+		
+		#START Android Studio Script
+			if [[ " ${PACKAGE_LIST[*]} " == *" androidstudio "* ]]; then
+				apt-get install libc6:i386 libncurses5:i386 libstdc++6:i386 lib32z1 libbz2-1.0:i386 -y
+			fi
+		#END Android Studio Script
+
+		#START Apache Netbeans IDE Script
+			if [[ " ${PACKAGE_LIST[*]} " == *" netbeans "* ]]; then
+				apt-get install openjdk-11-jdk-headless -y
+			fi
+		#END Apache Netbeans IDE Script
+
+		#START Intellij IDEA
+			if [[ " ${PACKAGE_LIST[*]} " == *" intellij "* ]]; then
+				apt-get install snapd snapd-xdg-open -y
+			fi
+		#END Intellij IDEA
+
+		#START Eclipse
+			if [[ " ${PACKAGE_LIST[*]} " == *" eclipse "* ]]; then
+				apt-get install default-jre -y
+			fi
+		#END Eclipse
+
+		#START Atom
+			if [[ " ${PACKAGE_LIST[*]} " == *" atom "* ]]; then
+				echo "****Installing atom plugins... please wait****"
+				apt install gdebi-core -y
+				echo " * * Finished * * "
+			fi
+		#END Atom
+
+		#START gitkraken
+			#if [[ " ${PACKAGE_LIST[*]} " == *" gitkraken "* ]]; then
+			#	echo "Installing gitkraken dependences... please wait"
+			#	apt update
+			#	apt install gconf2 gvfs-bin -y
+			#	apt install -f -y
+			#	echo " * * Finished * * "
+			#fi
+		#END gitkraken
+		
+		#START packettracer
+			if [[ " ${PACKAGE_LIST[*]} " == *" packettracer "* ]]; then
+				echo "Installing packettracer dependences... please wait"
+				apt update
+				apt install libxcb-xinerama0-dev libgl1-mesa-glx dialog -y
+				apt install -f -y
+				echo " * * Finished * * "
+			fi
+		#END packettracer
+
+		#START VirtualBox
+			if [[ " ${PACKAGE_LIST[*]} " == *" virtualbox-7.2 "* ]]; then
+				echo "Installing virtualbox dependences... please wait"
+				for jx in $VIRTUAL_ADITIONAL_PKGS
+				do
+					apt-get install -y $jx
+					TEST=$( dpkg-query -s $jx 2> /dev/null| grep Status | cut -d " " -f 4 )
+					if [ "$TEST" != 'installed' ];then
+						exit 1
+					fi
+				done
+			fi
+
+		#END VirtualBox
+		
+	;;
+
+	installPackage)
+
+		#START Anaconda
+		if [[ " ${PACKAGE_LIST[*]} " == *" anaconda "* ]];then
+			/usr/share/zero-lliurex-anaconda/anaconda_script installPackage anaconda
+			if [ $? -eq 1 ];then
+				exit 1
+			else
+				zero-center set-configured zero-lliurex-anaconda || true
+			fi
+		fi
+		#END Anaconda
+
+		# START Codium
+		if [[ " ${PACKAGE_LIST[*]} " == *" codium "* ]]; then
+			echo "Installing codium... please wait"
+			snap install codium --classic
+			echo " * * Finished * * "
+		fi
+		#END Codium
+
+		#START Pgpadmin
+			if [[ " ${PACKAGE_LIST[*]} " == *" pgadmin4-web "* ]]; then
+				LANG=C LANGUAGE=en DEBIAN_FRONTEND=kde apt install pgadmin4-web -y
+				echo " **************************************************"
+				echo " * configure with: /usr/pgadmin4/bin/setup-web.sh *"
+				echo " * access with: http://<YOUR_HOSTNAME>/pgadmin4/  *"
+				echo " **************************************************"
+				echo " * * Finished * * "
+			fi
+		#END Pgpadmin
+		
+		#START Android Studio Script
+
+			if [[ " ${PACKAGE_LIST[*]} " == *" androidstudio "* ]]; then
+				cd $DESTDOWNLOAD
+				echo "Installing androidstudio... please wait"
+				tar -xvf $ANDROID_FILE -C $ANDROID_DEST
+				if [ $? -eq 0 ]
+				then
+					cd $ANDROID_DEST"/android-studio/bin"
+					echo "Launching androidstudio"
+					./studio.sh &
+				else
+					rm -f $ANDROID_DEST"/android-studio/bin"
+					exit 1
+				fi
+				echo " * * Finished * * "
+			fi
+		#END Android Studio Script
+
+		#START Intellij IDEA
+			if [[ " ${PACKAGE_LIST[*]} " == *" intellij "* ]]; then
+				echo "Installing intellij-idea-community... please wait"
+				snap install intellij-idea-community --classic
+				echo " * * Finished * * "
+			fi
+		#END Intellij IDEA
+
+		#START Apache Netbeans IDE Script
+			if [[ " ${PACKAGE_LIST[*]} " == *" netbeans "* ]]; then
+				echo "Installing Apache Netbeans IDE... please wait"
+				chmod +x ${DESTDOWNLOAD}"/"${NETB_FILE}
+				${DESTDOWNLOAD}"/"${NETB_FILE} --silent
+				echo " * * Finished Apache Netbeans IDE installation * * "
+			fi
+		#END Apache Netbeans IDE Script
+
+		#START Eclipse
+			if [[ " ${PACKAGE_LIST[*]} " == *" eclipse "* ]]; then
+				echo "Installing Eclipse... please wait"
+				snap install --classic eclipse
+				echo " * * Finished * * "
+			fi
+		#END Eclipse
+
+		#START Tracker
+			if [[ " ${PACKAGE_LIST[*]} " == *" tracker "* ]]; then
+				echo "Installing Tracker... please wait"
+				chmod +x ${DESTDOWNLOAD}"/"${TRACKER_FILE}
+				${DESTDOWNLOAD}"/"${TRACKER_FILE} --installer-language es --mode unattended
+				echo " * * Finished * * "
+			fi
+		#END Tracker
+
+		#START Wemos
+			if [[ " ${PACKAGE_LIST[*]} " == *" wemos "* ]]; then
+				echo "Installing Wemod D1 R32 dependences... please wait"
+				apt update
+				apt install python3-pip esptool python3-serial -y
+				apt install -f -y
+				echo " * * Finished * * "
+			fi
+		#END Wemos
+
+		#START VirtualBox
+			if [[ " ${PACKAGE_LIST[*]} " == *" virtualbox-7.2 "* ]]; then
+				echo "Installing VirtualBox"
+				cd ${DESTDOWNLOAD}
+				dpkg -i ${VIRTUALBOX_FILE}
+				echo " * * Finished * * "
+			fi
+		#END Wemos
+
+
+		#START Atom
+			#if [[ " ${PACKAGE_LIST[*]} " == *" atom "* ]]; then
+			#	echo "****Installing atom plugins... please wait****"
+			#	gdebi ${DESTDOWNLOAD}"/"${ATOM_DEB} -n
+			#	echo " * * Finished * * "
+			#fi
+		#END Atom	
+			
+	;;	
+
+	postInstall)
+		#START Remmina
+			if [[ " ${PACKAGE_LIST[*]} " == *" remmina "* ]]; then
+				echo "Installing remmina plugins... please wait"
+				apt install remmina-plugin-rdp remmina-plugin-secret -y
+				echo " * * Finished * * "
+			fi
+		#END Remmina
+
+		#START VirtualBox
+
+			if [[ " ${PACKAGE_LIST[*]} " == *" virtualbox-7.2 "* ]]; then
+				installVBoxUsers "virtualbox-7.2"
+				apt-get install -y llx-vbox-config || true
+				msgBox=$(getMsg)
+				echo ""
+				echo "---------------------------------------------------"
+				echo "You can download VirtualBox Extension Pack from https://www.virtualbox.org/wiki/Downloads"
+				echo "---------------------------------------------------"
+				echo ""
+				kdialog --title "EPI" --msgbox "$msgBox" || true
+			fi
+
+		#END VirtualBox
+			
+	;;	
+
+	remove)
+
+		for ix in $PACKAGE_LIST	
+
+		do
+			#START Anaconda
+			if [[ " $ix " == *" anaconda "* ]];then
+				/usr/share/zero-lliurex-anaconda/anaconda_script remove anaconda
+				zero-center set-non-configured zero-lliurex-anaconda || true
+			#END Anaconda
+				
+			#START Android Studio Script
+			elif [[ " $ix " == *" androidstudio "* ]]; then
+				echo "Removing files from Android Studio..."
+				if [ -d $ANDROID_DEST"/android-studio/" ]
+				then
+					rm -rf $ANDROID_DEST"/android-studio/"
+				fi
+				echo " * * Finished * * "
+			#END Android Studio Script
+
+			#START Intellij IDEA
+			elif [[ " $ix " == *" intellij "* ]]; then
+				echo "Uninstalling intellij-idea-community... please wait"
+				snap remove intellij-idea-community
+				echo " * * Finished * * "
+			#END Intellij IDEA
+
+			#START Apache Netbeans IDE
+			elif [[ " $ix " == *" netbeans "* ]]; then
+				echo "Uninstalling Apache Netbeans IDE... please wait"
+				$NETB_BIN_UNINSTALL --silent
+				echo " * * Finished Apache Netbeans IDE * * "
+			#END Apache Netbeans IDE		
+			
+			#START Codium
+			elif [[ " $ix " == *" codium "* ]]; then
+				echo "Uninstalling Codium...please wait"
+				snap remove codium || true
+	
+			#END Codium
+			
+			#START Eclipse
+			elif [[ " $ix " == *" eclipse "* ]]; then
+				echo "Uninstalling Eclipse... please wait"
+				snap remove eclipse
+				echo " * * Finished * * "
+			#END Eclipse
+
+			#START Tracker
+			elif [[ " $ix " == *" tracker "* ]]; then
+				echo "Uninstalling Tracker... please wait"
+				if [ -f $TRACKER_UNINSTALL ]
+					then
+					chmod +x $TRACKER_UNINSTALL
+					$TRACKER_UNINSTALL --mode unattended
+				else 
+					rm -R $TRACKER_FOLDER
+				fi
+				echo " * * Finished * * "
+			#END Tracker
+
+			#START Wemos
+			elif [[ " $ix " == *" wemos "* ]]; then
+				echo "Uninstalling Wemos... please wait"
+				apt-get remove -y esptool
+				echo " * * Finished * * "
+			#END Wemos
+			elif [[ " $ix " == *" idle "* ]]; then
+				echo "Uninstalling Idle... please wait"
+				apt-get remove -y $ix
+
+				TEST=$( dpkg-query -s  $ix 2> /dev/null| grep Status | cut -d " " -f 4 )
+				if [ "$TEST" == 'installed' ];then
+					exit 1
+				else
+					apt-get remove -y idle-python3*
+				fi
+
+			elif [[ "$ix" == "virtualbox-7.2" ]];then 
+				echo "Uninstalling virtualbox... please wait"
+				apt-get purge -y $ix
+				TEST=$( dpkg-query -s $ix 2> /dev/null| grep Status | cut -d " " -f 4 )
+				if [ "$TEST" == 'installed' ];then
+					exit 1
+				else
+					removeVBoxUsers
+					apt-get purge -y llx-vbox-config || true
+				fi
+			
+			else
+				apt-get remove -y $ix
+
+				TEST=$( dpkg-query -s  $ix 2> /dev/null| grep Status | cut -d " " -f 4 )
+
+				if [ "$TEST" == 'installed' ];then
+
+					exit 1
+
+				fi
+				echo " * * Finished * * "
+			fi
+
+							
+
+		done		
+
+	;;	
+
+esac
+
+exit 0

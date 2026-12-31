@@ -1,0 +1,17 @@
+kwin-script-rgbfilter (0.9.3) noble; urgency=medium
+
+  * Migrate to kf6
+
+ -- Juanma1980 <juanma1980@gmail.com>  Wed, 25 Sep 2024 11:38:27 +0200
+
+kwin-script-rgbfilter (0.9.2-0lliurex23) jammy; urgency=medium
+
+  * Renamed
+
+ -- Juanma1980 <juanma1980@gmail.com>  Thu, 27 Jun 2024 08:30:27 +0200
+
+kwin-rgbfilter (0.9.1) jammy; urgency=medium
+
+  * Initial release. 
+
+ -- Juanma1980 <juanma1980@gmail.com>  Thu, 14 Mar 2024 11:16:55 +0100

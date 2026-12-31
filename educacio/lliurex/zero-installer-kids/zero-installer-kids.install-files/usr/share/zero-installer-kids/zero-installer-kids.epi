@@ -1,0 +1,18 @@
+{
+    "type":"mix",
+    "pkg_list": [
+        {"name":"simplayer-flash-activities","custom_name":"Educational flash activities for simplayer","custom_icon":"simplayer.png","type":"apt","key_store":"simplayer-flash-activities","addRepoKeys":false,"getStatus":false,"remove":true,"installPackage":false,"download":false,"preInstall":false,"postInstall":false},
+        {"name":"schoolmedia","custom_name":"Clipart media collection for kids","custom_icon":"schoolmedia.png","type":"apt","key_store":"schoolmedia","addRepoKeys":false,"getStatus":false,"remove":true,"installPackage":false,"download":false,"preInstall":false,"postInstall":false},
+        {"name":"rsc-jclics","custom_name":"A collection of jclic resources","custom_icon":"jclic.png","type":"apt","key_store":"rsc-jclics","addRepoKeys":false,"getStatus":false,"remove":true,"installPackage":false,"download":false,"preInstall":false,"postInstall":false},
+        {"name":"pysiogame","custom_name":"PysioGame: Educational activity pack for kids","custom_icon":"pysiogame.png","type":"apt","key_store":"pysiogame","addRepoKeys":false,"getStatus":false,"remove":true,"installPackage":false,"download":false,"preInstall":false,"postInstall":false}
+    ],
+    "repository": [
+        {"url":"deb http://es.archive.ubuntu.com/ubuntu/ noble main restricted universe multiverse"},
+        {"url":"deb http://es.archive.ubuntu.com/ubuntu/ noble-updates main restricted universe multiverse"},
+        {"url":"deb http://security.ubuntu.com/ubuntu noble-security main restricted universe multiverse"}
+    ],
+    "script": {"name":"/usr/share/zero-installer-kids/zero-installer-kids_script", "remove":true,"download":true,"getStatus":true},
+    "zomando":"zero-installer-kids",
+    "custom_icon_path":"/usr/share/zero-installer-kids/",
+    "selection_enabled":{"active":true,"all_selected":false}
+}

@@ -1,0 +1,15 @@
+Source: lliurex-jclic-biblio-shared
+Section: admin
+Priority: optional
+Maintainer: Equipo LliureX <lliurex@gva.es>
+Uploaders: Equipo LliureX <lliurex@gva.es>
+XS-Python-Version: current, >= 2.5
+Build-Depends: llxsrchelper,debhelper (>= 10)
+Standards-Version: 4.1.2
+
+Package: lliurex-jclic-biblio-shared
+Architecture: all
+Depends: ${misc:Depends}, lliurex-apache-config
+Description: JCLIC Library Connect to Apache
+ Installer for JCLIC libraries in Apache Server
+

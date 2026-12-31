@@ -1,0 +1,756 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: \n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-10-23 13:54+0200\n"
+"PO-Revision-Date: 2026-10-23 13:54+0200\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: es\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Generator: Poedit 3.4.2\n"
+"X-Poedit-Basepath: .\n"
+
+#: ../src/stacks/extras/i18n.py:5
+msgid "All"
+msgstr "Todo"
+
+#: ../src/stacks/extras/i18n.py:6
+msgid "Available"
+msgstr "Disponible"
+
+#: ../src/stacks/extras/i18n.py:7
+msgid "Assisted"
+msgstr "Asistida"
+
+#: ../src/stacks/extras/i18n.py:8
+msgid "Install"
+msgstr "Instala"
+
+#: ../src/stacks/extras/i18n.py:9
+msgid "Z-Install"
+msgstr "Instala"
+
+#: ../src/stacks/extras/i18n.py:10 ../src/stacks/extras/i18n.py:60
+msgid "Remove"
+msgstr "Elimina"
+
+#: ../src/stacks/extras/i18n.py:11
+msgid "Blocked"
+msgstr "Bloqueada"
+
+#: ../src/stacks/extras/i18n.py:12
+msgid "Unavailable"
+msgstr "Pendiente"
+
+#: ../src/stacks/extras/i18n.py:13
+msgid "Web app"
+msgstr "Web app"
+
+#: ../src/stacks/extras/i18n.py:14
+msgid "What's this?"
+msgstr "Que es açò?"
+
+#: ../src/stacks/extras/i18n.py:15
+msgid "Filter by category"
+msgstr "Filtrar por categoría"
+
+#: ../src/stacks/extras/i18n.py:16
+msgid "Certified by Appsedu"
+msgstr "Certificadas por Appsedu"
+
+#: ../src/stacks/extras/i18n.py:17
+msgid "Store was unable to get information from internet"
+msgstr "No parece haber conexión a internet"
+
+#: ../src/stacks/extras/i18n.py:18 ../src/stacks/extras/i18n.py:63
+msgid "Portrait"
+msgstr "Portada"
+
+#: ../src/stacks/extras/i18n.py:19
+msgid "Navigate through all applications"
+msgstr "Mostrar todas las aplicaciones"
+
+#: ../src/stacks/extras/i18n.py:20
+msgid ""
+"The app could not be loaded. Until included in LliureX catalogue it can't be "
+"installed"
+msgstr ""
+"No se puede cargar la aplicación. Hasta que no esté incluida en en el "
+"catálogo de <a href=\"https://portal.edu.gva.es/appsedu/\">appsedu</a> no "
+"estará disponible"
+
+#: ../src/stacks/extras/i18n.py:21
+msgid ""
+"For any question the SAI can be contacted at <a href='https://portal.edu.gva."
+"es/sai/es/inicio/'>https://portal.edu.gva.es/sai/es/inicio/</a>"
+msgstr ""
+"En caso de duda puede contactarse con el SAI en <a href='https://portal.edu."
+"gva.es/sai/es/inicio/'>https://portal.edu.gva.es/sai/es/inicio/</a>"
+
+#: ../src/stacks/extras/i18n.py:22 ../src/stacks/extras/i18n.py:37
+msgid "System apps can't be removed"
+msgstr "Aplicación de sistema. No se desinstalará"
+
+#: ../src/stacks/extras/i18n.py:23 ../src/stacks/extras/i18n.py:38
+msgid "Unknown error"
+msgstr "Error desconocido"
+
+#: ../src/stacks/extras/i18n.py:24
+msgid "App unauthorized"
+msgstr "App no autorizada"
+
+#: ../src/stacks/extras/i18n.py:25
+msgid "For more info go to"
+msgstr "Para más información ir a"
+
+#: ../src/stacks/extras/i18n.py:26
+msgid "More apps"
+msgstr "Mès apps"
+
+#: ../src/stacks/extras/i18n.py:27
+msgid "Opening"
+msgstr "Abriendo"
+
+#: ../src/stacks/extras/i18n.py:28
+msgid "Release"
+msgstr "Versión"
+
+#: ../src/stacks/extras/i18n.py:29
+msgid "Open"
+msgstr "Abre"
+
+#: ../src/stacks/extras/i18n.py:30
+msgid "See at Appsedu"
+msgstr "Mostrar en Appsedu"
+
+#: ../src/stacks/extras/i18n.py:31
+msgid "Website"
+msgstr "Sitio web"
+
+#: ../src/stacks/extras/i18n.py:32
+msgid "Nothing to show"
+msgstr "Nada que mostrar"
+
+#: ../src/stacks/extras/i18n.py:33
+msgid "Could not open"
+msgstr "No se pudo abrir"
+
+#: ../src/stacks/extras/i18n.py:34
+msgid "Error opening"
+msgstr "Error al cargar"
+
+#: ../src/stacks/extras/i18n.py:35
+msgid "There's another action in progress"
+msgstr "Ya se está realizando otra instalación"
+
+#: ../src/stacks/extras/i18n.py:36
+msgid "Authorization is required"
+msgstr "Es necesario autenticarse para gestionar la aplicación"
+
+#: ../src/stacks/extras/i18n.py:39
+msgid "Filters"
+msgstr "Filtros"
+
+#: ../src/stacks/extras/i18n.py:40
+msgid "Filter by formats and states"
+msgstr "Filtar por formatos y estados"
+
+#: ../src/stacks/extras/i18n.py:41
+msgid "Home"
+msgstr "Inicio"
+
+#: ../src/stacks/extras/i18n.py:42
+msgid "Main page"
+msgstr "Página principal"
+
+#: ../src/stacks/extras/i18n.py:43
+msgid "Blog entries"
+msgstr "Artículos del blog"
+
+#: ../src/stacks/extras/i18n.py:44
+msgid "Latest apps in appsedu"
+msgstr "Últimas aplicaciones en AppsEdu"
+
+#: ../src/stacks/extras/i18n.py:45
+msgid "Relevant categories"
+msgstr "Categorías relevantes"
+
+#: ../src/stacks/extras/i18n.py:46
+msgid "Editor's choice"
+msgstr "Selección de LliureX"
+
+#: ../src/stacks/extras/i18n.py:47
+msgid "Installed"
+msgstr "Instalado"
+
+#: ../src/stacks/extras/i18n.py:48
+msgid "Launch LliurexUp"
+msgstr "LliurexUp"
+
+#: ../src/stacks/extras/i18n.py:49
+msgid "Show applications"
+msgstr "Mostrar aplicaciones"
+
+#: ../src/stacks/extras/i18n.py:50
+msgid "Updating info"
+msgstr "Actualizando datos"
+
+#: ../src/stacks/extras/i18n.py:51
+msgid "Z·Install"
+msgstr "Instala"
+
+#: ../src/stacks/extras/i18n.py:52
+msgid "Open network settings"
+msgstr "Configurar acceso a internet"
+
+#: ../src/stacks/extras/i18n.py:53
+msgid "Origin"
+msgstr "Origen"
+
+#: ../src/stacks/extras/i18n.py:54
+msgid "Click: Show only from"
+msgstr "Click: Restringir a"
+
+#: ../src/stacks/extras/i18n.py:55
+msgid "Click: Show all applications"
+msgstr "Click: Mostrar todo"
+
+#: ../src/stacks/extras/i18n.py:56
+msgid "Downloading information, wait a moment..."
+msgstr "Obteniendo información, puede tardar un momento..."
+
+#: ../src/stacks/extras/i18n.py:57
+msgid "Upgrading application database"
+msgstr "Actualizando información"
+
+#: ../src/stacks/extras/i18n.py:58
+msgid "Loading available applications"
+msgstr "Cargando aplicaciones"
+
+#: ../src/stacks/extras/i18n.py:59
+msgid "Reload Apps"
+msgstr "Actualizar"
+
+#: ../src/stacks/extras/i18n.py:61
+msgid "Search"
+msgstr "Busca"
+
+#: ../src/stacks/extras/i18n.py:62
+msgid "Sort alphabetically"
+msgstr "Orden alfabético"
+
+#: ../src/stacks/extras/i18n.py:64
+msgid "Upgradables"
+msgstr "Actualizables"
+
+#: ../src/stacks/extras/i18n.py:65
+msgid "Updates available"
+msgstr "Actualizaciones disponibles"
+
+msgid "AudioVideo"
+msgstr "Sonido y Video"
+
+msgid "DiscBurning"
+msgstr "Grabación de discos"
+
+msgid "Audio"
+msgstr "Sonido"
+
+msgid "Midi"
+msgstr "Midi"
+
+msgid "Mixer"
+msgstr "Mezcladores"
+
+msgid "Sequencer"
+msgstr "Secuenciadores"
+
+msgid "Tuner"
+msgstr "Sintonizadores"
+
+msgid "Recorder"
+msgstr "Grabadoras"
+
+msgid "Player"
+msgstr "Reproductores"
+
+msgid "Video"
+msgstr "Video"
+
+msgid "AudioVideoEditing"
+msgstr "Edición de video y sonido"
+
+msgid "TV"
+msgstr "TV"
+
+msgid "Development"
+msgstr "Desarrollo"
+
+msgid "Building"
+msgstr "Construcciones"
+
+msgid "Debugger"
+msgstr "Debug"
+
+msgid "IDE"
+msgstr "IDE"
+
+msgid "GUIDesigner"
+msgstr "Diseño de interfaces"
+
+msgid "Profiling"
+msgstr "Perfiles"
+
+msgid "RevisionControl"
+msgstr "Control de versiones"
+
+msgid "Translation"
+msgstr "Traducciones"
+
+msgid "Database"
+msgstr "Base de datos"
+
+msgid "ProjectManagement"
+msgstr "Gestión de proyectos"
+
+msgid "WebDevelopment"
+msgstr "Desarrollo web"
+
+msgid "Education"
+msgstr "Educación"
+
+msgid "Art"
+msgstr "Arte"
+
+msgid "Construction"
+msgstr "Construcción"
+
+msgid "Music"
+msgstr "Música"
+
+msgid "Languages"
+msgstr "Idiomas"
+
+msgid "ArtificialIntelligence"
+msgstr "Inteligencia Artificial"
+
+msgid "Astronomy"
+msgstr "Astronomía"
+
+msgid "Biology"
+msgstr "Biología"
+
+msgid "Chemistry"
+msgstr "Química"
+
+msgid "ComputerScience"
+msgstr "Ciencia computacional"
+
+msgid "DataVisualization"
+msgstr "Datos"
+
+msgid "Economy"
+msgstr "Economía"
+
+msgid "Electricity"
+msgstr "Electricidad"
+
+msgid "Geography"
+msgstr "Geografía"
+
+msgid "Geology"
+msgstr "Geología"
+
+msgid "Geoscience"
+msgstr "Geociencia"
+
+#
+msgid "History"
+msgstr "Historia"
+
+msgid "Humanities"
+msgstr "Humanidades"
+
+msgid "ImageProcessing"
+msgstr "Procesamiento de imágenes"
+
+msgid "Literature"
+msgstr "Literatura"
+
+msgid "Maps"
+msgstr "Mapas"
+
+msgid "Math"
+msgstr "Matemáticas"
+
+msgid "NumericalAnalysis"
+msgstr "Análisis numérico"
+
+msgid "MedicalSoftware"
+msgstr "Software médico"
+
+msgid "Physics"
+msgstr "Física"
+
+msgid "Robotics"
+msgstr "Robótica"
+
+msgid "Spirituality"
+msgstr "Espiritualidad"
+
+msgid "Sports"
+msgstr "Deportes"
+
+msgid "ParallelComputing"
+msgstr "Computación paralela"
+
+msgid "Game"
+msgstr "Juego"
+
+msgid "ActionGame"
+msgstr "Juegos de acción"
+
+msgid "AdventureGame"
+msgstr "Juegos de aventura"
+
+msgid "ArcadeGame"
+msgstr "Juegos Arcade"
+
+msgid "BoardGame"
+msgstr "Juegos de tablero"
+
+msgid "BlocksGame"
+msgstr "Juegos de bloques"
+
+msgid "CardGame"
+msgstr "Juego de cartas"
+
+msgid "Emulator"
+msgstr "Emuladores"
+
+msgid "KidsGame"
+msgstr "Juegos infantiles"
+
+msgid "LogicGame"
+msgstr "Juegos de Lógica"
+
+msgid "RolePlaying"
+msgstr "Juegos de rol"
+
+msgid "Shooter"
+msgstr "Disparos"
+
+msgid "Simulation"
+msgstr "Simulación"
+
+msgid "SportsGame"
+msgstr "Juegos de deporte"
+
+msgid "StrategyGame"
+msgstr "Juegos de estrategia"
+
+#
+msgid "LauncherStore"
+msgstr "Lanzador"
+
+msgid "Graphics"
+msgstr "Gráficos"
+
+msgid "2DGraphics"
+msgstr "Gráficos 2D"
+
+msgid "VectorGraphics"
+msgstr "Gráficos vectoriales"
+
+msgid "RasterGraphics"
+msgstr "Gráficos Ráster"
+
+msgid "3DGraphics"
+msgstr "Gráficos 3D"
+
+msgid "Scanning"
+msgstr "Escaneado"
+
+msgid "OCR"
+msgstr "OCR"
+
+msgid "Photography"
+msgstr "Fotografía"
+
+msgid "Publishing"
+msgstr "Publicación"
+
+msgid "Viewer"
+msgstr "Visores"
+
+msgid "Network"
+msgstr "Redes"
+
+msgid "Email"
+msgstr "Correo"
+
+#
+msgid "Dialup"
+msgstr "Dial"
+
+msgid "InstantMessaging"
+msgstr "Mensajería instantánea"
+
+msgid "Chat"
+msgstr "Chat"
+
+msgid "IRCCLient"
+msgstr "IRC"
+
+msgid "Feed"
+msgstr "Origen"
+
+msgid "FileTransfer"
+msgstr "Transferencia de ficheros"
+
+msgid "HamRadio"
+msgstr "Radio"
+
+msgid "News"
+msgstr "Noticias"
+
+msgid "P2P"
+msgstr "P2P"
+
+msgid "RemoteAcces"
+msgstr "Acceso remoto"
+
+msgid "Telephony"
+msgstr "Telefonía"
+
+msgid "TelephonyTools"
+msgstr "Herramientas de telefonía"
+
+msgid "VideoConference"
+msgstr "Videoconferencia"
+
+msgid "WebBrowser"
+msgstr "Navegadores"
+
+msgid "Office"
+msgstr "Oficina"
+
+msgid "Calendar"
+msgstr "Calendario"
+
+msgid "ContactManagement"
+msgstr "Contactos"
+
+msgid "Dictionary"
+msgstr "Diccionario"
+
+msgid "Chart"
+msgstr "Gráficas"
+
+msgid "Finance"
+msgstr "Finanzas"
+
+msgid "FlowChart"
+msgstr "Gráficas"
+
+#
+msgid "PDA"
+msgstr "PDA"
+
+msgid "Presentation"
+msgstr "Presentaciones"
+
+msgid "Spreadsheet"
+msgstr "Hojas de cálculo"
+
+msgid "WordProcessor"
+msgstr "Procesadores de texto"
+
+msgid "Science"
+msgstr "Ciencia"
+
+msgid "Settings"
+msgstr "Ajustes"
+
+msgid "Security"
+msgstr "Seguridad"
+
+msgid "Accessibility"
+msgstr "Accesibilidad"
+
+msgid "System"
+msgstr "Sistema"
+
+msgid "FileTools"
+msgstr "Herrmientas"
+
+msgid "FileManager"
+msgstr "Gestión de ficheros"
+
+msgid "TerminalEmulator"
+msgstr "Terminales"
+
+msgid "FileSystem"
+msgstr "Sistema de ficheros"
+
+msgid "Monitor"
+msgstr "Monitores"
+
+msgid "Utility"
+msgstr "Utilidad"
+
+msgid "TextTools"
+msgstr "Herramientas de texto"
+
+msgid "Archiving"
+msgstr "Compresión"
+
+msgid "Compression"
+msgstr "Compresores"
+
+msgid "Calculator"
+msgstr "Calculadora"
+
+msgid "Clock"
+msgstr "Reloj"
+
+msgid "TextEditor"
+msgstr "Editores de texto"
+
+msgid "Ebook Software"
+msgstr "E-Reader"
+
+#
+msgid "Music Production"
+msgstr "Música"
+
+msgid "Informática"
+msgstr "Informática"
+
+msgid "Text Editors"
+msgstr "Editores de texto"
+
+msgid "GTK"
+msgstr "Gtk"
+
+msgid "Llengua"
+msgstr "Idiomas"
+
+msgid "Java"
+msgstr "Java"
+
+#
+msgid "Idiomes"
+msgstr "Idiomas"
+
+msgid "KDE"
+msgstr "Kde"
+
+msgid "zomando"
+msgstr "zomando"
+
+msgid "Video Apps"
+msgstr "Video"
+
+msgid "X-Utilities"
+msgstr "Utilidad"
+
+msgid "Qt"
+msgstr "Qt"
+
+#
+msgid "System Tools (NOT OS or ROMS)"
+msgstr "Sistema"
+
+msgid "LliureX-Infantil"
+msgstr "LliureX-Infantil"
+
+msgid "3D Graphics"
+msgstr "Gráficos 3D"
+
+msgid "Documentation"
+msgstr "Documentación"
+
+msgid "Inteligencia Artificial"
+msgstr "Inteligencia Artifical"
+
+msgid "X-Lliurex"
+msgstr "LliureX"
+
+msgid "Engineering"
+msgstr "Ingeniería"
+
+msgid "Graphic Apps"
+msgstr "Imagen"
+
+msgid "QT"
+msgstr "Qt"
+
+msgid "ODE"
+msgstr "ODE"
+
+msgid "Creation"
+msgstr "Creación"
+
+msgid "Video Converters"
+msgstr "Conversor de video"
+
+#
+msgid "Various Games"
+msgstr "Juegos"
+
+#
+#
+msgid "COSMIC"
+msgstr "Cosmic"
+
+msgid "GNOME"
+msgstr "Gnome"
+
+msgid "Browser"
+msgstr "Navegadores"
+
+msgid "File Management"
+msgstr "Gestión de ficheros"
+
+#
+msgid "E-Learning"
+msgstr "E-Learning"
+
+msgid "Screenshot Tools"
+msgstr "Utilidad"
+
+msgid "Education Apps"
+msgstr "Educación"
+
+msgid "Video Editors"
+msgstr "Edición de video y sonido"
+
+msgid "Chat & Messenging"
+msgstr "Mensajería instantánea"
+
+msgid "Electronics"
+msgstr "Electrónica"
+
+msgid "Utilities"
+msgstr "Utilidad"
+
+msgid "Audio Apps"
+msgstr "Sonido"
+
+msgid "Developers Apps"
+msgstr "Herramientas de desarrollo"
+
+#
+msgid "Webcam & Monitoring"
+msgstr "Video"
+
+msgid "To make changes enter your password"
+msgstr "Se requiere autenticación"
+
+#~ msgid "Authentication is required to manage software"
+#~ msgstr "Es necesario autenticarse"

@@ -1,0 +1,38 @@
+kwin-script-mousestrip (1.5.1) noble; urgency=medium
+
+  * Better defaults
+  * Bump version from Jammy
+
+ -- Juanma1980 <juanma1980@gmail.com>  Wed, 30 Sep 2026 07:36:40 +0200
+
+kwin-script-mousestrip (1.4.1-llx25) noble; urgency=medium
+
+  * Improved opacity of borders
+
+ -- Juanma1980 <juanma1980@gmail.com>  Tue, 22 Jul 2025 10:32:44 +0200
+
+kwin-script-mousestrip (1.2.2lliurex25) noble; urgency=medium
+
+  * Noble release
+  * Plasma 6 (not backward compatible)
+
+ -- Juanma1980 <juanma1980@gmail.com>  Wed, 25 Sep 2024 08:33:09 +0200
+
+kwin-script-mousestrip (1.2-1lliurex23) jammy; urgency=medium
+
+  * Use Qt.Window instead of kwin.Dialog
+
+ -- Juanma1980 <juanma1980@gmail.com>  Thu, 30 May 2024 11:21:19 +0200
+
+mousestrip (1.1.0) jammy; urgency=medium
+
+  * Wayland support
+
+ -- Juanma1980 <juanma1980@gmail.com>  Thu, 09 May 2024 10:48:40 +0200
+
+mousestrip (1.0.1) jammy; urgency=medium
+
+  * Initial release. 
+  * Show strip across all screens
+
+ -- Juanma1980 <juanma1980@gmail.com>  Thu, 14 Mar 2024 11:16:55 +0100

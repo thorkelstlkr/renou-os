@@ -1,0 +1,504 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2024-04-16 10:10+0200\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=CHARSET\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../rebostGui/stacks/details.py:24
+msgid ""
+"The app could not be loaded. Until included in LliureX catalogue it can't be "
+"installed"
+msgstr ""
+
+#: ../rebostGui/stacks/details.py:25
+msgid "Choose"
+msgstr ""
+
+#: ../rebostGui/stacks/details.py:26 ../rebostGui/stacks/details.py:38
+msgid "Details"
+msgstr ""
+
+#: ../rebostGui/stacks/details.py:27 ../rebostGui/stacks/portrait.py:21
+msgid "Navigate through all applications"
+msgstr ""
+
+#: ../rebostGui/stacks/details.py:28
+msgid "Error opening"
+msgstr ""
+
+#: ../rebostGui/stacks/details.py:29
+msgid "Unknown error"
+msgstr ""
+
+#: ../rebostGui/stacks/details.py:30
+msgid "App unauthorized"
+msgstr ""
+
+#: ../rebostGui/stacks/details.py:31
+msgid "Format"
+msgstr ""
+
+#: ../rebostGui/stacks/details.py:32
+msgid "For more info go to"
+msgstr ""
+
+#: ../rebostGui/stacks/details.py:33
+msgid "Install"
+msgstr ""
+
+#: ../rebostGui/stacks/details.py:34
+msgid "Show application detail"
+msgstr ""
+
+#: ../rebostGui/stacks/details.py:35
+msgid "Release"
+msgstr ""
+
+#: ../rebostGui/stacks/details.py:36
+msgid "Remove"
+msgstr ""
+
+#: ../rebostGui/stacks/details.py:37
+msgid "Open"
+msgstr ""
+
+#: ../rebostGui/stacks/details.py:39
+msgid "Upgrade"
+msgstr ""
+
+#: ../rebostGui/stacks/details.py:40
+msgid "Zommand not found. Open Zero-Center?"
+msgstr ""
+
+#: ../rebostGui/stacks/portrait.py:18
+msgid "All"
+msgstr ""
+
+#: ../rebostGui/stacks/portrait.py:19
+msgid "Available"
+msgstr ""
+
+#: ../rebostGui/stacks/portrait.py:20 ../rebostGui/stacks/portrait.py:27
+msgid "Portrait"
+msgstr ""
+
+#: ../rebostGui/stacks/portrait.py:22
+msgid "Filters"
+msgstr ""
+
+#: ../rebostGui/stacks/portrait.py:23
+msgid "Installed"
+msgstr ""
+
+#: ../rebostGui/stacks/portrait.py:24
+msgid "Launch LliurexUp"
+msgstr ""
+
+#: ../rebostGui/stacks/portrait.py:25
+msgid "Show applications"
+msgstr ""
+
+#: ../rebostGui/stacks/portrait.py:26
+msgid "Search"
+msgstr ""
+
+#: ../rebostGui/stacks/portrait.py:28
+msgid "Upgradables"
+msgstr ""
+
+#: ../rebostGui/stacks/portrait.py:29
+msgid "There're upgrades available"
+msgstr ""
+
+#: ../rebostGui/stacks/sources.py:18
+msgid "Clear cache"
+msgstr ""
+
+#: ../rebostGui/stacks/sources.py:19
+msgid ""
+"Remove all files from cache, as per exemple icons or another related stuff"
+msgstr ""
+
+#: ../rebostGui/stacks/sources.py:20
+msgid "Sources"
+msgstr ""
+
+#: ../rebostGui/stacks/sources.py:21
+msgid "Show software sources"
+msgstr ""
+
+#: ../rebostGui/stacks/sources.py:22
+msgid "Configure software sources"
+msgstr ""
+
+#: ../rebostGui/stacks/sources.py:23
+msgid "Configuring software sources"
+msgstr ""
+
+#: ../rebostGui/stacks/sources.py:24
+msgid "Reload catalogues"
+msgstr ""
+
+#: ../rebostGui/stacks/sources.py:25
+msgid "Reload info from sources"
+msgstr ""
+
+#: ../rebostGui/stacks/sources.py:26
+msgid "Restart database"
+msgstr ""
+
+#: ../rebostGui/stacks/sources.py:27
+msgid ""
+"Forces a refresh of all the info from sources resetting all previous stored "
+"information"
+msgstr ""
+
+#: ../rebostGui/stacks/sources.py:28
+msgid "Service could not be reloaded. Check credentials"
+msgstr ""
+
+#: ../rebostGui/stacks/sources.py:29
+msgid "Include appimages"
+msgstr ""
+
+#: ../rebostGui/stacks/sources.py:30
+msgid "Include flatpaks"
+msgstr ""
+
+#: ../rebostGui/stacks/sources.py:31
+msgid "Include native packages"
+msgstr ""
+
+#: ../rebostGui/stacks/sources.py:32
+msgid "Include snaps"
+msgstr ""
+
+#: ../rebostGui/stacks/sources.py:33
+msgid "Configuration"
+msgstr ""
+
+msgid "2DGraphics"
+msgstr ""
+
+msgid "3DGraphics"
+msgstr ""
+
+msgid "Accessibility"
+msgstr ""
+
+msgid "Administration"
+msgstr ""
+
+msgid "ArcadeGame"
+msgstr ""
+
+msgid "Archiving"
+msgstr ""
+
+msgid "Art"
+msgstr ""
+
+msgid "Astronomy"
+msgstr ""
+
+msgid "Audio"
+msgstr ""
+
+msgid "AudioVideo"
+msgstr ""
+
+msgid "AudioVideoEditing"
+msgstr ""
+
+msgid "Calculator"
+msgstr ""
+
+msgid "Chart"
+msgstr ""
+
+msgid "Chemistry"
+msgstr ""
+
+msgid "Compression"
+msgstr ""
+
+msgid "ComputerScience"
+msgstr ""
+
+msgid "ConsoleOnly"
+msgstr ""
+
+msgid "Debugger"
+msgstr ""
+
+msgid "Development"
+msgstr ""
+
+msgid "DiscBurning"
+msgstr ""
+
+msgid "Education"
+msgstr ""
+
+msgid "Electricity"
+msgstr ""
+
+msgid "Electronics"
+msgstr ""
+
+msgid "Emulator"
+msgstr ""
+
+msgid "Engineering"
+msgstr ""
+
+msgid "FORBIDDEN"
+msgstr ""
+
+msgid "FP"
+msgstr ""
+
+msgid "FileManager"
+msgstr ""
+
+msgid "FileTools"
+msgstr ""
+
+msgid "FileTransfer"
+msgstr ""
+
+msgid "Filesystem"
+msgstr ""
+
+msgid "Finance"
+msgstr ""
+
+msgid "Game"
+msgstr ""
+
+msgid "Geography"
+msgstr ""
+
+msgid "Geoscience"
+msgstr ""
+
+msgid "Graphics"
+msgstr ""
+
+msgid "IDE"
+msgstr ""
+
+msgid "KidsGame"
+msgstr ""
+
+msgid "Languages"
+msgstr ""
+
+msgid "LliureX"
+msgstr ""
+
+msgid "LliureX-Administration"
+msgstr ""
+
+msgid "LliureX-Infantil"
+msgstr ""
+
+msgid "Lliurex"
+msgstr ""
+
+msgid "LogicGame"
+msgstr ""
+
+msgid "Maps"
+msgstr ""
+
+msgid "Math"
+msgstr ""
+
+msgid "Midi"
+msgstr ""
+
+msgid "Mixer"
+msgstr ""
+
+msgid "Monitor"
+msgstr ""
+
+msgid "Multimedia"
+msgstr ""
+
+msgid "Music"
+msgstr ""
+
+msgid "Network"
+msgstr ""
+
+msgid "OCR"
+msgstr ""
+
+msgid "Office"
+msgstr ""
+
+msgid "P2P"
+msgstr ""
+
+msgid "PackageManager"
+msgstr ""
+
+msgid "Photography"
+msgstr ""
+
+msgid "Physics"
+msgstr ""
+
+msgid "Player"
+msgstr ""
+
+msgid "Publishing"
+msgstr ""
+
+msgid "RasterGraphics"
+msgstr ""
+
+msgid "Recorder"
+msgstr ""
+
+msgid "RemoteAccess"
+msgstr ""
+
+msgid "RevisionControl"
+msgstr ""
+
+msgid "Scanning"
+msgstr ""
+
+msgid "Science"
+msgstr ""
+
+msgid "Sequencer"
+msgstr ""
+
+msgid "Services"
+msgstr ""
+
+msgid "Simulation"
+msgstr ""
+
+msgid "Software"
+msgstr ""
+
+msgid "System"
+msgstr ""
+
+msgid "TV"
+msgstr ""
+
+msgid "TerminalEmulator"
+msgstr ""
+
+msgid "TextEditor"
+msgstr ""
+
+msgid "Utility"
+msgstr ""
+
+msgid "VectorGraphics"
+msgstr ""
+
+msgid "Video"
+msgstr ""
+
+msgid "Viewer"
+msgstr ""
+
+msgid "WebBrowser"
+msgstr ""
+
+msgid "X-Lliurex"
+msgstr ""
+
+msgid "X-Utilities"
+msgstr ""
+
+msgid "Zomando"
+msgstr ""
+
+msgid "accessories"
+msgstr ""
+
+msgid "admin-tools"
+msgstr ""
+
+msgid "collections"
+msgstr ""
+
+msgid "communication"
+msgstr ""
+
+msgid "desktop-gnome"
+msgstr ""
+
+msgid "desktop-kde"
+msgstr ""
+
+msgid "education"
+msgstr ""
+
+msgid "electronics"
+msgstr ""
+
+msgid "fonts"
+msgstr ""
+
+msgid "games"
+msgstr ""
+
+msgid "graphics"
+msgstr ""
+
+msgid "internet"
+msgstr ""
+
+msgid "multimedia"
+msgstr ""
+
+msgid "network"
+msgstr ""
+
+msgid "other"
+msgstr ""
+
+msgid "programming"
+msgstr ""
+
+msgid "publishing"
+msgstr ""
+
+msgid "resources"
+msgstr ""
+
+msgid "science"
+msgstr ""
+
+msgid "software"
+msgstr ""
+
+msgid "system"
+msgstr ""
+
+msgid "unknown"
+msgstr ""
+

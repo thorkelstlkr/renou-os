@@ -1,0 +1,16 @@
+#!/bin/bash
+
+set -e
+
+
+if  [ -d "/opt/JClic/projects/elteumestre_JClic_Infantil_Primaria_18/" ] ; then
+	if  [ -d "/var/www" ] ; then
+		ln -s /opt/JClic/projects/elteumestre_JClic_Infantil_Primaria_18/ /var/www/jclic
+	fi
+
+fi
+
+#DEBHELPER#
+
+exit 0
+

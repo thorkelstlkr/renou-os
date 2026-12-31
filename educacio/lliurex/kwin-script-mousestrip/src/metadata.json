@@ -1,0 +1,26 @@
+{
+    "KPackageStructure": "KWin/Script",
+    "KPlugin": {
+        "Authors": [
+            {
+                "Email": "juanma1980@gmail.com",
+                "Name": "Juanma1980"
+            }
+        ],
+        "Description": "Shows a stripe in screen to facilitate reading",
+        "Description[es]": "Muestra una guía en la pantalla para facilitar la lectura",
+        "Description[ca]": "Mostra una guia a la pantalla per facilitar la lectura",
+        "Icon": "preferences-system-windows",
+        "Id": "mousestrip",
+        "License": "GPL",
+        "Name": "Read aid",
+        "Name[es]": "Ayudante de lectura",
+        "Name[ca]": "Ajudant de lectura",
+        "Version": "1.5"
+    },
+    "X-KWin-Exclude-Listing": "true",
+    "X-Plasma-API": "declarativescript",
+    "X-KDE-ConfigModule": "kwin/effects/configs/kcm_kwin4_genericscripted",
+    "X-KWin-Config-TranslationDomain": "mousestrip",
+    "X-Plasma-MainScript": "ui/main.qml"
+}

@@ -1,0 +1,77 @@
+zero-installer-resourceapps (0.24.7) noble; urgency=medium
+
+  * Added support to launch zmd with pkg name as argument
+  
+ -- Juan Ramon Pelegrina <juapesai@hotmail.com>  Wed, 14 May 2025 12:50:38 +0200
+
+zero-installer-resourceapps (0.24.6) noble; urgency=medium
+
+  * Removed tupi from pkg list of util-media
+  
+ -- Juan Ramon Pelegrina <juapesai@hotmail.com>  Tue, 13 May 2025 13:21:16 +0200
+
+zero-installer-resourceapps (0.24.5) noble; urgency=medium
+
+  * Added key to hide zomando
+  
+ -- Juan Ramon Pelegrina <juapesai@hotmail.com>  Fri, 02 May 2025 10:38:59 +0200
+
+zero-installer-resourceapps (0.24.4) noble; urgency=medium
+
+  * Unallow students
+
+ -- Juan Ramon Pelegrina <juapesai@hotmail.com>  Mon, 14 Apr 2025 12:45:44 +0200
+
+zero-installer-resourceapps (0.24.3) noble; urgency=medium
+
+  * Initial release for Noble
+
+ -- Juan Ramon Pelegrina <juapesai@hotmail.com>  Fri, 20 Sep 2024 11:58:58 +0200
+
+zero-installer-resourceapps (0.14.3) jammy; urgency=medium
+
+  * Initial release for Jammy
+
+ -- Juan Ramon Pelegrina <juapesai@hotmail.com>  Fri, 01 Sep 2023 11:09:14 +0200
+
+zero-installer-resourceapps (0.4.3) lliurex22; urgency=medium
+
+  * Modify permissions
+
+ -- Raul Rodrigo Segura <raurodse@gmail.com>  Wed, 15 Jun 2022 19:16:13 +0200
+
+zero-installer-resourceapps (0.4.2) focal; urgency=medium
+
+  * Updated banners
+
+ -- M.Angel Juan <m.angel.juan@gmail.com>  Mon, 06 Jun 2022 14:15:43 +0200
+
+zero-installer-resourceapps (0.4.1) focal; urgency=medium
+
+  * Change util-media to multimedia section
+
+ -- M.Angel Juan <m.angel.juan@gmail.com>  Tue, 31 May 2022 12:00:48 +0200
+
+zero-installer-resourceapps (0.4) focal; urgency=medium
+
+  * Switch to gambas *-qt5 packages to avoid dependency problems
+
+ -- M.Angel Juan <m.angel.juan@gmail.com>  Mon, 16 May 2022 12:24:18 +0200
+
+zero-installer-resourceapps (0.3) focal; urgency=medium
+
+  * Fix uninstallers
+
+ -- M.Angel Juan <m.angel.juan@gmail.com>  Mon, 16 May 2022 11:42:05 +0200
+
+zero-installer-resourceapps (0.2) focal; urgency=medium
+
+  * Add alea into util-classroom
+
+ -- M.Angel Juan <m.angel.juan@gmail.com>  Tue, 03 May 2022 11:33:22 +0200
+
+zero-installer-resourceapps (0.1) focal; urgency=medium
+
+  * Initial Release.
+
+ -- M.Angel Juan <m.angel.juan@gmail.com>  Tue, 01 Mar 2022 14:59:54 +0100

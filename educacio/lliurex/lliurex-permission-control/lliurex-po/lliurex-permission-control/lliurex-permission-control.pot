@@ -1,0 +1,114 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2025-11-27 10:52+0100\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=CHARSET\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../lliurex-permission-control.install/ui/lliurex-permission-control:18
+msgid "Lliurex-Permission-Control is now running. Wait a moment and try again."
+msgstr ""
+
+#: ../lliurex-permission-control.install/ui/lliurex-permission-control:32
+msgid "You need administration privileges to run this application."
+msgstr ""
+
+#: ../lliurex-permission-control.install/ui/rsrc/ApplicationOptions.qml:27
+msgid "Permission for Students"
+msgstr ""
+
+#: ../lliurex-permission-control.install/ui/rsrc/ApplicationOptions.qml:39
+msgid "Permission for Teachers"
+msgstr ""
+
+#: ../lliurex-permission-control.install/ui/rsrc/ApplicationOptions.qml:52
+msgid "Help"
+msgstr ""
+
+#: ../lliurex-permission-control.install/ui/rsrc/StudentSettings.qml:11
+msgid "Permission available for students"
+msgstr ""
+
+#: ../lliurex-permission-control.install/ui/rsrc/StudentSettings.qml:64
+#: ../lliurex-permission-control.install/ui/rsrc/TeacherSettings.qml:64
+#: ../lliurex-permission-control.install/ui/rsrc/ChangesDialog.qml:54
+msgid "Apply"
+msgstr ""
+
+#: ../lliurex-permission-control.install/ui/rsrc/StudentSettings.qml:80
+#: ../lliurex-permission-control.install/ui/rsrc/TeacherSettings.qml:80
+#: ../lliurex-permission-control.install/ui/rsrc/ChangesDialog.qml:94
+msgid "Cancel"
+msgstr ""
+
+#: ../lliurex-permission-control.install/ui/rsrc/StudentSettings.qml:95
+#: ../lliurex-permission-control.install/ui/rsrc/TeacherSettings.qml:95
+msgid ""
+"The are pending changes to apply.\n"
+"Do you want apply the changes or discard them?"
+msgstr ""
+
+#: ../lliurex-permission-control.install/ui/rsrc/StudentSettings.qml:132
+#: ../lliurex-permission-control.install/ui/rsrc/TeacherSettings.qml:132
+msgid "Changes applied successfully"
+msgstr ""
+
+#: ../lliurex-permission-control.install/ui/rsrc/StudentSettings.qml:135
+#: ../lliurex-permission-control.install/ui/rsrc/TeacherSettings.qml:135
+msgid "An error ocurred while applying changes"
+msgstr ""
+
+#: ../lliurex-permission-control.install/ui/rsrc/StudentSettings.qml:159
+#: ../lliurex-permission-control.install/ui/rsrc/TeacherSettings.qml:159
+msgid "Apply changes. Wait a moment..."
+msgstr ""
+
+#: ../lliurex-permission-control.install/ui/rsrc/StudentSettings.qml:170
+#: ../lliurex-permission-control.install/ui/rsrc/TeacherSettings.qml:170
+msgid "Restoring previous values. Wait a moment..."
+msgstr ""
+
+#: ../lliurex-permission-control.install/ui/rsrc/StudentList.qml:50
+#: ../lliurex-permission-control.install/ui/rsrc/TeacherList.qml:50
+msgid "No permission found to configure"
+msgstr ""
+
+#: ../lliurex-permission-control.install/ui/rsrc/ListDelegateStudentItem.qml:45
+msgid "Check to remove students users from this group"
+msgstr ""
+
+#: ../lliurex-permission-control.install/ui/rsrc/ListDelegateStudentItem.qml:45
+msgid "Check to add studentes users to this group"
+msgstr ""
+
+#: ../lliurex-permission-control.install/ui/rsrc/TeacherSettings.qml:11
+msgid "Permission available for teachers"
+msgstr ""
+
+#: ../lliurex-permission-control.install/ui/rsrc/ListDelegateTeacherItem.qml:44
+msgid "Check to remove teachers users from this group"
+msgstr ""
+
+#: ../lliurex-permission-control.install/ui/rsrc/ListDelegateTeacherItem.qml:44
+msgid "Check to add teachers users to this group"
+msgstr ""
+
+#: ../lliurex-permission-control.install/ui/rsrc/Loading.qml:40
+msgid "Loading. Wait a moment..."
+msgstr ""
+
+#: ../lliurex-permission-control.install/ui/rsrc/ChangesDialog.qml:74
+msgid "Discard"
+msgstr ""

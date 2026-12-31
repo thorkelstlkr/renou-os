@@ -1,0 +1,31 @@
+kwin-script-mouseframe (1.0.1) noble; urgency=medium
+
+  * Better defaults
+
+ -- Juanma1980 <juanma1980@gmail.com>  Wed, 30 Sep 2026 07:31:52 +0200
+
+kwin-script-mouseframe (1.0-0llx25) noble; urgency=medium
+
+  * Noble release
+
+ -- Juanma1980 <juanma1980@gmail.com>  Tue, 22 Jul 2025 10:28:00 +0200
+
+kwin-script-mouseframe (0.9.3) noble; urgency=medium
+
+  * Migrate to kf6
+
+ -- Juanma1980 <juanma1980@gmail.com>  Wed, 25 Sep 2024 11:27:39 +0200
+
+kwin-script-mouseframe (0.9.2) jammy; urgency=medium
+
+  * Add displace frame from pointer
+
+ -- Juanma1980 <juanma1980@gmail.com>  Thu, 27 Jun 2024 08:05:10 +0200
+
+kwin-script-mouseframe (0.9.1) jammy-testing; urgency=medium
+
+  * Kwin script that displays a frame around the mouse pointer
+  * TODO: i18n
+
+ -- Juanma1980 <juanma1980@gmail.com>  Wed, 29 May 2024 15:45:10 +0200
+

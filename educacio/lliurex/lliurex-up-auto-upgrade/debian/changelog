@@ -1,0 +1,54 @@
+lliurex-up-auto-upgrade (2.0.7) noble; urgency=medium
+
+  * Dummy upgrade
+  
+ -- Juan Ramon Pelegrina <juapesai@hotmail.com>  Thu, 02 Apr 2026 10:27:45 +0200
+
+lliurex-up-auto-upgrade (2.0.6) noble; urgency=medium
+
+  * Refactorized to avoid problems with pkg update
+  
+ -- Juan Ramon Pelegrina <juapesai@hotmail.com>  Mon, 09 Jun 2025 12:33:40 +0200
+
+lliurex-up-auto-upgrade (2.0.5) noble; urgency=medium
+
+  * Replaced natfree-client by natfree-tie
+  
+ -- Juan Ramon Pelegrina <juapesai@hotmail.com>  Tue, 03 Jun 2025 08:05:46 +0200
+
+lliurex-up-auto-upgrade (2.0.4) noble; urgency=medium
+
+  * Improved stability
+
+ -- Juan Ramon Pelegrina <juapesai@hotmail.com>  Fri, 11 Apr 2025 08:49:01 +0200
+
+lliurex-up-auto-upgrade (2.0.3) noble; urgency=medium
+
+  * Fixed flavour detection
+
+ -- Juan Ramon Pelegrina <juapesai@hotmail.com>  Wed, 12 Mar 2025 17:05:35 +0100
+
+lliurex-up-auto-upgrade (2.0.2) noble; urgency=medium
+
+  * Added support to new LliureX model
+  * Added support to week pause
+
+ -- Juan Ramon Pelegrina <juapesai@hotmail.com>  Thu, 13 Feb 2025 13:55:07 +0100
+
+lliurex-up-auto-upgrade (2.0.1) noble; urgency=medium
+
+  * Initial release for Noble
+
+ -- Juan Ramon Pelegrina <juapesai@hotmail.com>  Wed, 18 Sep 2024 09:17:24 +0200
+
+lliurex-up-auto-upgrade (1.0.1) jammy; urgency=medium
+
+  * Fixed stop function in n4d-plugin
+  
+ -- Juan Ramon Pelegrina <juapesai@hotmail.com>  Tue, 25 Jun 2024 10:21:56 +0200
+
+lliurex-up-auto-upgrade (1.0) jammy; urgency=medium
+
+  * Initial release.
+
+ -- Juan Ramon Pelegrina <juapesai@hotmail.com>  Tue, 25 Jun 2024 09:13:12 +0200

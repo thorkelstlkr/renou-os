@@ -4,6 +4,8 @@ LliureX (Generalitat Valenciana, github.com/lliurex) tiene 583 repositorios;
 **136 declaran una licencia libre**. Revisado el 2026-12-31. Criterio de Kike:
 "toma lo que se pueda tomar y ya adaptaremos lo que necesitemos".
 
+**Código copiado (grupos 1 y 2) en `educacio/lliurex/`, sin modificar.**
+
 Reglas:
 - Solo se toma código con **licencia libre declarada** (GPL, LGPL, AGPL, MIT).
   Sin licencia explícita no se copia: se pide permiso al equipo de LliureX.
@@ -27,7 +29,7 @@ Reglas:
 | `lliurex-deskreen` | GPL-3.0 | Usar una tablet o móvil como segunda pantalla |
 | `lliurex-jclic-biblio-shared` | GPL-3.0 | Compartir la biblioteca de actividades JClic en el centro |
 | `pyromaths-qt` | GPL-3.0 | Generador de ejercicios de matemáticas |
-| `fet` | AGPL-3.0 | Horarios del centro (también está en Debian: usar el de Debian si basta) |
+| `fet` | AGPL-3.0 | Horarios del centro: se usa el paquete de Debian (no se copia, pesa 400 MB) |
 | `zero-fp`, `zero-lliurex-musica`, `zero-installer-kids`, `zero-installer-resourceapps`, `zero-lliurex-luanti`, `zero-lliurex-gambas3`, `zero-lliurex-pdfsam`, `zero-lliurex-soundshow`, `zero-lliurex-beam-studio` | GPL-3.0 | Recetas de instalación de programas educativos: se reaprovechan como "programas opcionales" del asistente |
 
 ## 2. Se toma adaptándolo (dependen de n4d, KDE o de la red de la GVA)

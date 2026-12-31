@@ -1,0 +1,12 @@
+zero-lliurex-luanti (5.16.1-0lliurex) noble; urgency=medium
+
+  * Mark app as hidden in zero center
+
+ -- Juanma1980 <juanma1980@gmail.com>  Wed, 04 Nov 2026 10:33:47 +0100
+
+zero-lliurex-luanti (5.16.1) noble; urgency=medium
+
+  * Initial release
+
+ -- Juanma1980 <juanma1980@gmail.com>  Mon, 01 Jun 2026 18:24:05 +0200
+

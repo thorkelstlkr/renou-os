@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<kcfg xmlns="http://www.kde.org/standards/kcfg/1.0"
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:schemaLocation="http://www.kde.org/standards/kcfg/1.0 http://www.kde.org/standards/kcfg/1.0/kcfg.xsd" >
+  <kcfgfile name=""/>
+
+    <group name="">
+        <entry name="BackgroundColor" type="Color">
+            <default>#ffff00</default>
+        </entry>
+        <entry name="FrameOpacity" type="Int">
+            <default>25</default>
+        </entry>
+        <entry name="FrameSize" type="Int">
+            <default>2</default>
+        </entry>
+        <entry name="BorderWidth" type="Int">
+            <default>1</default>
+        </entry>
+        <entry name="FrameType" type="String">
+            <default>"Circle"</default>
+        </entry>
+        <entry name="OffShoreX" type="Int">
+            <default>24</default>
+        </entry>
+        <entry name="OffShoreY" type="Int">
+            <default>30</default>
+        </entry>
+    </group>
+</kcfg>

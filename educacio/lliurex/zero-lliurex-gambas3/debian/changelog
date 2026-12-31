@@ -1,0 +1,18 @@
+zero-lliurex-gambas3 (3.19-1lliurex) noble; urgency=medium
+
+  * Mark app as hidden in zero-center
+
+ -- Juanma1980 <juanma1980@gmail.com>  Wed, 04 Nov 2026 10:30:00 +0100
+
+zero-lliurex-gambas3 (3.19-0lliurex) noble; urgency=medium
+
+  * Fix banner
+
+ -- Juanma1980 <juanma1980@gmail.com>  Thu, 01 Oct 2026 07:15:55 +0200
+
+zero-lliurex-gambas3 (3.19) noble; urgency=medium
+
+  * Initial release
+
+ -- Juanma1980 <juanma1980@gmail.com>  Thu, 02 Jul 2026 08:31:59 +0200
+

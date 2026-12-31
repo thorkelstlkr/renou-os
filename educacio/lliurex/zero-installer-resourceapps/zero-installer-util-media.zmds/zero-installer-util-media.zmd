@@ -1,0 +1,2 @@
+#!/bin/bash
+epi-gtk /usr/share/zero-installer-util-media/zero-installer-util-media.epi $1
