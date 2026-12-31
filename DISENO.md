@@ -40,11 +40,38 @@ Pensada para repartir a cualquier asociación.
 
 ## Una sola edición con asistente de primer arranque
 El asistente:
-1. **Elige perfil**: Gestión, Radio o ambas. Muestra/oculta programas en el menú
+1. **Elige perfil**: Gestión, Radio y/o **Educació** (combinables). Muestra/oculta programas en el menú
    y, si el equipo es la emisora, activa el servidor de RIARS.
 2. **Datos de la asociación**: nombre, logo y CIF para plantillas y configuración inicial.
 3. **Cuentas en línea**: Google Drive, correo y Tailscale paso a paso.
 4. **Guía de bienvenida**: qué programa sirve para cada cosa y enlaces a la ayuda.
+
+## Perfil "Educació" (decidido el 2026-12-31)
+No es una ISO aparte: es un **perfil más del asistente** (Gestió, Ràdio, **Educació**,
+combinables) en la misma ISO. Se diseña y construye **a la vez** que la 1.0.
+Público: **secundaria y bachillerato, profesorado y ordenadores de centros y aulas**
+(no primaria).
+
+Extras elegidos:
+- **Control parental y filtro**: tiempo de uso (Timekpr-nExT) y filtro de webs
+  mediante un DNS familiar configurable desde el asistente.
+- **Radio escolar con RIARS**: perfil de radio para centros, con programación
+  sencilla y plantillas de programas hechos por alumnos.
+- **Recursos de Baleares**: accesos a GestIB, a las plataformas educativas de la
+  Conselleria (por confirmar cuáles) y a recursos en catalán.
+- **Funcionar sin Internet**: Kiwix con la Wikipedia en catalán y otros recursos
+  sin conexión. Los contenidos se descargan desde el asistente (son varios GB:
+  no van en la ISO).
+
+Programas propuestos (por confirmar con Kike):
+- **Estudiantes**: GeoGebra (repositorio oficial, no está en Debian), Thonny
+  (Python), Arduino IDE 2 (AppImage oficial; el de Debian es antiguo), Stellarium,
+  Avogadro, Anki, Zotero (oficial), LibreOffice, GIMP, Inkscape, Audacity.
+- **Profesorado**: OpenBoard (pizarra digital), Xournal++ (corregir PDF a mano),
+  LibreOffice Impress.
+- **Aulas**: Veyon o Epoptes (ver y controlar las pantallas del aula desde el
+  equipo del profesor) y **equipos que se restauran solos al reiniciar** para
+  ordenadores compartidos (método por decidir).
 
 ## Programas propios (de serie)
 - **IAQ-Gest** (github.com/thorkelstlkr/iaq-gest, .deb amd64). **Acceso directo en
