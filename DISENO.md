@@ -106,6 +106,9 @@ queda pendiente de pedir permiso al equipo de LliureX.
   Syncthing, **Google Drive en el explorador de archivos** (cuentas en línea/gvfs).
 - **Asistencia remota**: RustDesk y Tailscale (repositorios propios de cada uno).
 - **Accesibilidad básica**: Orca, lupa y alto contraste desde el arranque.
+- **Voz sintética en catalán**: voces **Matxa del Projecte Aina**, con la
+  **variante balear por defecto** (decidido el 2026-12-31: uso no comercial,
+  con su licencia y aviso; no quedan bajo la MIT de Renou OS).
 
 ## Programas opcionales (no vienen de serie)
 Decidido el 2026-12-31: **Kdenlive y OBS Studio no se instalan de serie** (pesados

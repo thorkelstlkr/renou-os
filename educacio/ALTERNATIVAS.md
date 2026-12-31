@@ -20,10 +20,12 @@ Revisado el 2026-12-31. Para cada herramienta de LliureX que no declara licencia
 | `lliurex-easy-sites` | No hace falta: no se identifica una necesidad equivalente | — | — |
 
 ## Notas
-- **Voz balear (Matxa):** sirve para asociaciones y centros (uso no comercial),
-  pero como Renou OS se puede redistribuir libremente, no va de serie: se ofrece
-  como descarga opcional con un aviso de su condición. Las voces de Piper
-  (catalán central) sí pueden ir de serie.
+- **Voces del Projecte Aina (Matxa) — DECIDIDO (Kike, 2026-12-31):** se usan las
+  voces de Aina, **de serie**, porque Renou OS no tiene propósito comercial. La
+  voz balear es la predeterminada. Se incluye su licencia y un aviso visible:
+  las voces son libres para uso no comercial y su uso comercial requiere licencia
+  de los locutores. La licencia MIT de Renou OS **no** se aplica a las voces.
+  Piper (upc_ona/upc_pau) queda como respaldo libre sin restricciones.
 - **Hallazgo importante — LMDE 7:** Linux Mint publica una edición basada en
   **Debian 13** (LMDE 7 "Gigi", octubre de 2025) con Cinnamon y todas sus
   herramientas (mintupdate, mintinstall, mintwelcome, temas Mint-Y, instalador),

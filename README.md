@@ -39,4 +39,5 @@ ecosistema Renou.
 
 ## Licencia
 
-MIT. Los programas incluidos mantienen sus propias licencias.
+MIT. Los programas incluidos mantienen sus propias licencias. Las voces
+sintéticas Matxa del Projecte Aina solo se pueden usar sin fines comerciales.
