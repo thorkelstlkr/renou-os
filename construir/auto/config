@@ -1,0 +1,22 @@
+#!/bin/sh
+# Configuración de live-build para Renou OS 1.0 Talaiot (Debian 13 «trixie»).
+set -e
+lb config noauto \
+  --distribution trixie \
+  --architectures amd64 \
+  --archive-areas "main contrib non-free non-free-firmware" \
+  --mirror-bootstrap http://deb.debian.org/debian/ \
+  --mirror-chroot http://deb.debian.org/debian/ \
+  --mirror-binary http://deb.debian.org/debian/ \
+  --security true --updates true \
+  --binary-images iso-hybrid \
+  --bootloaders "grub-pc grub-efi" \
+  --debian-installer none \
+  --firmware-chroot true --firmware-binary true \
+  --apt-recommends false \
+  --iso-application "Renou OS" \
+  --iso-publisher "Renou OS - https://github.com/thorkelstlkr/renou-os" \
+  --iso-volume "RENOU_OS_1_0" \
+  --image-name "renou-os-1.0-talaiot" \
+  --bootappend-live "boot=live components quiet splash locales=ca_ES.UTF-8 keyboard-layouts=es timezone=Europe/Madrid username=renou user-fullname=Renou hostname=renou-os" \
+  "${@}"

@@ -1,0 +1,8 @@
+[Plymouth Theme]
+Name=Renou OS
+Description=Renou OS 1.0 Talaiot
+ModuleName=script
+
+[script]
+ImageDir=/usr/share/plymouth/themes/renou
+ScriptFile=/usr/share/plymouth/themes/renou/renou.script

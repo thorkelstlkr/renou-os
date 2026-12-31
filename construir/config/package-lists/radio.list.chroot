@@ -1,0 +1,9 @@
+# Radio y audio (RIARS va aparte, en packages.chroot)
+audacity
+kid3
+soundconverter
+ffmpeg
+vlc
+easyeffects
+qpwgraph
+sox

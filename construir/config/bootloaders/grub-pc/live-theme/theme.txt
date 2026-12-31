@@ -1,0 +1,62 @@
+# Tema de GRUB del USB en vivo de Renou OS 1.0 Talaiot (ver grafica/final/arranque/muestra-grub.png)
+desktop-image: "../splash.png"
+desktop-image-scale-method: "crop"
+desktop-color: "#0B3C5D"
+title-text: ""
+message-font: "DM Sans Regular 18"
+message-color: "#F7F4EC"
+terminal-font: "DM Sans Regular 18"
+
+# Emblema del talaiot
++ image {
+        top = 12%
+        left = 50%-80
+        width = 160
+        height = 160
+        file = "talaiot.png"
+}
+
+# Menú
++ boot_menu {
+        left = 50%-350
+        width = 700
+        top = 12%+200
+        height = 100%-12%-300
+        item_font = "DM Sans Regular 26"
+        item_color = "#F7F4EC"
+        selected_item_font = "DM Sans Regular 26"
+        selected_item_color = "#161616"
+        selected_item_pixmap_style = "sel_*.png"
+        item_height = 52
+        item_padding = 28
+        item_spacing = 14
+        icon_width = 0
+        icon_height = 0
+        item_icon_space = 0
+        scrollbar = false
+}
+
+# Ayuda de teclado y cuenta atrás
++ label {
+        top = 100%-46
+        left = 0
+        width = 100%
+        height = 20
+        text = "@KEYMAP_SHORT@"
+        align = "center"
+        color = "#8FD3D1"
+        font = "DM Sans Regular 18"
+}
++ progress_bar {
+        id = "__timeout__"
+        left = 50%-300
+        top = 100%-90
+        height = 22
+        width = 600
+        font = "DM Sans Regular 18"
+        text_color = "#161616"
+        fg_color = "#FFD23F"
+        bg_color = "#1FA2A6"
+        border_color = "#0B3C5D"
+        text = "Arrencada automàtica en %d s"
+}

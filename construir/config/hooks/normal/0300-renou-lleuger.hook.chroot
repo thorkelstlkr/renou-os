@@ -1,0 +1,14 @@
+#!/bin/sh
+# Ligereza: memoria comprimida activa; los servicios de los perfiles quedan
+# apagados hasta que el asistente de bienvenida active su perfil.
+set -e
+systemctl enable zramswap.service || true
+for s in syncthing@.service syncthing-resume.service cups-browsed.service \
+         ModemManager.service; do
+    systemctl disable "$s" 2>/dev/null || true
+done
+# Actualizaciones de seguridad automáticas
+cat > /etc/apt/apt.conf.d/20auto-upgrades <<'FI'
+APT::Periodic::Update-Package-Lists "1";
+APT::Periodic::Unattended-Upgrade "1";
+FI

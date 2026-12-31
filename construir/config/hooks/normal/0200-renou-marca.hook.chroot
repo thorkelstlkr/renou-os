@@ -1,0 +1,49 @@
+#!/bin/sh
+# Nombre y marca del sistema: Renou OS 1.0 «Talaiot» (sobre Debian 13).
+set -e
+cat > /etc/os-release <<'FI'
+PRETTY_NAME="Renou OS 1.0 Talaiot"
+NAME="Renou OS"
+VERSION_ID="1.0"
+VERSION="1.0 (Talaiot)"
+VERSION_CODENAME=trixie
+ID=renou
+ID_LIKE=debian
+HOME_URL="https://www.renou.org/"
+SUPPORT_URL="https://github.com/thorkelstlkr/renou-os"
+BUG_REPORT_URL="https://github.com/thorkelstlkr/renou-os/issues"
+LOGO=renou-os
+FI
+rm -f /usr/lib/os-release
+cp /etc/os-release /usr/lib/os-release
+echo "Renou OS 1.0 Talaiot \\n \\l" > /etc/issue
+echo "Renou OS 1.0 Talaiot" > /etc/issue.net
+
+# Arranque gráfico con el talaiot
+plymouth-set-default-theme renou
+
+# Instalador con la marca de Renou OS
+if [ -f /etc/calamares/settings.conf ]; then
+    sed -i 's/^branding:.*/branding: renou/' /etc/calamares/settings.conf
+fi
+
+# Fondo por defecto para todo lo que use el de Debian (desktop-base)
+update-alternatives --install /usr/share/images/desktop-base/desktop-background \
+    desktop-background /usr/share/backgrounds/renou/principal-1920x1080.jpg 90
+update-alternatives --set desktop-background /usr/share/backgrounds/renou/principal-1920x1080.jpg
+
+# Lanzadores del panel inferior (los busca en /etc/xdg/xfce4/panel/launcher-N)
+n=3
+for f in firefox-esr.desktop thunar.desktop iaraque-gestio.desktop RIARS.desktop; do
+    mkdir -p /etc/xdg/xfce4/panel/launcher-$n
+    if [ -e /usr/share/applications/$f ]; then
+        cp /usr/share/applications/$f /etc/xdg/xfce4/panel/launcher-$n/
+    else
+        echo "AVISO: falta /usr/share/applications/$f para el panel" >&2
+    fi
+    n=$((n+1))
+done
+
+# Iconos y tipografías propias
+gtk-update-icon-cache -f /usr/share/icons/hicolor || true
+fc-cache -f >/dev/null 2>&1 || true

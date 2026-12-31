@@ -1,0 +1,47 @@
+# Construye la ISO de Renou OS. Se lanza a mano (Actions → «Construir ISO» → Run workflow)
+# o al publicar una etiqueta v*. La ISO queda como artefacto descargable 14 días;
+# en las etiquetas se publica también en Releases, partida en trozos de 1,9 GB
+# (GitHub no admite archivos de más de 2 GB). Para unirla: cat renou-os-*.iso.part-* > renou-os.iso
+name: Construir ISO
+on:
+  workflow_dispatch:
+  push:
+    tags: ["v*"]
+permissions:
+  contents: write
+jobs:
+  iso:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 300
+    steps:
+      - name: Liberar espacio
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL
+          sudo docker image prune -af
+          df -h /
+      - uses: actions/checkout@v4
+      - name: Construir
+        run: ./construir/construir.sh
+      - name: Preparar archivos
+        run: |
+          cd construir/obra
+          iso=$(ls *.iso)
+          sha256sum "$iso" > "$iso.sha256"
+          split -b 1900M -d "$iso" "$iso.part-"
+          ls -la
+      - uses: actions/upload-artifact@v4
+        with:
+          name: renou-os-iso
+          path: |
+            construir/obra/*.iso
+            construir/obra/*.sha256
+          retention-days: 14
+          compression-level: 0
+      - name: Publicar en Releases
+        if: startsWith(github.ref, 'refs/tags/')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" --title "Renou OS $GITHUB_REF_NAME" \
+            --notes "Une els trossos: cat renou-os-*.iso.part-* > renou-os.iso (comprova-la amb el .sha256)" \
+            construir/obra/*.iso.part-* construir/obra/*.sha256

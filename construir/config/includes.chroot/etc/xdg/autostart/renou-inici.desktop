@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Renou OS: inici de sessió
+Exec=/usr/local/bin/renou-inici
+OnlyShowIn=XFCE;
+NoDisplay=true
+X-GNOME-Autostart-enabled=true

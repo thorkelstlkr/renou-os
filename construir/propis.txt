@@ -1,0 +1,10 @@
+# Paquetes que no están en Debian: URL y huella SHA-256 (se comprueba al descargar).
+# Programas propios
+https://github.com/thorkelstlkr/RIARS-Renou-Integral-Automation-Radio-Solution-/releases/download/v0.11.1/RIARS-linux-amd64.deb 55c83fdf91a7ed6bd7b57dcd4fcece129690d6c1139cd42a8f62ed33d5559b63
+https://github.com/thorkelstlkr/iaq-gest/releases/download/v1.1.0/IAQ-Gest-1.1.0-Linux-amd64.deb 243c7b64ca1031f7a5c515bad4a50f48a11c15be08010792fbe72d642fd394a0
+https://github.com/storytold/craft-launcher/releases/download/v0.21.3/artcraft-launcher-0.21.3-linux-x86_64.deb 0e8d4488a9df8242c9528103a9496c18aadc9665c26b86cf7d66a4edc66694a5
+# Piezas de LMDE 7 «gigi» (temas e iconos de Linux Mint)
+http://packages.linuxmint.com/pool/main/m/mint-themes/mint-themes_2.3.8_all.deb 7c5b71f855ec0bda74c3fa86be40a1e4d897dada1a057e3654773e38e47c93fe
+http://packages.linuxmint.com/pool/main/m/mint-x-icons/mint-x-icons_1.7.5_all.deb 217b54fb4a28630cf655799e2c95b1dfd6f4536c4977ca70724fd0b703f4e08e
+http://packages.linuxmint.com/pool/main/m/mint-y-icons/mint-y-icons_1.9.1_all.deb 56e4785ba55b14553d65a71d5821beee569b62fa47ac35b021d8edb65c0714e4
+http://packages.linuxmint.com/pool/main/x/xapp-symbolic-icons/xapp-symbolic-icons_1.0.9_all.deb dd99f740af5f4d1c374f3116748ec8e8c6ca791d2ce666e711d7f735a1b52ba5

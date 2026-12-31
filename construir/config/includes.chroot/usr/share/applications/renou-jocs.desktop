@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=Jocs de Renou
+Name[es]=Juegos de Renou
+Name[en]=Renou games
+Comment=Jocs amb sabor mallorquí
+Comment[es]=Juegos con sabor mallorquín
+Comment[en]=Games with a Mallorcan flavour
+Exec=firefox-esr --new-window https://www.renou.org/jocs
+Icon=renou-jocs
+Categories=Game;
+Terminal=false

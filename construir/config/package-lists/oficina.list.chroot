@@ -1,0 +1,26 @@
+# Oficina y trámites
+libreoffice-writer
+libreoffice-calc
+libreoffice-impress
+libreoffice-draw
+libreoffice-gtk3
+libreoffice-l10n-ca
+libreoffice-l10n-es
+libreoffice-help-ca
+libreoffice-help-es
+hunspell-ca
+hunspell-es
+hunspell-en-us
+hyphen-ca
+hyphen-es
+mythes-ca
+mythes-es
+evince
+pdfarranger
+xournalpp
+simple-scan
+cups
+system-config-printer
+printer-driver-all
+hplip
+keepassxc

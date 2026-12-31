@@ -14,22 +14,21 @@ Pensada para repartir a cualquier asociación.
 - Solo PC de 64 bits (amd64): PCs viejos o donados (2–4 GB de RAM) y PCs normales.
   Sin ARM ni 32 bits (RIARS e IAQ-Gest solo se publican para amd64).
 - ISO híbrida: **USB en vivo + instalador** (Calamares). Arranque BIOS y UEFI.
-- Escritorio: **experiencia lo más parecida posible a Linux Mint**, para que quien
-  venga de Windows no se sienta incómodo (decidido el 2026-12-31; sustituye a XFCE):
-  - **Cinnamon por defecto** (el escritorio de Mint, en Debian 13: cinnamon 6.4, Nemo).
-  - **XFCE con el mismo aspecto** como alternativa en la pantalla de entrada para
-    PCs con poca RAM (unos 200 MB más de ISO).
-  - Barra abajo, menú de inicio, iconos en el escritorio, como Mint.
-  - **Tema e iconos Mint-Y** con el acento en azul/turquesa de nuestra paleta.
-    mint-y-icons está en Debian; **mint-themes no**: se construye desde
-    github.com/linuxmint/mint-themes (GPL) y se empaqueta nosotros.
-  - **Pantalla de bienvenida** al estilo de la de Mint (aloja asistente,
-    opcionales Kdenlive/OBS y guía).
-  - **Gestor de actualizaciones** con icono de escudo en la barra, como Mint
-    (mintupdate no está en Debian: usar un indicador equivalente, p. ej.
-    package-update-indicator + unattended-upgrades, o adaptar mintupdate).
-  - **Tienda de programas** gráfica, como el Gestor de software de Mint
-    (GNOME Software u otra; mintinstall no está en Debian).
+- Escritorio (decidido el 2026-12-31, sustituye a lo anterior): de Linux Mint se
+  conserva sobre todo **la capacidad de funcionar en ordenadores ligeros**, con su
+  aspecto familiar para quien viene de Windows.
+  - **XFCE por defecto**, con aspecto de Mint (como la edición XFCE de Mint):
+    tema Mint-Y, barra abajo, menú Whisker, iconos en el escritorio.
+  - **Cinnamon opcional**, instalable desde la bienvenida para equipos potentes.
+  - Tema e iconos **Mint-Y**: mint-y-icons está en Debian; mint-themes se toma
+    de los repositorios de **LMDE 7** (base: Debian 13 + piezas de LMDE, decidido).
+- **Ligereza** (decidido el 2026-12-31):
+  - **Un solo navegador de serie** (Firefox ESR); Chromium como opcional.
+  - **Tienda ligera** (la de LliureX o mintinstall), no GNOME Software.
+  - **Servicios apagados hasta que el asistente active su perfil**: Syncthing,
+    filtro web, Veyon/Epoptes, servidor de RIARS, etc.
+  - **Modo ligero automático** con poca RAM: sin efectos visuales, memoria
+    comprimida (zram) y menos programas al arrancar.
 
 ## Idiomas
 - Menú de idioma en el arranque; **catalán por defecto**.
@@ -98,7 +97,7 @@ queda pendiente de pedir permiso al equipo de LliureX.
   Debian), PDF Arranger, Xournal++, impresoras y escáner.
 - **Comunicación**: Thunderbird, Jitsi Meet (como app), Telegram Desktop,
   acceso directo a **WhatsApp Web** en ventana propia.
-- **Navegadores**: Firefox ESR (por defecto) y Chromium.
+- **Navegadores**: Firefox ESR de serie; Chromium opcional desde la bienvenida.
 - **Diseño**: GIMP, Inkscape, Scribus.
 - **Radio y audio**: Audacity, Kid3, conversor de formatos, audio de
   baja latencia (PipeWire), qpwgraph, EasyEffects. **Sin Mixxx ni butt** (ya lo cubre RIARS).
@@ -146,7 +145,9 @@ instalarlos si se van a usar sus funciones:
 - **Marca fija (igual en todas las versiones)**: el logo de la Associació Renou
   (bocadillo amarillo `#FFD23F`, texto negro `#161616`, tipografía libre Unbounded 900)
   con el texto **"Renou OS"** dentro del bocadillo (R mayúscula), sin fondo.
-  Icono pequeño: bocadillo con **"R"**. Archivos en `grafica/marca/` (SVG generados
+  Icono del sistema (menú, instalador, «acerca de»): el mismo bocadillo con
+  **"Renou"** y **"OS"** en dos líneas (`grafica/herramientas/icono_sistema.py`);
+  ya no se usa la «R» sola. Archivos en `grafica/marca/` (SVG generados
   con `grafica/herramientas/logo.py`). Los acentos fijos de la interfaz (botones,
   menús) van en amarillo/negro de Renou.
 - **Imagen de cada versión**: la 1.0 Talaiot usa una **ilustración del talaiot**
@@ -163,16 +164,16 @@ instalarlos si se van a usar sus funciones:
 - Repositorio propio en GitHub; la ISO se construye con **GitHub Actions** y se
   publica en **Releases**. El servidor de casa solo para pruebas.
 
-## Propuesta pendiente: aprovechar LMDE 7
+## Base: Debian 13 + piezas de LMDE 7 (decidido el 2026-12-31)
 Linux Mint Debian Edition 7 "Gigi" (octubre de 2025) está basada en Debian 13 y
 trae Cinnamon con todas las herramientas de Mint (mintupdate, mintinstall,
 mintwelcome, mint-themes, instalador), con licencia GPL. Opciones:
 (a) seguir con Debian 13 y tomar de LMDE solo esos paquetes; (b) partir de LMDE 7.
-Pendiente de que Kike decida. Ver `educacio/ALTERNATIVAS.md`.
+**Decidido: (a)**. Ver `educacio/ALTERNATIVAS.md`.
 
 ## Pendiente de decidir / comprobar
 - Ilustración definitiva del talaiot (versión 1.0).
 - Cómo encaja la persistencia en USB (no elegida: solo vivo + instalable).
 - Gestor de actualizaciones y tienda concretos (probar en la primera ISO de prueba).
-- Tamaño final de la ISO: sin Kdenlive ni OBS, con Cinnamon + XFCE, estimado en unos 3,2 GB; medirlo en
+- Tamaño final de la ISO: sin Kdenlive, OBS, Chromium ni Cinnamon, estimado en unos 2,8 GB; medirlo en
   la primera construcción de prueba.

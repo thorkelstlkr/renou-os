@@ -1,0 +1,13 @@
+[Desktop Entry]
+Type=Application
+Name=Instal·la Renou OS
+Name[es]=Instalar Renou OS
+Name[en]=Install Renou OS
+Comment=Instal·la Renou OS en aquest ordinador
+Comment[es]=Instala Renou OS en este ordenador
+Comment[en]=Install Renou OS on this computer
+Exec=install-debian
+Icon=system-software-install
+Categories=System;
+Terminal=false
+NoDisplay=true

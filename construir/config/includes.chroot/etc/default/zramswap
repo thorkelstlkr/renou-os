@@ -1,0 +1,4 @@
+# Renou OS: memoria comprimida para equipos con poca RAM
+ALGO=zstd
+PERCENT=50
+PRIORITY=100

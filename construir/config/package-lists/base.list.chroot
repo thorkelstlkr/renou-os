@@ -1,0 +1,52 @@
+# Sistema base, arranque en vivo e instalador
+live-boot
+live-config
+live-config-systemd
+systemd-sysv
+sudo
+locales
+console-setup
+keyboard-configuration
+tzdata
+plymouth
+plymouth-themes
+calamares
+calamares-settings-debian
+desktop-base
+zram-tools
+unattended-upgrades
+# Firmware y microcódigo para que funcione en cualquier PC
+firmware-linux
+firmware-linux-nonfree
+firmware-misc-nonfree
+firmware-iwlwifi
+firmware-realtek
+firmware-atheros
+firmware-brcm80211
+firmware-sof-signed
+intel-microcode
+amd64-microcode
+# Red, sonido y Bluetooth
+network-manager
+network-manager-gnome
+blueman
+pipewire
+pipewire-pulse
+pipewire-alsa
+wireplumber
+pavucontrol
+# Utilidades
+curl
+wget
+rsync
+htop
+bash-completion
+p7zip-full
+unrar-free
+file-roller
+gparted
+# Tipografías
+fonts-noto-core
+fonts-noto-color-emoji
+fonts-dejavu
+fonts-liberation2

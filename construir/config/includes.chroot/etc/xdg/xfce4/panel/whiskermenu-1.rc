@@ -1,0 +1,11 @@
+button-icon=renou-os
+button-single-row=false
+show-button-title=false
+show-button-icon=true
+launcher-show-name=true
+launcher-show-description=true
+category-show-name=true
+display-recent-default=false
+position-search-alternate=true
+position-commands-alternate=true
+favorites=iaraque-gestio.desktop,RIARS.desktop,firefox-esr.desktop,thunderbird.desktop,libreoffice-writer.desktop,libreoffice-calc.desktop,thunar.desktop,renou-jocs.desktop

@@ -1,0 +1,31 @@
+# Renou OS 1.0 Talaiot: talaiot y logo sobre azul Mediterráneo
+Window.SetBackgroundTopColor(0.043, 0.235, 0.365);
+Window.SetBackgroundBottomColor(0.043, 0.235, 0.365);
+ancho = Window.GetWidth();
+alto = Window.GetHeight();
+emb = Image("talaiot.png");
+f = (alto * 0.34) / emb.GetHeight();
+emb = emb.Scale(emb.GetWidth() * f, emb.GetHeight() * f);
+s_emb = Sprite(emb);
+s_emb.SetX(ancho / 2 - emb.GetWidth() / 2);
+s_emb.SetY(alto * 0.22);
+logo = Image("logo.png");
+g = (alto * 0.09) / logo.GetHeight();
+logo = logo.Scale(logo.GetWidth() * g, logo.GetHeight() * g);
+s_logo = Sprite(logo);
+s_logo.SetX(ancho / 2 - logo.GetWidth() / 2);
+s_logo.SetY(alto * 0.64);
+# Puntos de progreso
+punto = Image("punto.png");
+for (i = 0; i < 3; i++) { p[i] = Sprite(punto); p[i].SetY(alto * 0.80); p[i].SetX(ancho / 2 - 30 + i * 24); p[i].SetOpacity(0.3); }
+t = 0;
+fun refrescar() { t++; for (i = 0; i < 3; i++) { if (Math.Int(t / 12) % 3 == i) p[i].SetOpacity(1); else p[i].SetOpacity(0.3); } }
+Plymouth.SetRefreshFunction(refrescar);
+# Contraseña (discos cifrados)
+fun pedir(pregunta, vinyetes) {
+  msg = Image.Text(pregunta + "  " + vinyetes, 1, 1, 1);
+  s_msg = Sprite(msg); s_msg.SetX(ancho / 2 - msg.GetWidth() / 2); s_msg.SetY(alto * 0.86);
+}
+Plymouth.SetDisplayPasswordFunction(pedir);
+fun mensaje(texto) { m = Image.Text(texto, 1, 1, 1); s_m = Sprite(m); s_m.SetX(ancho / 2 - m.GetWidth() / 2); s_m.SetY(alto * 0.92); }
+Plymouth.SetMessageFunction(mensaje);
