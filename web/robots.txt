@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://thorkelstlkr.github.io/renou-os/sitemap.xml
