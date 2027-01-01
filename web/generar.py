@@ -20,13 +20,14 @@ T = {
   "n_que": "Què és", "n_prog": "Programes", "n_capt": "Captures", "n_prova": "Prova-la", "n_preg": "Preguntes",
   "etiqueta": "Nova · 1.0 «Talaiot» en proves",
   "h1": "El sistema lliure per a les associacions de Mallorca",
-  "heroi": "Renou OS és un ordinador complet i gratuït per gestionar l'associació, fer ràdio i treballar cada dia. En català, fàcil per a qui ve de Windows i lleuger per als ordinadors de sempre.",
+  "heroi": "Renou OS és el sistema operatiu lliure i gratuït que converteix qualsevol ordinador, també els antics o donats, en l'eina que necessita una entitat: per gestionar l'associació, fer ràdio i treballar cada dia. És molt lleuger i funciona amb molt pocs recursos.",
+  "punts": ["Dona una segona vida a ordinadors antics o donats", "Tot el que cal, ja instal·lat i en català", "Fàcil per a qui ve de Windows"],
   "b_desc": "Descarrega Renou OS", "b_aviat": "Descàrrega, molt aviat", "b_github": "Mira-la a GitHub",
   "nota_desc": f"Versió {VERSIO} · ISO de {MIDA} · 64 bits",
   "nota_aviat": "Ara mateix s'està provant en ordinadors reals. Molt aviat es podrà descarregar aquí.",
   "alt_escriptori": "Escriptori de Renou OS amb el fons del talaiot i la cala, i les icones de Jocs de Renou, ArtCraft i IAQ Gest",
   "qui_h": "Pensat per a qui fa feina de barri",
-  "qui_p": "Renou OS neix a l'Associació Renou, al nord de Mallorca, per donar a les entitats petites el mateix que tenen les grans: un ordinador que ho té tot, sense llicències ni quotes.",
+  "qui_p": "Renou OS neix a l'Associació Renou, al nord de Mallorca, per donar a les entitats petites el mateix que tenen les grans: un sistema que ho té tot, sense llicències ni quotes i fins i tot en els ordinadors que altres descarten.",
   "q1_h": "Associacions", "q1_p": "Socis, quotes, comptabilitat, actes i subvencions amb IAQ-Gest, i tota l'oficina per als tràmits de cada dia.",
   "q2_h": "Ràdios comunitàries", "q2_p": "RIARS de sèrie: programació, falques i emissió en directe per Internet, amb les eines d'àudio que calen.",
   "q3_h": "Centres educatius", "q3_p": "El perfil Educació (en preparació) afegirà eines per a l'aula, la ràdio escolar i recursos en català.",
@@ -90,13 +91,14 @@ T = {
   "n_que": "Qué es", "n_prog": "Programas", "n_capt": "Capturas", "n_prova": "Pruébala", "n_preg": "Preguntas",
   "etiqueta": "Nueva · 1.0 «Talaiot» en pruebas",
   "h1": "El sistema libre para las asociaciones de Mallorca",
-  "heroi": "Renou OS es un ordenador completo y gratuito para gestionar la asociación, hacer radio y trabajar cada día. En catalán y castellano, fácil para quien viene de Windows y ligero para los ordenadores de siempre.",
+  "heroi": "Renou OS es el sistema operativo libre y gratuito que convierte cualquier ordenador, también los antiguos o donados, en la herramienta que necesita una entidad: para gestionar la asociación, hacer radio y trabajar cada día. Es muy ligero y funciona con muy pocos recursos.",
+  "punts": ["Da una segunda vida a ordenadores antiguos o donados", "Todo lo necesario, ya instalado y en catalán y castellano", "Fácil para quien viene de Windows"],
   "b_desc": "Descarga Renou OS", "b_aviat": "Descarga, muy pronto", "b_github": "Mírala en GitHub",
   "nota_desc": f"Versión {VERSIO} · ISO de {MIDA} · 64 bits",
   "nota_aviat": "Ahora mismo se está probando en ordenadores reales. Muy pronto se podrá descargar aquí.",
   "alt_escriptori": "Escritorio de Renou OS con el fondo del talaiot y la cala, y los iconos de Jocs de Renou, ArtCraft e IAQ Gest",
   "qui_h": "Pensado para quien trabaja en su barrio",
-  "qui_p": "Renou OS nace en la Associació Renou, en el norte de Mallorca, para dar a las entidades pequeñas lo mismo que tienen las grandes: un ordenador que lo tiene todo, sin licencias ni cuotas.",
+  "qui_p": "Renou OS nace en la Associació Renou, en el norte de Mallorca, para dar a las entidades pequeñas lo mismo que tienen las grandes: un sistema que lo tiene todo, sin licencias ni cuotas e incluso en los ordenadores que otros descartan.",
   "q1_h": "Asociaciones", "q1_p": "Socios, cuotas, contabilidad, actas y subvenciones con IAQ-Gest, y toda la oficina para los trámites de cada día.",
   "q2_h": "Radios comunitarias", "q2_p": "RIARS de serie: programación, cuñas y emisión en directo por Internet, con las herramientas de audio necesarias.",
   "q3_h": "Centros educativos", "q3_p": "El perfil Educació (en preparación) añadirá herramientas para el aula, la radio escolar y recursos en catalán.",
@@ -200,6 +202,7 @@ PLANTILLA = """<!doctype html>
           <span class="etiqueta">{etiqueta}</span>
           <h1>{h1}</h1>
           <p class="gran">{heroi}</p>
+          <ul class="punts">{punts}</ul>
           <div class="botons">
             {boto_descarrega}
             <a class="boto boto-linia" href="{github}">{b_github}</a>
@@ -331,6 +334,7 @@ def pagina(codi):
     else:
         t["boto_descarrega"] = f'<a class="boto boto-groc" href="#prova">{t["b_aviat"]}</a>'
         t["nota"] = t["nota_aviat"]
+    t["punts"] = "".join(f"<li>{x}</li>" for x in t["punts"])
     t["preguntes"] = "\n        ".join(
         f"<details><summary>{q}</summary><p>{r}</p></details>" for q, r in t.pop("pr"))
     return PLANTILLA.format(**t)
