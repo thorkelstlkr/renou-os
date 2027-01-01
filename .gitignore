@@ -1,3 +1,5 @@
 # Construcción de la ISO
 construir/obra/
 *.iso
+__pycache__/
+*.pyc
