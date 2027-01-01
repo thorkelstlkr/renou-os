@@ -38,3 +38,10 @@ if grep -qw "renou-instal-la" /proc/cmdline && [ ! -e /run/user/$(id -u)/renou-i
     touch /run/user/$(id -u)/renou-instal-la 2>/dev/null
     (sleep 3; calamares-install-debian) &
 fi
+# En el USB en vivo no se bloquea la pantalla (el usuario no sabe la contraseña «live»)
+if grep -qw "boot=live" /proc/cmdline; then
+    xfconf-query -c xfce4-power-manager -n -t bool \
+        -p /xfce4-power-manager/lock-screen-suspend-hibernate -s false 2>/dev/null || true
+    xfconf-query -c xfce4-session -n -t bool -p /shutdown/LockScreen -s false 2>/dev/null || true
+    (sleep 5; pkill -x light-locker) &
+fi
