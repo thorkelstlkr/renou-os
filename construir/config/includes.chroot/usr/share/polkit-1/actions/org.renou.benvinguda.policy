@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE policyconfig PUBLIC "-//freedesktop//DTD PolicyKit Policy Configuration 1.0//EN"
+ "http://www.freedesktop.org/standards/PolicyKit/1/policyconfig.dtd">
+<policyconfig>
+  <vendor>Associació Renou</vendor>
+  <vendor_url>https://www.renou.org</vendor_url>
+  <action id="org.renou.benvinguda.instal-la">
+    <description>Install programs from the welcome screen</description>
+    <description xml:lang="ca">Instal·lar programes des de la benvinguda</description>
+    <description xml:lang="es">Instalar programas desde la bienvenida</description>
+    <message>Installing programs requires your password</message>
+    <message xml:lang="ca">Per instal·lar programes cal la vostra contrasenya</message>
+    <message xml:lang="es">Para instalar programas hace falta vuestra contraseña</message>
+    <icon_name>renou-asistente</icon_name>
+    <defaults>
+      <allow_any>auth_admin</allow_any>
+      <allow_inactive>auth_admin</allow_inactive>
+      <allow_active>auth_admin_keep</allow_active>
+    </defaults>
+    <annotate key="org.freedesktop.policykit.exec.path">/usr/lib/renou/renou-benvinguda-admin</annotate>
+  </action>
+</policyconfig>

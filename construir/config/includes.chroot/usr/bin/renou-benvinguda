@@ -1,0 +1,665 @@
+#!/usr/bin/python3
+"""Benvinguda a Renou OS: asistente paso a paso (perfiles, programas opcionales,
+copias y ayuda). Diseño decidido por Kike el 2027-01-01 (ver DISENO.md).
+
+  renou-benvinguda          abre el asistente
+  renou-benvinguda --inici  lo abre al iniciar sesión, salvo en el USB en vivo o
+                            si se ha desmarcado «Mostrar en iniciar»
+"""
+import json
+import os
+import shutil
+import socket
+import subprocess
+import sys
+
+import gi
+gi.require_version("Gtk", "3.0")
+from gi.repository import GLib, Gdk, GdkPixbuf, Gtk, Pango  # noqa: E402
+
+CONFIG = os.path.join(GLib.get_user_config_dir(), "renou")
+ESTAT = os.path.join(CONFIG, "benvinguda.json")
+ADMIN = "/usr/lib/renou/renou-benvinguda-admin"
+APPS = "/usr/share/applications"
+IMATGES = "/usr/share/renou"
+
+# ---------------------------------------------------------------- textos
+IDIOMA = (os.environ.get("LANGUAGE") or os.environ.get("LC_ALL") or
+          os.environ.get("LC_MESSAGES") or os.environ.get("LANG") or "ca")[:2]
+IDIOMA = IDIOMA if IDIOMA in ("ca", "es", "en") else "ca"
+
+TX = {
+    "titol": ("Benvinguda a Renou OS", "Bienvenida a Renou OS", "Welcome to Renou OS"),
+    "p_inici": ("Inici", "Inicio", "Start"),
+    "p_perfils": ("Perfils", "Perfiles", "Profiles"),
+    "p_opcionals": ("Programes opcionals", "Programas opcionales", "Optional apps"),
+    "p_copies": ("Còpies i núvol", "Copias y nube", "Backups and cloud"),
+    "p_aplicar": ("Aplicar", "Aplicar", "Apply"),
+    "p_ajuda": ("Ajuda i comunitat", "Ayuda y comunidad", "Help and community"),
+    "enrere": ("Enrere", "Atrás", "Back"),
+    "seguent": ("Següent", "Siguiente", "Next"),
+    "acabar": ("Acaba", "Terminar", "Finish"),
+    "mostrar": ("Mostra aquesta finestra en iniciar", "Mostrar esta ventana al iniciar", "Show this window at startup"),
+    "inici_h": ("Us donem la benvinguda a Renou OS 1.0 Talaiot", "Te damos la bienvenida a Renou OS 1.0 Talaiot",
+                "Welcome to Renou OS 1.0 Talaiot"),
+    "inici_p": ("En uns pocs passos deixarem l'ordinador a punt per a la vostra entitat: triareu els perfils "
+                "que necessiteu, els programes opcionals i com voleu guardar les còpies de seguretat.\n\n"
+                "Ho podeu canviar quan vulgueu: aquesta finestra és al menú, a «Benvinguda a Renou OS».",
+                "En unos pocos pasos dejaremos el ordenador a punto para vuestra entidad: elegiréis los perfiles "
+                "que necesitéis, los programas opcionales y cómo queréis guardar las copias de seguridad.\n\n"
+                "Lo podéis cambiar cuando queráis: esta ventana está en el menú, en «Bienvenida a Renou OS».",
+                "In a few steps we will set up this computer for your organisation: choose the profiles you need, "
+                "the optional apps and how to keep your backups.\n\n"
+                "You can change it any time: this window is in the menu, under «Welcome to Renou OS»."),
+    "perfils_h": ("Què fareu amb aquest ordinador?", "¿Qué haréis con este ordenador?", "What will you use this computer for?"),
+    "perfils_p": ("Podeu triar-ne més d'un. Cada perfil posa els seus programes a l'escriptori, al panell i als "
+                  "preferits del menú, i n'instal·la els que faltin.",
+                  "Podéis elegir más de uno. Cada perfil pone sus programas en el escritorio, en el panel y en los "
+                  "favoritos del menú, e instala los que falten.",
+                  "You can pick more than one. Each profile puts its apps on the desktop, the panel and the menu "
+                  "favourites, and installs any that are missing."),
+    "gestio": ("Gestió", "Gestión", "Management"),
+    "gestio_p": ("Socis, quotes, comptabilitat i tràmits amb IAQ-Gest, LibreOffice i el correu.",
+                 "Socios, cuotas, contabilidad y trámites con IAQ-Gest, LibreOffice y el correo.",
+                 "Members, fees, accounts and paperwork with IAQ-Gest, LibreOffice and email."),
+    "radio": ("Ràdio", "Radio", "Radio"),
+    "radio_p": ("Emissió i programació amb RIARS i les eines d'àudio. Si voleu emetre també en vídeo, "
+                "instal·lau OBS al pas següent.",
+                "Emisión y programación con RIARS y las herramientas de audio. Si queréis emitir también en vídeo, "
+                "instalad OBS en el paso siguiente.",
+                "Broadcasting and scheduling with RIARS and the audio tools. To also stream video, install OBS "
+                "in the next step."),
+    "educacio": ("Educació", "Educació", "Education"),
+    "educacio_p": ("Per a l'aula i l'alumnat de secundària: OpenBoard, Thonny, Stellarium, Avogadro, Kiwix "
+                   "(Viquipèdia sense Internet) i control del temps d'ús. Cal Internet per instal·lar-los.",
+                   "Para el aula y el alumnado de secundaria: OpenBoard, Thonny, Stellarium, Avogadro, Kiwix "
+                   "(Wikipedia sin Internet) y control del tiempo de uso. Hace falta Internet para instalarlos.",
+                   "For secondary-school classrooms: OpenBoard, Thonny, Stellarium, Avogadro, Kiwix (offline "
+                   "Wikipedia) and screen-time control. Needs Internet to install."),
+    "opc_h": ("Programes opcionals", "Programas opcionales", "Optional apps"),
+    "opc_p": ("No venen instal·lats perquè ocupen molt. Marcau els que vulgueu i s'instal·laran en aplicar "
+              "(cal Internet).",
+              "No vienen instalados porque ocupan mucho. Marcad los que queráis y se instalarán al aplicar "
+              "(hace falta Internet).",
+              "They are not preinstalled because they are large. Tick the ones you want; they will be installed "
+              "when you apply (needs Internet)."),
+    "kdenlive_p": ("Si voleu editar vídeos per a xarxes socials o per a la web, instal·lau-lo.",
+                   "Si queréis editar vídeos para redes sociales o para la web, instaladlo.",
+                   "Install it to edit videos for social media or the web."),
+    "obs_p": ("Si voleu emetre el programa de ràdio en vídeo (YouTube, Twitch...) o gravar la pantalla, instal·lau-lo.",
+              "Si queréis emitir el programa de radio en vídeo (YouTube, Twitch...) o grabar la pantalla, instaladlo.",
+              "Install it to stream your radio show as video (YouTube, Twitch...) or record the screen."),
+    "cinnamon_p": ("L'escriptori de Linux Mint, amb més efectes. Recomanat només amb 4 GB de memòria o més; "
+                   "es tria a la pantalla d'entrada.",
+                   "El escritorio de Linux Mint, con más efectos. Recomendado solo con 4 GB de memoria o más; "
+                   "se elige en la pantalla de entrada.",
+                   "The Linux Mint desktop, with more effects. Only recommended with 4 GB of memory or more; "
+                   "choose it on the login screen."),
+    "chromium_p": ("Un segon navegador, per a les webs que no funcionen bé amb Firefox.",
+                   "Un segundo navegador, para las webs que no funcionan bien con Firefox.",
+                   "A second browser, for websites that do not work well in Firefox."),
+    "ocupa": ("ocupa uns {} MB", "ocupa unos {} MB", "takes about {} MB"),
+    "installat": ("ja instal·lat", "ya instalado", "already installed"),
+    "poca_ram": ("Aquest ordinador té {} GB de memòria: pot anar lent.",
+                 "Este ordenador tiene {} GB de memoria: puede ir lento.",
+                 "This computer has {} GB of memory: it may be slow."),
+    "copies_h": ("Còpies de seguretat i núvol", "Copias de seguridad y nube", "Backups and cloud"),
+    "copies_p": ("Perquè no es perdi res. Cada botó obre el programa corresponent.",
+                 "Para que no se pierda nada. Cada botón abre el programa correspondiente.",
+                 "So nothing gets lost. Each button opens the right program."),
+    "dejadup": ("Còpies dels vostres documents", "Copias de vuestros documentos", "Back up your documents"),
+    "dejadup_p": ("Còpies automàtiques a un disc extern o una memòria USB.",
+                  "Copias automáticas en un disco externo o una memoria USB.",
+                  "Automatic backups to an external disk or USB drive."),
+    "timeshift": ("Punts de restauració del sistema", "Puntos de restauración del sistema", "System restore points"),
+    "timeshift_p": ("Si una actualització va malament, tornau l'ordinador a com estava.",
+                    "Si una actualización va mal, devolved el ordenador a como estaba.",
+                    "If an update goes wrong, put the computer back as it was."),
+    "drive": ("Google Drive i comptes en línia", "Google Drive y cuentas en línea", "Google Drive and online accounts"),
+    "drive_p": ("Connectau el vostre compte i el Drive apareixerà a l'explorador de fitxers.",
+                "Conectad vuestra cuenta y el Drive aparecerá en el explorador de archivos.",
+                "Connect your account and Drive will appear in the file manager."),
+    "syncthing": ("Sincronitzar carpetes entre ordinadors (Syncthing)", "Sincronizar carpetas entre ordenadores (Syncthing)",
+                  "Sync folders between computers (Syncthing)"),
+    "syncthing_p": ("Manté una carpeta igual a diversos ordinadors de l'entitat, sense núvol.",
+                    "Mantiene una carpeta igual en varios ordenadores de la entidad, sin nube.",
+                    "Keeps a folder identical on several computers, without a cloud."),
+    "obrir": ("Obre", "Abrir", "Open"),
+    "activar": ("Activa", "Activar", "Enable"),
+    "aplicar_h": ("Tot a punt", "Todo listo", "All set"),
+    "aplicar_p": ("Això és el que es farà. Per instal·lar programes us demanarà la contrasenya.",
+                  "Esto es lo que se hará. Para instalar programas os pedirá la contraseña.",
+                  "This is what will happen. Installing apps will ask for your password."),
+    "res": ("No heu triat cap canvi. Podeu continuar.", "No habéis elegido ningún cambio. Podéis continuar.",
+            "You have not chosen any changes. You can continue."),
+    "r_perfil_on": ("Activar el perfil {}", "Activar el perfil {}", "Enable the {} profile"),
+    "r_perfil_off": ("Desactivar el perfil {} (els programes no s'esborren)", "Desactivar el perfil {} (los programas no se borran)",
+                     "Disable the {} profile (apps are not removed)"),
+    "r_instal": ("Instal·lar: {}", "Instalar: {}", "Install: {}"),
+    "r_sync": ("Activar Syncthing", "Activar Syncthing", "Enable Syncthing"),
+    "aplica": ("Aplica els canvis", "Aplicar los cambios", "Apply changes"),
+    "aplicant": ("Aplicant els canvis... no tanqueu la finestra.", "Aplicando los cambios... no cerréis la ventana.",
+                 "Applying changes... do not close the window."),
+    "fet": ("Fet! Tot s'ha aplicat correctament.", "¡Hecho! Todo se ha aplicado correctamente.", "Done! Everything was applied."),
+    "error": ("No s'ha pogut completar. Detalls:", "No se ha podido completar. Detalles:", "It could not be completed. Details:"),
+    "sense_xarxa": ("No hi ha connexió a Internet: connectau-vos per instal·lar programes.",
+                    "No hay conexión a Internet: conectaos para instalar programas.",
+                    "No Internet connection: connect to install apps."),
+    "ajuda_h": ("Ajuda i comunitat", "Ayuda y comunidad", "Help and community"),
+    "ajuda_p": ("Renou OS és un projecte de l'Associació Renou. Si teniu dubtes o trobau un error, aquí teniu on anar.",
+                "Renou OS es un proyecto de la Associació Renou. Si tenéis dudas o encontráis un error, aquí tenéis dónde ir.",
+                "Renou OS is a project of the Associació Renou. If you have questions or find a bug, here is where to go."),
+    "l_suport": ("Suport", "Soporte", "Support"),
+    "l_problemes": ("Problemes coneguts", "Problemas conocidos", "Known issues"),
+    "l_web": ("Web de Renou OS", "Web de Renou OS", "Renou OS website"),
+    "l_renou": ("renou.org", "renou.org", "renou.org"),
+    "l_jocs": ("Jocs de Renou", "Jocs de Renou", "Renou games"),
+}
+
+
+def t(clau, *a):
+    text = TX[clau][("ca", "es", "en").index(IDIOMA)]
+    return text.format(*a) if a else text
+
+
+WEB = "https://thorkelstlkr.github.io/renou-os/" + ("es/" if IDIOMA == "es" else "")
+DOCS = "https://github.com/thorkelstlkr/renou-os/blob/main/docs/"
+SUF = "#castellano" if IDIOMA == "es" else ""
+ENLLACOS = [("l_suport", DOCS + "suport.md" + SUF, "help-browser"),
+            ("l_problemes", DOCS + "problemes-coneguts.md" + SUF, "dialog-warning"),
+            ("l_web", WEB, "renou-os"),
+            ("l_renou", "https://www.renou.org", "applications-internet"),
+            ("l_jocs", "https://www.renou.org/jocs", "renou-jocs")]
+
+# ---------------------------------------------------------------- perfiles y programas
+PERFILS = {
+    "gestio": {
+        "icona": "iaraque-gestio", "paquets": [],
+        "escriptori": ["iaraque-gestio.desktop", "libreoffice-writer.desktop", "libreoffice-calc.desktop"],
+        "panell": ["iaraque-gestio.desktop"],
+        "preferits": ["iaraque-gestio.desktop", "libreoffice-writer.desktop", "libreoffice-calc.desktop",
+                      "thunderbird.desktop", "simple-scan.desktop"],
+    },
+    "radio": {
+        "icona": "riars-desktop", "paquets": [],
+        "escriptori": ["RIARS.desktop", "audacity.desktop"],
+        "panell": ["RIARS.desktop"],
+        "preferits": ["RIARS.desktop", "audacity.desktop", "org.kde.kid3.desktop", "org.rncbc.qpwgraph.desktop",
+                      "com.github.wwmm.easyeffects.desktop"],
+    },
+    "educacio": {
+        "icona": "applications-science",
+        "paquets": ["openboard", "thonny", "stellarium", "avogadro", "kiwix", "timekpr-next"],
+        "escriptori": ["ch.openboard.OpenBoard.desktop", "org.thonny.Thonny.desktop", "org.kiwix.desktop.desktop"],
+        "panell": ["ch.openboard.OpenBoard.desktop"],
+        "preferits": ["ch.openboard.OpenBoard.desktop", "org.thonny.Thonny.desktop", "org.stellarium.Stellarium.desktop",
+                      "org.openchemistry.Avogadro2.desktop", "org.kiwix.desktop.desktop",
+                      "com.github.xournalpp.xournalpp.desktop"],
+    },
+}
+OPCIONALS = [  # (clau, nom, paquets, lanzador, MB aproximados, icona)
+    ("kdenlive", "Kdenlive", ["kdenlive"], "org.kde.kdenlive.desktop", 300, "kdenlive"),
+    ("obs", "OBS Studio", ["obs-studio"], "com.obsproject.Studio.desktop", 250, "com.obsproject.Studio"),
+    ("cinnamon", "Cinnamon", ["cinnamon", "cinnamon-l10n"], "", 400, "cinnamon"),
+    ("chromium", "Chromium", ["chromium", "chromium-l10n"], "chromium.desktop", 450, "chromium"),
+]
+
+
+def installat(paquet):
+    return subprocess.run(["dpkg-query", "-W", "-f=${Status}", paquet], capture_output=True,
+                          text=True).stdout.endswith("installed")
+
+
+def memoria_gb():
+    try:
+        with open("/proc/meminfo") as f:
+            return int(f.readline().split()[1]) / 1024 / 1024
+    except (OSError, ValueError, IndexError):
+        return 8
+
+
+def hi_ha_xarxa():
+    try:
+        socket.create_connection(("deb.debian.org", 80), timeout=4).close()
+        return True
+    except OSError:
+        return False
+
+
+def llegir_estat():
+    try:
+        with open(ESTAT) as f:
+            return json.load(f)
+    except (OSError, ValueError):
+        return {"mostrar": True, "perfils": []}
+
+
+def desar_estat(estat):
+    os.makedirs(CONFIG, exist_ok=True)
+    with open(ESTAT, "w") as f:
+        json.dump(estat, f, indent=1)
+
+
+def en_viu():
+    try:
+        with open("/proc/cmdline") as f:
+            return "boot=live" in f.read().split()
+    except OSError:
+        return False
+
+
+# ---------------------------------------------------------------- cambios del usuario
+def carpeta_escriptori():
+    r = subprocess.run(["xdg-user-dir", "DESKTOP"], capture_output=True, text=True)
+    return r.stdout.strip() or os.path.expanduser("~/Desktop")
+
+
+def posar_a_escriptori(desktop, posar):
+    dest = os.path.join(carpeta_escriptori(), desktop)
+    if not posar:
+        if os.path.exists(dest):
+            os.remove(dest)
+        return
+    origen = os.path.join(APPS, desktop)
+    if not os.path.exists(origen):
+        return
+    os.makedirs(os.path.dirname(dest), exist_ok=True)
+    shutil.copy(origen, dest)
+    os.chmod(dest, 0o755)
+    suma = subprocess.run(["sha256sum", dest], capture_output=True, text=True).stdout.split()[0]
+    subprocess.run(["gio", "set", "-t", "string", dest, "metadata::xfce-exe-checksum", suma],
+                   capture_output=True)
+
+
+def preferits(afegir, treure):
+    usuari = os.path.join(GLib.get_user_config_dir(), "xfce4/panel/whiskermenu-1.rc")
+    origen = usuari if os.path.exists(usuari) else "/etc/xdg/xfce4/panel/whiskermenu-1.rc"
+    try:
+        with open(origen) as f:
+            linies = f.read().splitlines()
+    except OSError:
+        linies = []
+    actuals = []
+    for l in linies:
+        if l.startswith("favorites="):
+            actuals = [x for x in l.split("=", 1)[1].split(",") if x]
+    nous = [x for x in actuals if x not in treure]
+    for x in afegir:
+        if x not in nous and os.path.exists(os.path.join(APPS, x)):
+            nous.append(x)
+    linies = [l for l in linies if not l.startswith("favorites=")] + ["favorites=" + ",".join(nous)]
+    os.makedirs(os.path.dirname(usuari), exist_ok=True)
+    with open(usuari, "w") as f:
+        f.write("\n".join(linies) + "\n")
+
+
+def xfconf(*args):
+    return subprocess.run(["xfconf-query", "-c", "xfce4-panel", *args], capture_output=True, text=True)
+
+
+def panell(desktop, posar):
+    """Añade o quita un lanzador del panel inferior (antes del separador que se expande)."""
+    ids = [int(x) for x in xfconf("-p", "/panels/panel-1/plugin-ids").stdout.split() if x.strip().isdigit()]
+    existent = None
+    for i in ids:
+        if xfconf("-p", f"/plugins/plugin-{i}").stdout.strip() == "launcher":
+            if desktop in xfconf("-p", f"/plugins/plugin-{i}/items").stdout:
+                existent = i
+    if posar == (existent is not None) or not ids:
+        return
+    if not posar:
+        ids.remove(existent)
+        xfconf("-p", f"/plugins/plugin-{existent}", "-r", "-R")
+    else:
+        if not os.path.exists(os.path.join(APPS, desktop)):
+            return
+        nou = max(ids + [100]) + 1
+        carpeta = os.path.join(GLib.get_user_config_dir(), f"xfce4/panel/launcher-{nou}")
+        os.makedirs(carpeta, exist_ok=True)
+        shutil.copy(os.path.join(APPS, desktop), carpeta)
+        xfconf("-p", f"/plugins/plugin-{nou}", "-n", "-t", "string", "-s", "launcher")
+        xfconf("-p", f"/plugins/plugin-{nou}/items", "-n", "-a", "-t", "string", "-s", desktop)
+        # justo después del último lanzador
+        pos = len(ids)
+        for k, i in enumerate(ids):
+            if xfconf("-p", f"/plugins/plugin-{i}").stdout.strip() == "launcher":
+                pos = k + 1
+        ids.insert(pos, nou)
+    args = ["-p", "/panels/panel-1/plugin-ids", "-n", "-a"]
+    for i in ids:
+        args += ["-t", "int", "-s", str(i)]
+    xfconf(*args)
+
+
+def aplicar_perfil(nom, activar):
+    p = PERFILS[nom]
+    for d in p["escriptori"]:
+        posar_a_escriptori(d, activar)
+    for d in p["panell"]:
+        panell(d, activar)
+    if activar:
+        preferits(p["preferits"], [])
+    else:
+        # no quitar lo que use otro perfil activo
+        altres = {x for n, q in PERFILS.items() if n != nom and n in llegir_estat()["perfils"] for x in q["preferits"]}
+        preferits([], [x for x in p["preferits"] if x not in altres])
+
+
+# ---------------------------------------------------------------- ventana
+CSS = b"""
+.lateral { background: #0B3C5D; }
+.lateral label { color: #F7F4EC; padding: 10px 18px; font-size: 11pt; }
+.lateral .actual { background: #FFD23F; color: #161616; font-weight: bold; }
+.titol { font-size: 17pt; font-weight: 800; }
+.suau { color: alpha(currentColor, 0.75); }
+.targeta { border: 1px solid alpha(currentColor, 0.18); border-radius: 12px; padding: 14px; }
+.targeta-nom { font-weight: bold; font-size: 12pt; }
+.principal { background: #FFD23F; color: #161616; font-weight: bold; }
+"""
+
+
+class Benvinguda(Gtk.Window):
+    def __init__(self):
+        super().__init__(title=t("titol"))
+        self.set_default_size(900, 600)
+        self.set_position(Gtk.WindowPosition.CENTER)
+        self.set_icon_name("renou-asistente")
+        prov = Gtk.CssProvider()
+        prov.load_from_data(CSS)
+        Gtk.StyleContext.add_provider_for_screen(Gdk.Screen.get_default(), prov,
+                                                 Gtk.STYLE_PROVIDER_PRIORITY_APPLICATION)
+        self.estat = llegir_estat()
+        self.passos = ["p_inici", "p_perfils", "p_opcionals", "p_copies", "p_aplicar", "p_ajuda"]
+        self.actual = 0
+
+        caixa = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL)
+        self.add(caixa)
+        # barra lateral
+        lateral = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=2)
+        lateral.get_style_context().add_class("lateral")
+        lateral.set_size_request(210, -1)
+        logo = self.imatge(os.path.join(IMATGES, "logo-entrada.png"), 160)
+        if logo:
+            logo.set_margin_top(22)
+            logo.set_margin_bottom(22)
+            lateral.pack_start(logo, False, False, 0)
+        self.etiquetes = []
+        for p in self.passos:
+            e = Gtk.Label(label=t(p), xalign=0)
+            lateral.pack_start(e, False, False, 0)
+            self.etiquetes.append(e)
+        caixa.pack_start(lateral, False, False, 0)
+        # contenido
+        dreta = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
+        caixa.pack_start(dreta, True, True, 0)
+        self.pila = Gtk.Stack(transition_type=Gtk.StackTransitionType.SLIDE_LEFT_RIGHT)
+        dreta.pack_start(self.pila, True, True, 0)
+        for p, f in zip(self.passos, [self.pas_inici, self.pas_perfils, self.pas_opcionals,
+                                      self.pas_copies, self.pas_aplicar, self.pas_ajuda]):
+            self.pila.add_named(self.marc(f()), p)
+        # botones
+        peu = Gtk.Box(spacing=8, margin=14)
+        self.mostrar = Gtk.CheckButton(label=t("mostrar"))
+        self.mostrar.set_active(self.estat.get("mostrar", True))
+        self.mostrar.connect("toggled", self.canvi_mostrar)
+        peu.pack_start(self.mostrar, False, False, 0)
+        self.b_seguent = Gtk.Button(label=t("seguent"))
+        self.b_seguent.get_style_context().add_class("principal")
+        self.b_seguent.connect("clicked", lambda *_: self.anar(1))
+        self.b_enrere = Gtk.Button(label=t("enrere"))
+        self.b_enrere.connect("clicked", lambda *_: self.anar(-1))
+        peu.pack_end(self.b_seguent, False, False, 0)
+        peu.pack_end(self.b_enrere, False, False, 0)
+        dreta.pack_start(Gtk.Separator(), False, False, 0)
+        dreta.pack_start(peu, False, False, 0)
+        self.connect("destroy", Gtk.main_quit)
+        self.refrescar()
+
+    # utilidades de interfaz
+    def imatge(self, ruta, ample):
+        try:
+            pb = GdkPixbuf.Pixbuf.new_from_file_at_scale(ruta, ample, -1, True)
+            return Gtk.Image.new_from_pixbuf(pb)
+        except GLib.Error:
+            return None
+
+    def marc(self, contingut):
+        s = Gtk.ScrolledWindow()
+        s.set_policy(Gtk.PolicyType.NEVER, Gtk.PolicyType.AUTOMATIC)
+        contingut.set_margin_start(32)
+        contingut.set_margin_end(32)
+        contingut.set_margin_top(26)
+        contingut.set_margin_bottom(20)
+        s.add(contingut)
+        return s
+
+    def cap(self, caixa, titol, text):
+        h = Gtk.Label(label=titol, xalign=0)
+        h.get_style_context().add_class("titol")
+        h.set_line_wrap(True)
+        caixa.pack_start(h, False, False, 0)
+        if text:
+            p = Gtk.Label(label=text, xalign=0)
+            p.set_line_wrap(True)
+            p.get_style_context().add_class("suau")
+            caixa.pack_start(p, False, False, 6)
+
+    def targeta(self, icona, nom, text, control):
+        caixa = Gtk.Box(spacing=14)
+        caixa.get_style_context().add_class("targeta")
+        img = Gtk.Image.new_from_icon_name(icona, Gtk.IconSize.DIALOG)
+        img.set_pixel_size(48)
+        caixa.pack_start(img, False, False, 0)
+        textos = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=3)
+        n = Gtk.Label(label=nom, xalign=0)
+        n.get_style_context().add_class("targeta-nom")
+        textos.pack_start(n, False, False, 0)
+        d = Gtk.Label(label=text, xalign=0)
+        d.set_line_wrap(True)
+        d.set_max_width_chars(60)
+        d.get_style_context().add_class("suau")
+        textos.pack_start(d, False, False, 0)
+        caixa.pack_start(textos, True, True, 0)
+        control.set_valign(Gtk.Align.CENTER)
+        caixa.pack_end(control, False, False, 0)
+        return caixa
+
+    # pasos
+    def pas_inici(self):
+        c = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=10)
+        img = self.imatge(os.path.join(IMATGES, "talaiot.png"), 200)
+        if img:
+            c.pack_start(img, False, False, 8)
+        self.cap(c, t("inici_h"), t("inici_p"))
+        return c
+
+    def pas_perfils(self):
+        c = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=12)
+        self.cap(c, t("perfils_h"), t("perfils_p"))
+        self.interruptors = {}
+        for nom in PERFILS:
+            sw = Gtk.Switch()
+            sw.set_active(nom in self.estat.get("perfils", []))
+            self.interruptors[nom] = sw
+            c.pack_start(self.targeta(PERFILS[nom]["icona"], t(nom), t(nom + "_p"), sw), False, False, 0)
+        return c
+
+    def pas_opcionals(self):
+        c = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=12)
+        self.cap(c, t("opc_h"), t("opc_p"))
+        self.opcions = {}
+        ram = memoria_gb()
+        for clau, nom, paquets, _desk, mb, icona in OPCIONALS:
+            ja = installat(paquets[0])
+            cb = Gtk.CheckButton()
+            cb.set_active(ja)
+            cb.set_sensitive(not ja)
+            self.opcions[clau] = (cb, paquets, ja)
+            text = t(clau + "_p") + "\n" + (t("installat") if ja else t("ocupa", mb))
+            if not ja and clau in ("kdenlive", "obs", "cinnamon") and ram < 3.5:
+                text += " · " + t("poca_ram", round(ram, 1))
+            c.pack_start(self.targeta(icona, nom, text, cb), False, False, 0)
+        return c
+
+    def pas_copies(self):
+        c = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=12)
+        self.cap(c, t("copies_h"), t("copies_p"))
+        for icona, nom, text, ordre in [
+                ("org.gnome.DejaDup", t("dejadup"), t("dejadup_p"), ["deja-dup"]),
+                ("timeshift", t("timeshift"), t("timeshift_p"), ["timeshift-launcher"]),
+                ("goa-panel", t("drive"), t("drive_p"), ["gnome-online-accounts-gtk"])]:
+            b = Gtk.Button(label=t("obrir"))
+            b.connect("clicked", lambda _b, o=ordre: subprocess.Popen(o))
+            c.pack_start(self.targeta(icona, nom, text, b), False, False, 0)
+        self.sync = Gtk.Switch()
+        actiu = subprocess.run(["systemctl", "--user", "is-enabled", "syncthing.service"],
+                               capture_output=True, text=True).stdout.strip() == "enabled"
+        self.sync.set_active(actiu)
+        self.sync_inicial = actiu
+        c.pack_start(self.targeta("syncthing", t("syncthing"), t("syncthing_p"), self.sync), False, False, 0)
+        return c
+
+    def pas_aplicar(self):
+        c = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=12)
+        self.cap(c, t("aplicar_h"), t("aplicar_p"))
+        self.resum = Gtk.Label(xalign=0)
+        self.resum.set_line_wrap(True)
+        c.pack_start(self.resum, False, False, 6)
+        self.b_aplica = Gtk.Button(label=t("aplica"))
+        self.b_aplica.get_style_context().add_class("principal")
+        self.b_aplica.set_halign(Gtk.Align.START)
+        self.b_aplica.connect("clicked", self.aplicar)
+        c.pack_start(self.b_aplica, False, False, 0)
+        self.progres = Gtk.ProgressBar()
+        self.progres.set_no_show_all(True)
+        c.pack_start(self.progres, False, False, 0)
+        self.missatge = Gtk.Label(xalign=0)
+        self.missatge.set_line_wrap(True)
+        self.missatge.set_selectable(True)
+        c.pack_start(self.missatge, False, False, 0)
+        return c
+
+    def pas_ajuda(self):
+        c = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=12)
+        self.cap(c, t("ajuda_h"), t("ajuda_p"))
+        for clau, url, icona in ENLLACOS:
+            b = Gtk.Button(label=t("obrir"))
+            b.connect("clicked", lambda _b, u=url: subprocess.Popen(["xdg-open", u]))
+            c.pack_start(self.targeta(icona, t(clau), url, b), False, False, 0)
+        return c
+
+    # lógica
+    def canvis(self):
+        actius = set(self.estat.get("perfils", []))
+        nous = {n for n, sw in self.interruptors.items() if sw.get_active()}
+        paquets = []
+        for n in nous - actius:
+            paquets += [p for p in PERFILS[n]["paquets"] if not installat(p)]
+        noms = []
+        for clau, (cb, pq, ja) in self.opcions.items():
+            if cb.get_active() and not ja:
+                paquets += pq
+                noms.append(next(o[1] for o in OPCIONALS if o[0] == clau))
+        return nous - actius, actius - nous, paquets, noms, self.sync.get_active() != self.sync_inicial
+
+    def refrescar(self):
+        nom = self.passos[self.actual]
+        self.pila.set_visible_child_name(nom)
+        for i, e in enumerate(self.etiquetes):
+            ctx = e.get_style_context()
+            (ctx.add_class if i == self.actual else ctx.remove_class)("actual")
+        self.b_enrere.set_sensitive(self.actual > 0)
+        self.b_seguent.set_label(t("acabar") if self.actual == len(self.passos) - 1 else t("seguent"))
+        if nom == "p_aplicar":
+            on, off, paquets, noms, sync = self.canvis()
+            linies = [t("r_perfil_on", t(n)) for n in on] + [t("r_perfil_off", t(n)) for n in off]
+            progs = sorted({p for p in paquets if p not in sum((o[2] for o in OPCIONALS), [])})
+            if noms or progs:
+                linies.append(t("r_instal", ", ".join(noms + progs)))
+            if sync:
+                linies.append(t("r_sync"))
+            self.resum.set_text("\n".join("• " + l for l in linies) if linies else t("res"))
+            self.b_aplica.set_visible(bool(linies))
+
+    def anar(self, d):
+        if self.actual == len(self.passos) - 1 and d > 0:
+            self.destroy()
+            return
+        self.actual = max(0, min(len(self.passos) - 1, self.actual + d))
+        self.refrescar()
+
+    def canvi_mostrar(self, cb):
+        self.estat["mostrar"] = cb.get_active()
+        desar_estat(self.estat)
+
+    def aplicar(self, _b):
+        on, off, paquets, _noms, sync = self.canvis()
+        if paquets and not hi_ha_xarxa():
+            self.missatge.set_text(t("sense_xarxa"))
+            return
+        self.b_aplica.set_sensitive(False)
+        self.b_seguent.set_sensitive(False)
+        self.b_enrere.set_sensitive(False)
+        self.missatge.set_text(t("aplicant"))
+        self.progres.show()
+        self.pols = GLib.timeout_add(120, lambda: self.progres.pulse() or True)
+        resultat = {"ok": True, "log": ""}
+
+        def final(_pid, codi):
+            GLib.source_remove(self.pols)
+            self.progres.hide()
+            if codi != 0:
+                self.missatge.set_text(t("error") + "\n" + self.registre[-1500:])
+                self.b_aplica.set_sensitive(True)
+            else:
+                for n in on:
+                    aplicar_perfil(n, True)
+                self.estat["perfils"] = sorted((set(self.estat.get("perfils", [])) | on) - off)
+                desar_estat(self.estat)
+                for n in off:
+                    aplicar_perfil(n, False)
+                if sync:
+                    accio = "enable" if self.sync.get_active() else "disable"
+                    subprocess.run(["systemctl", "--user", accio, "--now", "syncthing.service"])
+                    self.sync_inicial = self.sync.get_active()
+                subprocess.Popen(["xfce4-panel", "-r"])
+                self.missatge.set_text(t("fet"))
+                # lo instalado ya no es un cambio pendiente
+                for clau, (cb, pq, ja) in list(self.opcions.items()):
+                    if cb.get_active():
+                        self.opcions[clau] = (cb, pq, True)
+                        cb.set_sensitive(False)
+            self.b_seguent.set_sensitive(True)
+            self.b_enrere.set_sensitive(True)
+
+        self.registre = ""
+        if not paquets:
+            GLib.idle_add(lambda: final(0, 0) and False)
+            return
+        ordre = ["pkexec", ADMIN, "instal-la"] + paquets
+        pid, _i, sortida, _e = GLib.spawn_async(ordre, flags=GLib.SpawnFlags.SEARCH_PATH |
+                                                GLib.SpawnFlags.DO_NOT_REAP_CHILD | GLib.SpawnFlags.STDERR_TO_DEV_NULL,
+                                                standard_output=True)
+        canal = GLib.IOChannel.unix_new(sortida)
+
+        def llegir(c, _cond):
+            linia = c.readline()
+            if linia:
+                self.registre += linia
+                self.missatge.set_text(t("aplicant") + "\n" + linia.strip()[:120])
+                return True
+            return False
+        GLib.io_add_watch(canal, GLib.PRIORITY_DEFAULT, GLib.IO_IN | GLib.IO_HUP, llegir)
+        GLib.child_watch_add(GLib.PRIORITY_DEFAULT, pid, final)
+
+
+def main():
+    if "--inici" in sys.argv:
+        if en_viu() or not llegir_estat().get("mostrar", True):
+            return
+    Benvinguda().show_all()
+    Gtk.main()
+
+
+if __name__ == "__main__":
+    main()

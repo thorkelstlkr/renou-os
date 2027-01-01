@@ -1,0 +1,20 @@
+#!/bin/sh
+# Ayudante de root de «Benvinguda a Renou OS». Solo sabe instalar paquetes
+# de los repositorios configurados; lo lanza pkexec.
+set -e
+[ "$(id -u)" = 0 ] || { echo "Cal ser root" >&2; exit 1; }
+accio="$1"; shift || true
+case "$accio" in
+  instal-la)
+    [ "$#" -gt 0 ] || exit 0
+    for p in "$@"; do
+      case "$p" in *[!a-z0-9.+-]*|-*) echo "Nom de paquet no vàlid: $p"; exit 2;; esac
+    done
+    export DEBIAN_FRONTEND=noninteractive
+    echo ">>> apt-get update"
+    stdbuf -oL apt-get update 2>&1
+    echo ">>> apt-get install $*"
+    stdbuf -oL apt-get install -y -o Dpkg::Options::=--force-confdef -o Dpkg::Options::=--force-confold "$@" 2>&1
+    ;;
+  *) echo "Ús: $0 instal-la PAQUET..." >&2; exit 2;;
+esac

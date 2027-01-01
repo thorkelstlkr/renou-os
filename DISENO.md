@@ -45,6 +45,18 @@ El asistente:
 3. **Cuentas en línea**: Google Drive, correo y Tailscale paso a paso.
 4. **Guía de bienvenida**: qué programa sirve para cada cosa y enlaces a la ayuda.
 
+### Pantalla «Benvinguda a Renou OS» (decidido por Kike el 2027-01-01)
+- **Asistente paso a paso** (`/usr/bin/renou-benvinguda`, Python + GTK3, ca/es/en):
+  Inici → Perfils → Programes opcionals → Còpies i núvol → Aplicar → Ajuda i comunitat.
+- **Cuándo sale**: tras instalar, en cada inicio de sesión **hasta desmarcar** «Mostra aquesta
+  finestra en iniciar». No sale en el USB en vivo. Siempre está en el menú (Configuració).
+- **Un perfil cambia**: iconos del escritorio y del panel, favoritos del menú, instala lo que
+  falte (Educació) y activa sus servicios. Desactivar un perfil quita iconos, no borra programas.
+- **Instalar** pasa por `pkexec /usr/lib/renou/renou-benvinguda-admin instal-la <paquetes>`
+  (solo instala de los repositorios; valida los nombres). Estado en `~/.config/renou/benvinguda.json`.
+- Pendiente: «Datos de la asociación», «Cuentas en línea» con Tailscale y la opción de
+  emisora (servidor RIARS) cuando RIARS tenga servidor.
+
 ## Perfil "Educació" (decidido el 2026-12-31)
 No es una ISO aparte: es un **perfil más del asistente** (Gestió, Ràdio, **Educació**,
 combinables) en la misma ISO. Se diseña y construye **a la vez** que la 1.0.

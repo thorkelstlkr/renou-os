@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Benvinguda a Renou OS
+Name[es]=Bienvenida a Renou OS
+Name[en]=Welcome to Renou OS
+Exec=sh -c "sleep 6; renou-benvinguda --inici"
+Icon=renou-asistente
+Terminal=false
+NoDisplay=true
+OnlyShowIn=XFCE;X-Cinnamon;

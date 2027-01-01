@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=Benvinguda a Renou OS
+Name[es]=Bienvenida a Renou OS
+Name[en]=Welcome to Renou OS
+Comment=Perfils, programes opcionals, còpies i ajuda
+Comment[es]=Perfiles, programas opcionales, copias y ayuda
+Comment[en]=Profiles, optional apps, backups and help
+Exec=renou-benvinguda
+Icon=renou-asistente
+Terminal=false
+Categories=Settings;System;

@@ -81,3 +81,7 @@ python3-scour
 icc-profiles-free
 # Accesibilidad
 xbrlapi
+
+# Benvinguda a Renou OS
+python3-gi
+gir1.2-gtk-3.0
