@@ -1,5 +1,7 @@
 # Renou OS
 
+🌐 **Web: https://thorkelstlkr.github.io/renou-os/**
+
 **Català** · [Castellano](#castellano)
 
 Renou OS és una distribució de Linux lleugera, lliure i gratuïta per a la gestió
