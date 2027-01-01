@@ -111,3 +111,9 @@ details p { margin: 12px 0 0; color: var(--suau); }
   .heroi-in { padding: 56px 20px 64px; }
   .seccio { padding: 64px 0; }
 }
+
+/* ArtCraft */
+.xips { list-style: none; padding: 0; margin: 0 0 14px; display: flex; flex-wrap: wrap; gap: 10px; }
+.xips li { background: var(--superficie); border: 1px solid var(--vora); border-radius: 999px; padding: 7px 14px; font-weight: 600; font-size: .95rem; }
+.nota-xips { color: var(--suau); font-size: .92rem; }
+.artcraft { align-items: start; }

@@ -30,13 +30,16 @@ T = {
   "q1_h": "Associacions", "q1_p": "Socis, quotes, comptabilitat, actes i subvencions amb IAQ-Gest, i tota l'oficina per als tràmits de cada dia.",
   "q2_h": "Ràdios comunitàries", "q2_p": "RIARS de sèrie: programació, falques i emissió en directe per Internet, amb les eines d'àudio que calen.",
   "q3_h": "Centres educatius", "q3_p": "El perfil Educació (en preparació) afegirà eines per a l'aula, la ràdio escolar i recursos en català.",
-  "prog_h": "Els programes de Renou, de sèrie",
+  "prog_h": "Els programes de sèrie",
   "prog_p": "Obres l'ordinador i ja hi són, a l'escriptori i al menú.",
   "riars_p": "Automatització de ràdio: música, falques, programes i emissió en directe.",
   "iaq_p": "Gestió integral de l'associació, amb el teu assistent d'IA si vols.",
-  "art_p": "Instal·lador d'una suite de programes creatius potents, semblants als de Windows.",
+  "art_p": "Suite creativa lliure amb les mateixes interfícies que els programes de Windows.",
   "jocs_p": "Jocs amb sabor mallorquí, a un clic des de l'escriptori.",
   "mes_info": "Més informació →", "jugar": "Juga →",
+  "ac_h": "ArtCraft: com a Windows, però lliure",
+  "ac_p": "Renou OS porta ArtCraft i té una categoria pròpia al menú. És una suite de programes lliures i gratuïts amb les mateixes interfícies, menús i dreceres que els programes de Windows més coneguts, i s'inclou per fer més fàcil el pas a Linux. Des d'ArtCraft Launcher s'instal·len i s'actualitzen amb un clic. Ara mateix inclou:",
+  "ac_nota": "Són programes nous i encara en desenvolupament.",
   "tot_h": "Tot el que necessita una entitat",
   "tot_p": "Programes lliures i coneguts, ja configurats en català.",
   "f1_h": "Oficina i tràmits", "f1_p": "LibreOffice amb corrector català, PDF, escàner, impressores i gestor de contrasenyes.",
@@ -96,13 +99,16 @@ T = {
   "q1_h": "Asociaciones", "q1_p": "Socios, cuotas, contabilidad, actas y subvenciones con IAQ-Gest, y toda la oficina para los trámites de cada día.",
   "q2_h": "Radios comunitarias", "q2_p": "RIARS de serie: programación, cuñas y emisión en directo por Internet, con las herramientas de audio necesarias.",
   "q3_h": "Centros educativos", "q3_p": "El perfil Educació (en preparación) añadirá herramientas para el aula, la radio escolar y recursos en catalán.",
-  "prog_h": "Los programas de Renou, de serie",
+  "prog_h": "Los programas de serie",
   "prog_p": "Enciendes el ordenador y ya están, en el escritorio y en el menú.",
   "riars_p": "Automatización de radio: música, cuñas, programas y emisión en directo.",
   "iaq_p": "Gestión integral de la asociación, con tu asistente de IA si quieres.",
-  "art_p": "Instalador de una suite de programas creativos potentes, parecidos a los de Windows.",
+  "art_p": "Suite creativa libre con las mismas interfaces que los programas de Windows.",
   "jocs_p": "Juegos con sabor mallorquín, a un clic desde el escritorio.",
   "mes_info": "Más información →", "jugar": "Jugar →",
+  "ac_h": "ArtCraft: como en Windows, pero libre",
+  "ac_p": "Renou OS trae ArtCraft y tiene una categoría propia en el menú. Es una suite de programas libres y gratuitos con las mismas interfaces, menús y atajos que los programas de Windows más conocidos, y se incluye para facilitar el paso a Linux. Desde ArtCraft Launcher se instalan y se actualizan con un clic. Ahora mismo incluye:",
+  "ac_nota": "Son programas nuevos y todavía en desarrollo.",
   "tot_h": "Todo lo que necesita una entidad",
   "tot_p": "Programas libres y conocidos, ya configurados en catalán y castellano.",
   "f1_h": "Oficina y trámites", "f1_p": "LibreOffice con corrector, PDF, escáner, impresoras y gestor de contraseñas.",
@@ -225,7 +231,14 @@ PLANTILLA = """<!doctype html>
       </div>
     </section>
 
-    <section class="seccio">
+    <section id="artcraft" class="seccio">
+      <div class="contenidor dues artcraft">
+        <div><h2>{ac_h}</h2><p>{ac_p}</p></div>
+        <div><ul class="xips"><li>PhotoCraft</li><li>LightCraft</li><li>VectorCraft</li><li>DesignCraft</li><li>FigCraft</li><li>FilmCraft</li><li>EffectCraft</li><li>AniCraft</li><li>SoundCraft</li><li>WordCraft</li><li>GridCraft</li><li>DeckCraft</li><li>PdfCraft</li><li>CADCraft</li><li>SolidCraft</li><li>TextureCraft</li><li>MaterialCraft</li><li>StencilCraft</li><li>MailCraft</li><li>Craft Anything</li></ul><p class="nota-xips">{ac_nota} <a href="https://getartcraft.com/apps">getartcraft.com</a></p></div>
+      </div>
+    </section>
+
+    <section class="seccio alt">
       <div class="contenidor">
         <div class="intro"><h2>{tot_h}</h2><p>{tot_p}</p></div>
         <div class="graella">
@@ -241,7 +254,7 @@ PLANTILLA = """<!doctype html>
       </div>
     </section>
 
-    <section class="seccio alt">
+    <section class="seccio">
       <div class="contenidor dues">
         <div><h2>{lleu_h}</h2><p>{lleu_p}</p><p>{lleu_p2}</p></div>
         <ul class="requisits">
@@ -253,7 +266,7 @@ PLANTILLA = """<!doctype html>
       </div>
     </section>
 
-    <section id="captures" class="seccio">
+    <section id="captures" class="seccio alt">
       <div class="contenidor">
         <div class="intro"><h2>{capt_h}</h2></div>
         <div class="captures">
@@ -265,7 +278,7 @@ PLANTILLA = """<!doctype html>
       </div>
     </section>
 
-    <section id="prova" class="seccio alt">
+    <section id="prova" class="seccio">
       <div class="contenidor">
         <div class="intro"><h2>{prova_h}</h2><p>{prova_p}</p></div>
         <div class="passos">
@@ -277,7 +290,7 @@ PLANTILLA = """<!doctype html>
       </div>
     </section>
 
-    <section id="preguntes" class="seccio">
+    <section id="preguntes" class="seccio alt">
       <div class="contenidor">
         <div class="intro"><h2>{preg_h}</h2></div>
         {preguntes}
