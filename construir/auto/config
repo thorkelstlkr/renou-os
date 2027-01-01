@@ -13,7 +13,7 @@ lb config noauto \
   --bootloaders "grub-pc grub-efi" \
   --debian-installer none \
   --firmware-chroot true --firmware-binary true \
-  --apt-recommends false \
+  --apt-recommends true \
   --iso-application "Renou OS" \
   --iso-publisher "Renou OS - https://github.com/thorkelstlkr/renou-os" \
   --iso-volume "RENOU_OS_1_0" \

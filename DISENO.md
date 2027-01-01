@@ -173,5 +173,7 @@ mintwelcome, mint-themes, instalador), con licencia GPL. Opciones:
 - Ilustración definitiva del talaiot (versión 1.0).
 - Cómo encaja la persistencia en USB (no elegida: solo vivo + instalable).
 - Gestor de actualizaciones y tienda concretos (probar en la primera ISO de prueba).
-- Tamaño final de la ISO: sin Kdenlive, OBS, Chromium ni Cinnamon, estimado en unos 2,8 GB; medirlo en
-  la primera construcción de prueba.
+- Tamaño final de la ISO: se construye **con los paquetes recomendados** (como Debian y Mint),
+  porque sin ellos faltaban piezas básicas (wifi, suspender, aceleración gráfica, impresoras).
+  Decidido (Kike, 1-1-2027): el tamaño puede llegar a unos 4 GB; la ligereza se consigue con
+  servicios apagados y el modo ligero, no recortando la ISO. Beta 1 sin recomendados: 2,3 GB.

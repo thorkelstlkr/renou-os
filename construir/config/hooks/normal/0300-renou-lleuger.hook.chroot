@@ -12,3 +12,8 @@ cat > /etc/apt/apt.conf.d/20auto-upgrades <<'FI'
 APT::Periodic::Update-Package-Lists "1";
 APT::Periodic::Unattended-Upgrade "1";
 FI
+# Con los recomendados pueden llegar servicios que no hacen falta en un escritorio
+for s in exim4.service apache2.service mysql.service smartmontools.service \
+         apt-cacher-ng.service nfs-server.service rpcbind.service rpcbind.socket; do
+    systemctl disable "$s" 2>/dev/null || true
+done

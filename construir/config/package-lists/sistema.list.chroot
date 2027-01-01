@@ -1,5 +1,5 @@
-# Piezas que normalmente llegan como «recomendadas». Renou OS construye sin
-# recomendados (para ser ligero), así que aquí van las imprescindibles.
+# Piezas imprescindibles que llegan como «recomendadas». Renou OS construye con
+# recomendados, pero se listan aquí para asegurarlas.
 # Usuario del USB en vivo
 user-setup
 # Servidor gráfico
@@ -32,3 +32,52 @@ gtk2-engines-pixbuf
 libreoffice-style-colibre
 # Ayuda para el modo segur y máquinas virtuales
 spice-vdagent
+# Wifi y red (wpasupplicant es imprescindible para conectar a redes wifi)
+wpasupplicant
+iw
+rfkill
+usb-modeswitch
+dnsmasq-base
+firmware-libertas
+firmware-ti-connectivity
+firmware-mediatek
+# Sesión (suspender, apagar, bloquear pantalla)
+libpam-systemd
+light-locker
+# Gráficos acelerados (clave en ordenadores viejos)
+libgl1-mesa-dri
+mesa-vulkan-drivers
+xcvt
+librsvg2-common
+tango-icon-theme
+# Discos y USB (el instalador necesita dosfstools para UEFI)
+dosfstools
+exfatprogs
+ntfs-3g
+eject
+squashfs-tools
+btrfs-progs
+# Impresoras y escáneres en red
+avahi-daemon
+ipp-usb
+sane-airscan
+sane-utils
+system-config-printer-udev
+printer-driver-postscript-hp
+cups-bsd
+# Sonido Bluetooth y vídeo
+libspa-0.2-bluetooth
+libavcodec61
+gstreamer1.0-plugins-base
+gstreamer1.0-plugins-good
+gstreamer1.0-libav
+vlc-l10n
+vlc-plugin-notify
+# Oficina y diseño
+libreoffice-math
+python3-lxml
+python3-numpy
+python3-scour
+icc-profiles-free
+# Accesibilidad
+xbrlapi

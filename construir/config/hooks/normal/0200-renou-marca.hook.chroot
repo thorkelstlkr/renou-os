@@ -58,3 +58,7 @@ fi
 if [ -f /usr/share/icons/hicolor/1024x1024/apps/iaraque-gestio.png ]; then
     cp /usr/share/icons/hicolor/1024x1024/apps/iaraque-gestio.png /usr/share/pixmaps/iaraque-gestio.png
 fi
+
+# Imagen de usuario por defecto también para AccountsService (menú y pantalla de entrada)
+mkdir -p /etc/skel
+ln -sf .face /etc/skel/.face.icon

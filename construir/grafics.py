@@ -48,11 +48,22 @@ p.resize((d, d), Image.LANCZOS).save(dest("usr/share/plymouth/themes/renou/punto
 
 # Instalador Calamares
 b = "etc/calamares/branding/renou"
-ajusta(logo, dest(f"{b}/logo.png"), 256)
+# La barra lateral del instalador dibuja el logo en un cuadrado: se centra en un
+# lienzo cuadrado para que no se deforme
+lg = Image.open(logo).convert("RGBA")
+lg = lg.resize((480, round(lg.height * 480 / lg.width)), Image.LANCZOS)
+cuadro = Image.new("RGBA", (512, 512), (0, 0, 0, 0))
+cuadro.paste(lg, ((512 - lg.width) // 2, (512 - lg.height) // 2), lg)
+cuadro.save(dest(f"{b}/logo.png"))
 ajusta(icono, dest(f"{b}/icona.png"), 128)
 ajusta(talaiot, dest(f"{b}/benvinguda.png"), 420)
 for f in sorted((F / "diapositivas").glob("*.jpg")):
     shutil.copy(f, dest(f"{b}/diapositives/{f.name}"))
+
+# Imagen de usuario por defecto (la muestra el menú arriba a la izquierda y la
+# pantalla de entrada): el bocadillo con la «R»
+shutil.copy(F / "iconos" / "renou-os-256.png", dest("etc/skel/.face"))
+shutil.copy(F / "iconos" / "renou-os-256.png", dest("usr/share/renou/usuari.png"))
 
 # Tipografías de la marca
 for f in ("Unbounded.ttf", "DMSans.ttf", "OFL-Unbounded.txt", "OFL-DMSans.txt"):
