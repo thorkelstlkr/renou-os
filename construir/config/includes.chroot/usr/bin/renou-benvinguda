@@ -15,7 +15,8 @@ import sys
 
 import gi
 gi.require_version("Gtk", "3.0")
-from gi.repository import GLib, Gdk, GdkPixbuf, Gtk, Pango  # noqa: E402
+gi.require_version("Gdk", "3.0")
+from gi.repository import GLib, Gdk, GdkPixbuf, Gtk  # noqa: E402
 
 CONFIG = os.path.join(GLib.get_user_config_dir(), "renou")
 ESTAT = os.path.join(CONFIG, "benvinguda.json")
