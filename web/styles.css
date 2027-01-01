@@ -117,3 +117,9 @@ details p { margin: 12px 0 0; color: var(--suau); }
 .xips li { background: var(--superficie); border: 1px solid var(--vora); border-radius: 999px; padding: 7px 14px; font-weight: 600; font-size: .95rem; }
 .nota-xips { color: var(--suau); font-size: .92rem; }
 .artcraft { align-items: start; }
+.equivalents { list-style: none; padding: 0; margin: 0 0 14px; display: grid; grid-template-columns: 1fr 1fr; gap: 0 28px; }
+.equivalents li { display: flex; justify-content: space-between; gap: 12px; padding: 8px 2px; border-bottom: 1px solid var(--vora); }
+.equivalents li span { color: var(--suau); text-align: right; }
+.equivalents li.cap { grid-column: 1 / -1; font-size: .8rem; text-transform: uppercase; letter-spacing: .06em; font-weight: 700; color: var(--turquesa); border-bottom: 2px solid var(--turquesa); }
+.equivalents li.cap span { color: var(--turquesa); }
+@media (max-width: 520px) { .equivalents { grid-template-columns: 1fr; } }

@@ -38,8 +38,9 @@ T = {
   "jocs_p": "Jocs amb sabor mallorquí, a un clic des de l'escriptori.",
   "mes_info": "Més informació →", "jugar": "Juga →",
   "ac_h": "ArtCraft: com a Windows, però lliure",
-  "ac_p": "Renou OS porta ArtCraft i té una categoria pròpia al menú. És una suite de programes lliures i gratuïts amb les mateixes interfícies, menús i dreceres que els programes de Windows més coneguts, i s'inclou per fer més fàcil el pas a Linux. Des d'ArtCraft Launcher s'instal·len i s'actualitzen amb un clic. Ara mateix inclou:",
-  "ac_nota": "Són programes nous i encara en desenvolupament.",
+  "ac_p": "Renou OS porta ArtCraft i té una categoria pròpia al menú. És una suite de programes lliures i gratuïts amb les mateixes interfícies, menús i dreceres que els programes de Windows més coneguts, i s'inclou per fer més fàcil el pas a Linux. Des d'ArtCraft Launcher s'instal·len i s'actualitzen amb un clic. Aquí tens l'equivalent de cada un:",
+  "ac_win": "Equivalent a Windows",
+  "ac_nota": "Són programes nous i encara en desenvolupament. Els noms dels programes de Windows són marques dels seus propietaris i només s'hi esmenten com a comparació.",
   "tot_h": "Tot el que necessita una entitat",
   "tot_p": "Programes lliures i coneguts, ja configurats en català.",
   "f1_h": "Oficina i tràmits", "f1_p": "LibreOffice amb corrector català, PDF, escàner, impressores i gestor de contrasenyes.",
@@ -107,8 +108,9 @@ T = {
   "jocs_p": "Juegos con sabor mallorquín, a un clic desde el escritorio.",
   "mes_info": "Más información →", "jugar": "Jugar →",
   "ac_h": "ArtCraft: como en Windows, pero libre",
-  "ac_p": "Renou OS trae ArtCraft y tiene una categoría propia en el menú. Es una suite de programas libres y gratuitos con las mismas interfaces, menús y atajos que los programas de Windows más conocidos, y se incluye para facilitar el paso a Linux. Desde ArtCraft Launcher se instalan y se actualizan con un clic. Ahora mismo incluye:",
-  "ac_nota": "Son programas nuevos y todavía en desarrollo.",
+  "ac_p": "Renou OS trae ArtCraft y tiene una categoría propia en el menú. Es una suite de programas libres y gratuitos con las mismas interfaces, menús y atajos que los programas de Windows más conocidos, y se incluye para facilitar el paso a Linux. Desde ArtCraft Launcher se instalan y se actualizan con un clic. Aquí tienes el equivalente de cada uno:",
+  "ac_win": "Equivalente en Windows",
+  "ac_nota": "Son programas nuevos y todavía en desarrollo. Los nombres de los programas de Windows son marcas de sus propietarios y solo se citan como comparación.",
   "tot_h": "Todo lo que necesita una entidad",
   "tot_p": "Programas libres y conocidos, ya configurados en catalán y castellano.",
   "f1_h": "Oficina y trámites", "f1_p": "LibreOffice con corrector, PDF, escáner, impresoras y gestor de contraseñas.",
@@ -234,7 +236,7 @@ PLANTILLA = """<!doctype html>
     <section id="artcraft" class="seccio">
       <div class="contenidor dues artcraft">
         <div><h2>{ac_h}</h2><p>{ac_p}</p></div>
-        <div><ul class="xips"><li>PhotoCraft</li><li>LightCraft</li><li>VectorCraft</li><li>DesignCraft</li><li>FigCraft</li><li>FilmCraft</li><li>EffectCraft</li><li>AniCraft</li><li>SoundCraft</li><li>WordCraft</li><li>GridCraft</li><li>DeckCraft</li><li>PdfCraft</li><li>CADCraft</li><li>SolidCraft</li><li>TextureCraft</li><li>MaterialCraft</li><li>StencilCraft</li><li>MailCraft</li><li>Craft Anything</li></ul><p class="nota-xips">{ac_nota} <a href="https://getartcraft.com/apps">getartcraft.com</a></p></div>
+        <div><ul class="equivalents"><li class="cap"><span>ArtCraft</span><span>{ac_win}</span></li><li><strong>PhotoCraft</strong><span>Photoshop</span></li><li><strong>LightCraft</strong><span>Lightroom</span></li><li><strong>VectorCraft</strong><span>Illustrator</span></li><li><strong>DesignCraft</strong><span>InDesign</span></li><li><strong>FilmCraft</strong><span>Premiere Pro</span></li><li><strong>EffectCraft</strong><span>After Effects</span></li><li><strong>AniCraft</strong><span>Animate</span></li><li><strong>SoundCraft</strong><span>Pro Tools</span></li><li><strong>WordCraft</strong><span>Word</span></li><li><strong>GridCraft</strong><span>Excel</span></li><li><strong>DeckCraft</strong><span>PowerPoint</span></li><li><strong>PdfCraft</strong><span>Acrobat</span></li><li><strong>MailCraft</strong><span>Outlook</span></li><li><strong>FigCraft</strong><span>Figma</span></li><li><strong>CADCraft</strong><span>AutoCAD</span></li><li><strong>SolidCraft</strong><span>SolidWorks</span></li><li><strong>TextureCraft</strong><span>Substance Painter</span></li><li><strong>MaterialCraft</strong><span>Substance Designer</span></li><li><strong>StencilCraft</strong><span>Silhouette Studio</span></li></ul><p class="nota-xips">{ac_nota} <a href="https://getartcraft.com/apps">getartcraft.com</a></p></div>
       </div>
     </section>
 
