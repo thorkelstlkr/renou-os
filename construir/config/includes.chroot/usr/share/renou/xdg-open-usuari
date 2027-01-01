@@ -1,0 +1,12 @@
+#!/bin/sh
+# Renou OS: si un programa que corre como administrador (p. ej. el instalador,
+# lanzado con pkexec) abre un enlace, se abre en el navegador del usuario.
+if [ "$(id -u)" = 0 ] && [ -n "$PKEXEC_UID" ]; then
+    usuari=$(id -nu "$PKEXEC_UID")
+    exec runuser -u "$usuari" -- env DISPLAY="${DISPLAY:-:0}" \
+        XAUTHORITY="$(getent passwd "$usuari" | cut -d: -f6)/.Xauthority" \
+        DBUS_SESSION_BUS_ADDRESS="unix:path=/run/user/$PKEXEC_UID/bus" \
+        XDG_RUNTIME_DIR="/run/user/$PKEXEC_UID" \
+        /usr/bin/xdg-open.real "$@"
+fi
+exec /usr/bin/xdg-open.real "$@"

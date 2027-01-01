@@ -62,3 +62,7 @@ fi
 # Imagen de usuario por defecto también para AccountsService (menú y pantalla de entrada)
 mkdir -p /etc/skel
 ln -sf .face /etc/skel/.face.icon
+
+# Enlaces desde el instalador (corre como administrador): se abren en el navegador del usuario
+dpkg-divert --local --rename --add --divert /usr/bin/xdg-open.real /usr/bin/xdg-open
+ln -sf /usr/share/renou/xdg-open-usuari /usr/bin/xdg-open

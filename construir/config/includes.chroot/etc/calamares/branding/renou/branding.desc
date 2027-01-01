@@ -17,9 +17,9 @@ strings:
     shortVersionedName:  "Renou OS 1.0"
     bootloaderEntryName: "Renou OS"
     productUrl:          "https://github.com/thorkelstlkr/renou-os"
-    supportUrl:          "https://github.com/thorkelstlkr/renou-os/issues"
-    knownIssuesUrl:      "https://github.com/thorkelstlkr/renou-os/issues"
-    releaseNotesUrl:     "https://github.com/thorkelstlkr/renou-os"
+    supportUrl:          "https://github.com/thorkelstlkr/renou-os/blob/main/docs/suport.md"
+    knownIssuesUrl:      "https://github.com/thorkelstlkr/renou-os/blob/main/docs/problemes-coneguts.md"
+    releaseNotesUrl:     "https://github.com/thorkelstlkr/renou-os/blob/main/docs/notes-1.0.md"
     donateUrl:           ""
 
 images:

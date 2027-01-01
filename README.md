@@ -8,15 +8,16 @@ d'associacions, pensada i personalitzada per a **Mallorca**. Forma part de
 l'ecosistema Renou.
 
 - Basada en **Debian 13**, amb un escriptori molt semblant a **Linux Mint**
-  (Cinnamon, i XFCE per a ordinadors antics), perquè qui ve de Windows no es perdi.
+  (XFCE, lleuger per a ordinadors antics; Cinnamon opcional), perquè qui ve de Windows no es perdi.
 - Porta de sèrie **[IAQ-Gest](https://github.com/thorkelstlkr/iaq-gest)** (gestió
   d'associacions), **[RIARS](https://github.com/thorkelstlkr/RIARS-Renou-Integral-Automation-Radio-Solution-)**
   (automatització de ràdio) i **ArtCraft Launcher**.
 - En català (amb corrector balear), castellà i anglès.
 - Funciona des d'un USB en viu i es pot instal·lar al disc.
 
-> **Estat:** en disseny. La primera versió serà **Renou OS 1.0 Talaiot**.
-> Totes les decisions són a [DISENO.md](DISENO.md).
+> **Estat:** en proves, **Renou OS 1.0 Talaiot beta 2**.
+> [Notes de la versió](docs/notes-1.0.md) · [Problemes coneguts](docs/problemes-coneguts.md) ·
+> [Suport](docs/suport.md) · [Proves](PROVES.md) · Decisions de disseny: [DISENO.md](DISENO.md).
 
 ---
 
@@ -28,14 +29,15 @@ de asociaciones, pensada y personalizada para **Mallorca**. Forma parte del
 ecosistema Renou.
 
 - Basada en **Debian 13**, con un escritorio muy parecido a **Linux Mint**
-  (Cinnamon, y XFCE para ordenadores antiguos), para que quien viene de Windows no se pierda.
+  (XFCE, ligero para ordenadores antiguos; Cinnamon opcional), para que quien viene de Windows no se pierda.
 - Trae de serie **IAQ-Gest** (gestión de asociaciones), **RIARS** (automatización
   de radio) y **ArtCraft Launcher**.
 - En catalán (con corrector balear), castellano e inglés.
 - Funciona desde un USB en vivo y se puede instalar en el disco.
 
-> **Estado:** en diseño. La primera versión será **Renou OS 1.0 Talaiot**.
-> Todas las decisiones están en [DISENO.md](DISENO.md).
+> **Estado:** en pruebas, **Renou OS 1.0 Talaiot beta 2**.
+> [Notas de la versión](docs/notes-1.0.md#castellano) · [Problemas conocidos](docs/problemes-coneguts.md#castellano) ·
+> [Soporte](docs/suport.md#castellano) · [Pruebas](PROVES.md#castellano) · Decisiones de diseño: [DISENO.md](DISENO.md).
 
 ## Licencia
 
