@@ -15,14 +15,14 @@ SHA256 = "264c7bac92371932664c0c95abb7646deb55889c33f8ac6d56da351619f1bf74"
 T = {
  "ca": {
   "lang": "ca", "locale": "ca_ES", "arrel": "", "altre": "es/",
-  "title": "Renou OS · El sistema lliure per a les associacions de Mallorca",
-  "desc": "Renou OS és un sistema operatiu lliure i gratuït, basat en Debian i amb l'aspecte de Linux Mint, per a associacions, ràdios comunitàries i centres educatius de Mallorca. Porta de sèrie RIARS i IAQ-Gest.",
+  "title": "Renou OS · El sistema operatiu per a tothom",
+  "desc": "Renou OS és el sistema operatiu lliure i gratuït per a tothom: lleuger, en català i fàcil per a qui ve de Windows. Basat en Debian, amb eines pensades per a associacions, ràdios comunitàries i centres educatius.",
   "salta": "Salta al contingut", "menu": "☰ Menú",
   "n_que": "Què és", "n_prog": "Programes", "n_capt": "Captures", "n_prova": "Prova-la", "n_preg": "Preguntes",
   "etiqueta": "Nova · 1.0 «Talaiot» en proves",
-  "h1": "El sistema lliure per a les associacions de Mallorca",
-  "heroi": "Renou OS és el sistema operatiu lliure i gratuït que converteix qualsevol ordinador, també els antics o donats, en l'eina que necessita una entitat: per gestionar l'associació, fer ràdio i treballar cada dia. És molt lleuger i funciona amb molt pocs recursos.",
-  "punts": ["Dona una segona vida a ordinadors antics o donats", "Tot el que cal, ja instal·lat i en català", "Fàcil per a qui ve de Windows"],
+  "h1": "El sistema operatiu per a tothom",
+  "heroi": "Renou OS és el sistema operatiu lliure i gratuït per a <strong>tothom</strong>: per a casa, l'escola, la feina o l'entitat. Converteix qualsevol ordinador, també els antics o donats, en un equip a punt per treballar, estudiar i crear. I a més porta <strong>eines pensades per a les associacions</strong>: gestió de socis i comptes, ràdio comunitària i molt més. És molt lleuger i funciona amb molt pocs recursos.",
+  "punts": ["Per a tothom: casa, escola, feina i entitats", "Dona una segona vida a ordinadors antics o donats", "Tot el que cal, ja instal·lat i en català", "Fàcil per a qui ve de Windows"],
   "b_desc": "Descarrega Renou OS", "b_aviat": "Descàrrega, molt aviat", "b_github": "Mira-la a GitHub",
   "nota_desc": f"Versió {VERSIO} · ISO de {MIDA} · 64 bits. És una versió de proves. "
                f"Google Drive avisa que no pot analitzar fitxers tan grans: pitjau el botó per baixar-la igualment. "
@@ -115,14 +115,14 @@ T = {
  },
  "es": {
   "lang": "es", "locale": "es_ES", "arrel": "../", "altre": "../",
-  "title": "Renou OS · El sistema libre para las asociaciones de Mallorca",
-  "desc": "Renou OS es un sistema operativo libre y gratuito, basado en Debian y con el aspecto de Linux Mint, para asociaciones, radios comunitarias y centros educativos de Mallorca. Trae de serie RIARS e IAQ-Gest.",
+  "title": "Renou OS · El sistema operativo para todos",
+  "desc": "Renou OS es el sistema operativo libre y gratuito para todos: ligero, en catalán y castellano y fácil para quien viene de Windows. Basado en Debian, con herramientas pensadas para asociaciones, radios comunitarias y centros educativos.",
   "salta": "Saltar al contenido", "menu": "☰ Menú",
   "n_que": "Qué es", "n_prog": "Programas", "n_capt": "Capturas", "n_prova": "Pruébala", "n_preg": "Preguntas",
   "etiqueta": "Nueva · 1.0 «Talaiot» en pruebas",
-  "h1": "El sistema libre para las asociaciones de Mallorca",
-  "heroi": "Renou OS es el sistema operativo libre y gratuito que convierte cualquier ordenador, también los antiguos o donados, en la herramienta que necesita una entidad: para gestionar la asociación, hacer radio y trabajar cada día. Es muy ligero y funciona con muy pocos recursos.",
-  "punts": ["Da una segunda vida a ordenadores antiguos o donados", "Todo lo necesario, ya instalado y en catalán y castellano", "Fácil para quien viene de Windows"],
+  "h1": "El sistema operativo para todos",
+  "heroi": "Renou OS es el sistema operativo libre y gratuito para <strong>todos</strong>: para casa, la escuela, el trabajo o la entidad. Convierte cualquier ordenador, también los antiguos o donados, en un equipo listo para trabajar, estudiar y crear. Y además trae <strong>herramientas pensadas para las asociaciones</strong>: gestión de socios y cuentas, radio comunitaria y mucho más. Es muy ligero y funciona con muy pocos recursos.",
+  "punts": ["Para todos: casa, escuela, trabajo y entidades", "Da una segunda vida a ordenadores antiguos o donados", "Todo lo necesario, ya instalado y en catalán y castellano", "Fácil para quien viene de Windows"],
   "b_desc": "Descarga Renou OS", "b_aviat": "Descarga, muy pronto", "b_github": "Mírala en GitHub",
   "nota_desc": f"Versión {VERSIO} · ISO de {MIDA} · 64 bits. Es una versión de pruebas. "
                f"Google Drive avisa de que no puede analizar archivos tan grandes: pulsa el botón para descargarla igualmente. "
