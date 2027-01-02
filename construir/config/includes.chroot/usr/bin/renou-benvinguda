@@ -413,6 +413,8 @@ class Benvinguda(Gtk.Window):
         peu.pack_end(self.b_enrere, False, False, 0)
         dreta.pack_start(Gtk.Separator(), False, False, 0)
         dreta.pack_start(peu, False, False, 0)
+        self.b_seguent.set_can_default(True)
+        self.set_default(self.b_seguent)
         self.connect("destroy", Gtk.main_quit)
         self.refrescar()
 
@@ -571,6 +573,7 @@ class Benvinguda(Gtk.Window):
             (ctx.add_class if i == self.actual else ctx.remove_class)("actual")
         self.b_enrere.set_sensitive(self.actual > 0)
         self.b_seguent.set_label(t("acabar") if self.actual == len(self.passos) - 1 else t("seguent"))
+        self.b_seguent.grab_focus()
         if nom == "p_aplicar":
             on, off, paquets, noms, sync = self.canvis()
             linies = [t("r_perfil_on", t(n)) for n in on] + [t("r_perfil_off", t(n)) for n in off]
