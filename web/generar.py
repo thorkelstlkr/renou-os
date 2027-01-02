@@ -7,9 +7,10 @@ from pathlib import Path
 
 BASE = "https://thorkelstlkr.github.io/renou-os/"
 GITHUB = "https://github.com/thorkelstlkr/renou-os"
-DESCARREGA = ""          # enllaç públic a la ISO (buit = encara no n'hi ha)
+DESCARREGA = "https://drive.google.com/file/d/1DGKQ6QiLAIc6Y72-UBvavvh0JMEmvBNS/view"  # enllaç públic a la ISO (buit = encara no n'hi ha)
 MIDA = "2,7 GB"
-VERSIO = "1.0 Talaiot beta 2"
+VERSIO = "1.0 Talaiot beta 4"
+SHA256 = "264c7bac92371932664c0c95abb7646deb55889c33f8ac6d56da351619f1bf74"
 
 T = {
  "ca": {
@@ -23,7 +24,9 @@ T = {
   "heroi": "Renou OS és el sistema operatiu lliure i gratuït que converteix qualsevol ordinador, també els antics o donats, en l'eina que necessita una entitat: per gestionar l'associació, fer ràdio i treballar cada dia. És molt lleuger i funciona amb molt pocs recursos.",
   "punts": ["Dona una segona vida a ordinadors antics o donats", "Tot el que cal, ja instal·lat i en català", "Fàcil per a qui ve de Windows"],
   "b_desc": "Descarrega Renou OS", "b_aviat": "Descàrrega, molt aviat", "b_github": "Mira-la a GitHub",
-  "nota_desc": f"Versió {VERSIO} · ISO de {MIDA} · 64 bits",
+  "nota_desc": f"Versió {VERSIO} · ISO de {MIDA} · 64 bits. És una versió de proves. "
+               f"Google Drive avisa que no pot analitzar fitxers tan grans: pitjau el botó per baixar-la igualment. "
+               f"<br><small>SHA-256: <code style=\"word-break:break-all\">{SHA256}</code></small>",
   "nota_aviat": "Ara mateix s'està provant en ordinadors reals. Molt aviat es podrà descarregar aquí.",
   "alt_escriptori": "Escriptori de Renou OS amb el fons del talaiot i la cala, i les icones de Jocs de Renou, ArtCraft i IAQ Gest",
   "qui_h": "Pensat per a qui fa feina de barri",
@@ -94,7 +97,9 @@ T = {
   "heroi": "Renou OS es el sistema operativo libre y gratuito que convierte cualquier ordenador, también los antiguos o donados, en la herramienta que necesita una entidad: para gestionar la asociación, hacer radio y trabajar cada día. Es muy ligero y funciona con muy pocos recursos.",
   "punts": ["Da una segunda vida a ordenadores antiguos o donados", "Todo lo necesario, ya instalado y en catalán y castellano", "Fácil para quien viene de Windows"],
   "b_desc": "Descarga Renou OS", "b_aviat": "Descarga, muy pronto", "b_github": "Mírala en GitHub",
-  "nota_desc": f"Versión {VERSIO} · ISO de {MIDA} · 64 bits",
+  "nota_desc": f"Versión {VERSIO} · ISO de {MIDA} · 64 bits. Es una versión de pruebas. "
+               f"Google Drive avisa de que no puede analizar archivos tan grandes: pulsa el botón para descargarla igualmente. "
+               f"<br><small>SHA-256: <code style=\"word-break:break-all\">{SHA256}</code></small>",
   "nota_aviat": "Ahora mismo se está probando en ordenadores reales. Muy pronto se podrá descargar aquí.",
   "alt_escriptori": "Escritorio de Renou OS con el fondo del talaiot y la cala, y los iconos de Jocs de Renou, ArtCraft e IAQ Gest",
   "qui_h": "Pensado para quien trabaja en su barrio",

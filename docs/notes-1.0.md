@@ -28,6 +28,9 @@ i un USB de 4 GB o més per provar-lo.
 
 **Historial**
 
+- *1.0 Talaiot beta 4* (2-1-2027): pantalla «Benvinguda a Renou OS» (perfils, programes opcionals,
+  còpies i ajuda), categoria ArtCraft al menú, enllaços de l'instal·lador, sense bloqueig de pantalla
+  en viu i menú d'arrencada corregit. Primera versió publicada a la web.
 - *1.0 Talaiot beta 2* (1-1-2027): wifi, acceleració gràfica, impressores en xarxa, vídeo i
   altres peces bàsiques; logotips corregits. Provada amb èxit en un portàtil amb pantalla tàctil.
 - *1.0 Talaiot beta 1* (31-12-2026): primera ISO de prova.
@@ -60,6 +63,9 @@ y un USB de 4 GB o más para probarlo.
 
 **Historial**
 
+- *1.0 Talaiot beta 4* (2-1-2027): pantalla «Bienvenida a Renou OS» (perfiles, programas opcionales,
+  copias y ayuda), categoría ArtCraft en el menú, enlaces del instalador, sin bloqueo de pantalla
+  en vivo y menú de arranque corregido. Primera versión publicada en la web.
 - *1.0 Talaiot beta 2* (1-1-2027): wifi, aceleración gráfica, impresoras en red, vídeo y
   otras piezas básicas; logos corregidos. Probada con éxito en un portátil con pantalla táctil.
 - *1.0 Talaiot beta 1* (31-12-2026): primera ISO de prueba.

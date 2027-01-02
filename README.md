@@ -17,7 +17,7 @@ l'ecosistema Renou.
 - En català (amb corrector balear), castellà i anglès.
 - Funciona des d'un USB en viu i es pot instal·lar al disc.
 
-> **Estat:** en proves, **Renou OS 1.0 Talaiot beta 2**.
+> **Estat:** en proves, **Renou OS 1.0 Talaiot beta 4** · [Descàrrega (Google Drive)](https://drive.google.com/file/d/1DGKQ6QiLAIc6Y72-UBvavvh0JMEmvBNS/view).
 > [Notes de la versió](docs/notes-1.0.md) · [Problemes coneguts](docs/problemes-coneguts.md) ·
 > [Suport](docs/suport.md) · [Proves](PROVES.md) · Decisions de disseny: [DISENO.md](DISENO.md).
 
@@ -37,7 +37,7 @@ ecosistema Renou.
 - En catalán (con corrector balear), castellano e inglés.
 - Funciona desde un USB en vivo y se puede instalar en el disco.
 
-> **Estado:** en pruebas, **Renou OS 1.0 Talaiot beta 2**.
+> **Estado:** en pruebas, **Renou OS 1.0 Talaiot beta 4** · [Descarga (Google Drive)](https://drive.google.com/file/d/1DGKQ6QiLAIc6Y72-UBvavvh0JMEmvBNS/view).
 > [Notas de la versión](docs/notes-1.0.md#castellano) · [Problemas conocidos](docs/problemes-coneguts.md#castellano) ·
 > [Soporte](docs/suport.md#castellano) · [Pruebas](PROVES.md#castellano) · Decisiones de diseño: [DISENO.md](DISENO.md).
 
