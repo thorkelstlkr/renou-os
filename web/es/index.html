@@ -134,6 +134,14 @@
           <div class="targeta"><h3>Grábala en un USB</h3><p>Con balenaEtcher o Rufus (Windows), o EtchDroid desde el móvil Android. USB de 4 GB o más.</p></div>
           <div class="targeta"><h3>Arranca desde el USB</h3><p>Pulsa F12, F11, F8 o Esc al encender (depende de la marca) y elige el USB. Usuario: renou, contraseña: live.</p></div>
         </div>
+        <h3 class="tut-h">Cómo hacer el USB de arranque</h3>
+        <p>Necesitas un USB de 4 GB o más. <strong>Todo lo que haya en el USB se borrará</strong>: copia antes lo que quieras guardar.</p>
+        <div class="tutorials">
+          <details class="tutorial"><summary>Windows <span>Con Rufus (gratuito)</span></summary><ol><li>Descarga Rufus de <a href="https://rufus.ie/">rufus.ie</a> y ábrelo (no hace falta instalarlo).</li><li>Conecta el USB y elígelo en la primera lista («Dispositivo»).</li><li>Pulsa «SELECCIONAR» y elige la ISO de Renou OS que has descargado.</li><li>Pulsa «EMPEZAR». Si te pregunta cómo escribir la imagen, elige <strong>«Escribir en modo Imagen DD»</strong>.</li><li>Acepta el aviso de que se borrará el USB y espera a que la barra ponga «PREPARADO».</li></ol></details>
+          <details class="tutorial"><summary>Mac <span>Con balenaEtcher (gratuito)</span></summary><ol><li>Descarga balenaEtcher de <a href="https://etcher.balena.io/">etcher.balena.io</a> y arrástralo a Aplicaciones.</li><li>Ábrelo y pulsa «Flash from file»: elige la ISO de Renou OS.</li><li>Conecta el USB y pulsa «Select target» para elegirlo.</li><li>Pulsa «Flash!» y escribe la contraseña del Mac cuando te la pida.</li><li>Al terminar, si el Mac dice que no puede leer el disco, pulsa «Expulsar»: es normal.</li></ol></details>
+          <details class="tutorial"><summary>Android <span>Con EtchDroid (gratuito)</span></summary><ol><li>Instala EtchDroid desde <a href="https://play.google.com/store/apps/details?id=eu.depau.etchdroid">Google Play</a> o F-Droid.</li><li>Conecta el USB al móvil con un adaptador OTG (USB-C o micro-USB).</li><li>Abre EtchDroid, elige la opción de escribir una imagen (<em>Write image</em>) y selecciona la ISO de Renou OS.</li><li>Elige el USB y dale permiso cuando el móvil lo pida.</li><li>Espera a que termine sin desconectar nada. Conviene tener el móvil cargado.</li></ol></details>
+        </div>
+        <p class="tut-nota">Para arrancar desde el USB: en la mayoría de ordenadores pulsa F12, F11, F8 o Esc al encender; en los Mac con Intel, mantén pulsada la tecla Opción (⌥). Los Mac con chip Apple (M1 o posterior) no pueden arrancar Renou OS.</p>
         <p class="avis"><strong>Versión en pruebas.</strong> Funciona bien en los ordenadores donde la hemos probado, pero todavía puede haber errores. Consulta los <a href="https://github.com/thorkelstlkr/renou-os/blob/main/docs/problemes-coneguts.md#castellano">problemas conocidos</a>.</p>
       </div>
     </section>

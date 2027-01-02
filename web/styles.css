@@ -128,3 +128,15 @@ details p { margin: 12px 0 0; color: var(--suau); }
 .punts { list-style: none; padding: 0; margin: 20px 0 0; display: grid; gap: 10px; }
 .punts li { position: relative; padding-left: 34px; font-weight: 600; color: #fff; }
 .punts li::before { content: "✓"; position: absolute; left: 0; top: 1px; width: 24px; height: 24px; border-radius: 50%; background: var(--groc); color: var(--negre); font-weight: 800; font-size: .85rem; display: grid; place-items: center; }
+
+/* Tutoriales del USB */
+.tut-h { margin-top: 40px; font-size: 1.35rem; }
+.tutorials { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; align-items: start; margin: 16px 0 8px; }
+.tutorial summary { font-size: 1.05rem; }
+.tutorial summary span { display: block; font-weight: 500; font-size: .9rem; color: var(--suau); margin-top: 2px; }
+.tutorial ol { margin: 12px 0 0; padding-left: 1.3em; color: var(--suau); }
+.tutorial li { margin-bottom: 8px; }
+.tutorial a { color: var(--blau); font-weight: 600; }
+@media (prefers-color-scheme: dark) { .tutorial a { color: var(--aigua); } }
+@media (max-width: 860px) { .tutorials { grid-template-columns: 1fr; } }
+.tut-nota { color: var(--suau); font-size: .95rem; margin-top: 12px; }

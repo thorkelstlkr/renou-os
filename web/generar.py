@@ -69,6 +69,32 @@ T = {
   "c4": "L'instal·lador, pas a pas i en català.",
   "prova_h": "Prova-la sense instal·lar res",
   "prova_p": "Renou OS funciona des d'un USB: la proves i, si t'agrada, la instal·les amb un clic.",
+  "tut_h": "Com fer el USB d'arrencada",
+  "tut_p": "Necessites un USB de 4 GB o més. <strong>Tot el que hi hagi al USB s'esborrarà</strong>: copia abans el que vulguis guardar.",
+  "tut": [
+    ("Windows", "Amb Rufus (gratuït)", [
+      'Baixa Rufus de <a href="https://rufus.ie/">rufus.ie</a> i obre\'l (no cal instal·lar-lo).',
+      "Connecta el USB i tria'l a la primera llista («Dispositiu» o «Device»).",
+      "Pitja el botó «SELECCIONAR» (o «SELECT») i tria la ISO de Renou OS que has baixat.",
+      "Pitja «EMPEZAR» (o «START»). Si et pregunta com escriure la imatge, tria <strong>mode imatge DD</strong>.",
+      "Accepta l'avís que s'esborrarà el USB i espera que la barra verda posi «PREPARADO» (o «READY»).",
+    ]),
+    ("Mac", "Amb balenaEtcher (gratuït)", [
+      'Baixa balenaEtcher de <a href="https://etcher.balena.io/">etcher.balena.io</a> i arrossega\'l a Aplicacions.',
+      "Obre'l i pitja «Flash from file»: tria la ISO de Renou OS.",
+      "Connecta el USB i pitja «Select target» per triar-lo.",
+      "Pitja «Flash!» i escriu la contrasenya del Mac quan te la demani.",
+      "En acabar, si el Mac diu que no pot llegir el disc, pitja «Expulsa»: és normal.",
+    ]),
+    ("Android", "Amb EtchDroid (gratuït)", [
+      'Instal·la EtchDroid des de <a href="https://play.google.com/store/apps/details?id=eu.depau.etchdroid">Google Play</a> o F-Droid.',
+      "Connecta el USB al mòbil amb un adaptador OTG (USB-C o micro-USB).",
+      "Obre EtchDroid, tria l'opció d'escriure una imatge (<em>Write image</em>) i selecciona la ISO de Renou OS.",
+      "Tria el USB i dona-li permís quan el mòbil ho demani.",
+      "Espera que acabi sense desconnectar res. Val la pena tenir el mòbil carregat.",
+    ]),
+  ],
+  "tut_mac_arrenc": "Per arrencar des del USB: a la majoria d'ordinadors prem F12, F11, F8 o Esc en encendre; als Mac amb Intel, mantén premuda la tecla Opció (⌥). Els Mac amb xip Apple (M1 o posterior) no poden arrencar Renou OS.",
   "p1_h": "Descarrega la ISO", "p1_p": "Un sol fitxer. Quan estigui disponible, el trobaràs en aquesta pàgina.",
   "p1_p_desc": f"Un sol fitxer de {MIDA}, a Google Drive. Si avisa que no el pot analitzar, pitja per baixar-lo igualment.",
   "p2_h": "Grava-la en un USB", "p2_p": "Amb balenaEtcher o Rufus (Windows), o EtchDroid des del mòbil Android. USB de 4 GB o més.",
@@ -143,6 +169,32 @@ T = {
   "c4": "El instalador, paso a paso.",
   "prova_h": "Pruébala sin instalar nada",
   "prova_p": "Renou OS funciona desde un USB: la pruebas y, si te gusta, la instalas con un clic.",
+  "tut_h": "Cómo hacer el USB de arranque",
+  "tut_p": "Necesitas un USB de 4 GB o más. <strong>Todo lo que haya en el USB se borrará</strong>: copia antes lo que quieras guardar.",
+  "tut": [
+    ("Windows", "Con Rufus (gratuito)", [
+      'Descarga Rufus de <a href="https://rufus.ie/">rufus.ie</a> y ábrelo (no hace falta instalarlo).',
+      "Conecta el USB y elígelo en la primera lista («Dispositivo»).",
+      "Pulsa «SELECCIONAR» y elige la ISO de Renou OS que has descargado.",
+      "Pulsa «EMPEZAR». Si te pregunta cómo escribir la imagen, elige <strong>«Escribir en modo Imagen DD»</strong>.",
+      "Acepta el aviso de que se borrará el USB y espera a que la barra ponga «PREPARADO».",
+    ]),
+    ("Mac", "Con balenaEtcher (gratuito)", [
+      'Descarga balenaEtcher de <a href="https://etcher.balena.io/">etcher.balena.io</a> y arrástralo a Aplicaciones.',
+      "Ábrelo y pulsa «Flash from file»: elige la ISO de Renou OS.",
+      "Conecta el USB y pulsa «Select target» para elegirlo.",
+      "Pulsa «Flash!» y escribe la contraseña del Mac cuando te la pida.",
+      "Al terminar, si el Mac dice que no puede leer el disco, pulsa «Expulsar»: es normal.",
+    ]),
+    ("Android", "Con EtchDroid (gratuito)", [
+      'Instala EtchDroid desde <a href="https://play.google.com/store/apps/details?id=eu.depau.etchdroid">Google Play</a> o F-Droid.',
+      "Conecta el USB al móvil con un adaptador OTG (USB-C o micro-USB).",
+      "Abre EtchDroid, elige la opción de escribir una imagen (<em>Write image</em>) y selecciona la ISO de Renou OS.",
+      "Elige el USB y dale permiso cuando el móvil lo pida.",
+      "Espera a que termine sin desconectar nada. Conviene tener el móvil cargado.",
+    ]),
+  ],
+  "tut_mac_arrenc": "Para arrancar desde el USB: en la mayoría de ordenadores pulsa F12, F11, F8 o Esc al encender; en los Mac con Intel, mantén pulsada la tecla Opción (⌥). Los Mac con chip Apple (M1 o posterior) no pueden arrancar Renou OS.",
   "p1_h": "Descarga la ISO", "p1_p": "Un solo archivo. Cuando esté disponible, lo encontrarás en esta página.",
   "p1_p_desc": f"Un solo archivo de {MIDA}, en Google Drive. Si avisa de que no puede analizarlo, pulsa para descargarlo igualmente.",
   "p2_h": "Grábala en un USB", "p2_p": "Con balenaEtcher o Rufus (Windows), o EtchDroid desde el móvil Android. USB de 4 GB o más.",
@@ -298,6 +350,12 @@ PLANTILLA = """<!doctype html>
           <div class="targeta"><h3>{p2_h}</h3><p>{p2_p}</p></div>
           <div class="targeta"><h3>{p3_h}</h3><p>{p3_p}</p></div>
         </div>
+        <h3 class="tut-h">{tut_h}</h3>
+        <p>{tut_p}</p>
+        <div class="tutorials">
+          {tutorials}
+        </div>
+        <p class="tut-nota">{tut_mac_arrenc}</p>
         <p class="avis">{avis}</p>
       </div>
     </section>
@@ -346,6 +404,10 @@ def pagina(codi):
         t["nota"] = t["nota_aviat"]
         t["boto_passos"] = ""
         t["menu_desc"] = ""
+    t["tutorials"] = "\n          ".join(
+        f'<details class="tutorial"><summary>{so} <span>{eina}</span></summary><ol>'
+        + "".join(f"<li>{x}</li>" for x in passos) + "</ol></details>"
+        for so, eina, passos in t.pop("tut"))
     t["punts"] = "".join(f"<li>{x}</li>" for x in t["punts"])
     t["preguntes"] = "\n        ".join(
         f"<details><summary>{q}</summary><p>{r}</p></details>" for q, r in t.pop("pr"))
