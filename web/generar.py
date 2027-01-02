@@ -70,6 +70,7 @@ T = {
   "prova_h": "Prova-la sense instal·lar res",
   "prova_p": "Renou OS funciona des d'un USB: la proves i, si t'agrada, la instal·les amb un clic.",
   "p1_h": "Descarrega la ISO", "p1_p": "Un sol fitxer. Quan estigui disponible, el trobaràs en aquesta pàgina.",
+  "p1_p_desc": f"Un sol fitxer de {MIDA}, a Google Drive. Si avisa que no el pot analitzar, pitja per baixar-lo igualment.",
   "p2_h": "Grava-la en un USB", "p2_p": "Amb balenaEtcher o Rufus (Windows), o EtchDroid des del mòbil Android. USB de 4 GB o més.",
   "p3_h": "Arrenca des del USB", "p3_p": "Prem F12, F11, F8 o Esc en encendre (depèn de la marca) i tria el USB. Usuari: renou, contrasenya: live.",
   "avis": "<strong>Versió en proves.</strong> Funciona bé en els ordinadors on l'hem provada, però encara hi pot haver errors. Consulta els <a href=\"" + GITHUB + "/blob/main/docs/problemes-coneguts.md\">problemes coneguts</a>.",
@@ -143,6 +144,7 @@ T = {
   "prova_h": "Pruébala sin instalar nada",
   "prova_p": "Renou OS funciona desde un USB: la pruebas y, si te gusta, la instalas con un clic.",
   "p1_h": "Descarga la ISO", "p1_p": "Un solo archivo. Cuando esté disponible, lo encontrarás en esta página.",
+  "p1_p_desc": f"Un solo archivo de {MIDA}, en Google Drive. Si avisa de que no puede analizarlo, pulsa para descargarlo igualmente.",
   "p2_h": "Grábala en un USB", "p2_p": "Con balenaEtcher o Rufus (Windows), o EtchDroid desde el móvil Android. USB de 4 GB o más.",
   "p3_h": "Arranca desde el USB", "p3_p": "Pulsa F12, F11, F8 o Esc al encender (depende de la marca) y elige el USB. Usuario: renou, contraseña: live.",
   "avis": "<strong>Versión en pruebas.</strong> Funciona bien en los ordenadores donde la hemos probado, pero todavía puede haber errores. Consulta los <a href=\"" + GITHUB + "/blob/main/docs/problemes-coneguts.md#castellano\">problemas conocidos</a>.",
@@ -193,7 +195,7 @@ PLANTILLA = """<!doctype html>
         <a href="#que">{n_que}</a>
         <a href="#programes">{n_prog}</a>
         <a href="#captures">{n_capt}</a>
-        <a href="#prova">{n_prova}</a>
+        <a href="#prova">{n_prova}</a>{menu_desc}
         <a href="#preguntes">{n_preg}</a>
         <span class="idiomes">{idiomes}</span>
       </nav>
@@ -292,7 +294,7 @@ PLANTILLA = """<!doctype html>
       <div class="contenidor">
         <div class="intro"><h2>{prova_h}</h2><p>{prova_p}</p></div>
         <div class="passos">
-          <div class="targeta"><h3>{p1_h}</h3><p>{p1_p}</p></div>
+          <div class="targeta"><h3>{p1_h}</h3><p>{p1_p}</p>{boto_passos}</div>
           <div class="targeta"><h3>{p2_h}</h3><p>{p2_p}</p></div>
           <div class="targeta"><h3>{p3_h}</h3><p>{p3_p}</p></div>
         </div>
@@ -336,9 +338,14 @@ def pagina(codi):
     if DESCARREGA:
         t["boto_descarrega"] = f'<a class="boto boto-groc" href="{DESCARREGA}">⬇ {t["b_desc"]}</a>'
         t["nota"] = t["nota_desc"]
+        t["p1_p"] = t["p1_p_desc"]
+        t["menu_desc"] = f'\n        <a href="{DESCARREGA}"><strong>⬇ {t["b_desc"].split()[0]}</strong></a>'
+        t["boto_passos"] = f'<p><a class="boto boto-groc boto-petit" href="{DESCARREGA}">⬇ {t["b_desc"]}</a></p>'
     else:
         t["boto_descarrega"] = f'<a class="boto boto-groc" href="#prova">{t["b_aviat"]}</a>'
         t["nota"] = t["nota_aviat"]
+        t["boto_passos"] = ""
+        t["menu_desc"] = ""
     t["punts"] = "".join(f"<li>{x}</li>" for x in t["punts"])
     t["preguntes"] = "\n        ".join(
         f"<details><summary>{q}</summary><p>{r}</p></details>" for q, r in t.pop("pr"))
